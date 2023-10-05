@@ -1,0 +1,175 @@
+<?php
+
+namespace App\Http\Controllers\Freelancer;
+
+use App\Http\Controllers\Controller;
+use App\Models\LocumlogbookFollowupProcedure;
+use App\Models\LocumlogbookPracticeInfo;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+class LocumlogbookPracticeInfoController extends Controller
+{
+    private array $fields;
+    private $model;
+    private string $route;
+    private string $page_title = 'PRACTICE INFORMATION';
+    private string $heading = '';
+    private string $add_heading = 'PRACTICE CHECKLIST';
+
+
+    public function __construct()
+    {
+        $this->fields = [
+            ["title" => "Practice Name", "placeholder" => "Enter name of the practice", "name" => "practice_name", "type" => "text", "validation_rules" => "nullable|string|max:255"],
+            ["title" => "Parking", "placeholder" => "Describe where you parked you car", "name" => "appointment_time_slots", "type" => "text", "validation_rules" => "nullable|string|max:255"],
+            ["title" => "Train", "placeholder" => "Describe walk from train station", "name" => "record_keeping", "type" => "text", "validation_rules" => "nullable|string|max:255"],
+            ["title" => "Location", "name" => "trial_set", "placeholder" => "Where is the store located in town", "type" => "text", "validation_rules" => "nullable|string|max:255"],
+            ["title" => "Pre-screening", "name" => "phoropter", "placeholder" => "Describe pre-screening process", "type" => "text", "validation_rules" => "nullable|string|max:255"],
+            ["title" => "OCT", "placeholder" => "Yes or No", "name" => "test_chat_type", "type" => "text", "validation_rules" => "nullable|string|max:255"],
+            ["title" => "Visual field", "placeholder" => "Type of visual field used machine", "name" => "visualfield_machinetype", "type" => "text", "validation_rules" => "nullable|string|max:255"],
+            ["title" => "Fundus camera", "placeholder" => "Yes or No", "name" => "funds_camera", "type" => "text", "validation_rules" => "nullable|string|max:255"],
+            ["title" => "No. of clinics", "name" => "oct", "type" => "text", "placeholder" => "No. of clinics running", "validation_rules" => "nullable|string|max:255"],
+            ["title" => "Testing time", "placeholder" => "Please enter allocated time for appts", "name" => "slit_lamp_type", "type" => "text", "validation_rules" => "nullable|string|max:255"],
+            ["title" => "Record keeping", "name" => "reading_chart", "placeholder" => "What record keeping process is in place", "type" => "text", "validation_rules" => "nullable|string|max:255"],
+            ["title" => "Stereopsis", "placeholder" => "What type of stereopsis test is used", "name" => "stereo_test_type", "type" => "text", "validation_rules" => "nullable|string|max:255"],
+            ["title" => "Colour vision",  "placeholder" => "What type of colour vision test is used", "name" => "colour_vision_type", "type" => "text", "validation_rules" => "nullable|string|max:255"],
+            ["title" => "Handover", "placeholder" => "Describe handover procedure", "name" => "pre_screening_procdure", "type" => "text", "validation_rules" => "nullable|string|max:255"],
+            ["title" => "Childrens glasses", "placeholder" => "DO in place or is Optom responsible", "name" => "is_there_do", "type" => "text", "validation_rules" => "nullable|string|max:255"],
+            ["title" => "Trial frame", "placeholder" => "Yes or No", "name" => "contact_lenses", "type" => "text", "validation_rules" => "nullable|string|max:255"],
+            ["title" => "Opthal / Ret", "placeholder" => "Yes or No", "name" => "handover_procdure", "type" => "text", "validation_rules" => "nullable|string|max:255"],
+            ["title" => "Any patient leaflets", "placeholder" => "Describe which leaflets are in place", "name" => "any_patient_leaflets", "type" => "text", "validation_rules" => "nullable|string|max:255"],
+            ["title" => "Referral procedure", "placeholder" => "Describe referral procedure", "name" => "primary_care_services", "type" => "text", "validation_rules" => "nullable|string|max:255"],
+            ["title" => "Staff info", "placeholder" => "Please enter deatils/no. of shop floor staff", "name" => "shop_floor_staff_members", "type" => "text", "validation_rules" => "nullable|string|max:255"],
+            ["title" => "Monitoring sales / CER", "placeholder" => "Describe how this can be checked", "name" => "no_of_clinics_running", "type" => "text", "validation_rules" => "nullable|string|max:255"],
+        ];
+        $this->model = LocumlogbookPracticeInfo::class;
+
+        $this->route = "freelancer.locumlogbook.practice-info";
+    }
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        $records = $this->model::where("user_id", Auth::user()->id)->latest()->paginate(8);
+        return view('freelancer.questionnaire_crud.practice_info', ["fields" => $this->fields, 'records' => $records, 'route' => $this->route, 'page_title' => $this->page_title, 'heading' => $this->heading]);
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        return view('freelancer.questionnaire_crud.create', ["fields" => $this->fields, 'route' => $this->route, 'add_heading' => $this->add_heading]);
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        $rules = array_map(function ($field) {
+            return [$field['name'] => isset($field['validation_rules']) ? $field['validation_rules'] : ''];
+        }, $this->fields);
+
+        $request->validate($rules);
+
+        $record = new $this->model;
+        $record->user_id = $request->user()->id;
+
+        $this->save_record($request, $record);
+
+        return redirect(route("{$this->route}.index"));
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        return redirect(route($this->route . '.index'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        $record = $this->model::where("user_id", Auth::user()->id)->where("id", $id)->first();
+        if (!$record) {
+            return abort(404);
+        }
+
+        return view('freelancer.questionnaire_crud.edit', ["fields" => $this->fields, 'record' => $record, 'route' => $this->route, 'add_heading' => $this->add_heading]);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        $rules = array_map(function ($field) {
+            return [$field['name'] => isset($field['validation_rules']) ? $field['validation_rules'] : ''];
+        }, $this->fields);
+
+        $request->validate($rules);
+
+        $record = $this->model::where("user_id", Auth::user()->id)->where("id", $id)->first();
+        if (!$record) {
+            return abort(404);
+        }
+
+        $this->save_record($request, $record);
+
+        return redirect(route("{$this->route}.index"));
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        $record = $this->model::where("user_id", Auth::user()->id)->where("id", $id)->first();
+        if (!$record) {
+            return abort(404);
+        }
+        $record->delete();
+
+        return redirect(route("{$this->route}.index"));
+    }
+
+    private function save_record(Request $request, Model &$record)
+    {
+        foreach ($this->fields as $field) {
+            if (isset($field['type']) && $field['type'] == 'checkbox') {
+                $record->{$field['name']} = $request->input($field['name']) == 'on' ? true : false;
+            } else {
+                $record->{$field['name']} = $request->input($field['name']);
+            }
+        }
+        $record->save();
+    }
+}
