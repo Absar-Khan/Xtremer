@@ -8,7 +8,7 @@
         <!-- Breadcrumbs code here -->
 
         <div class="page-content">
-            <form class="relative form-horizontal" action="/admin/config/user/edit/{{ $user->id }}" method="post" enctype="application/x-www-form-urlencoded">
+            <form class="relative form-horizontal" action="{{route('admin.users.update',$user->id)}}" method="post" enctype="application/x-www-form-urlencoded">
                 @csrf
                 @method('PUT')
                 <div class="form-group">

@@ -3,210 +3,7 @@
 @inject('controller', 'App\Http\Controllers\admin\UserController')
 
         <div class="main-container container">
-            <div id="sidebar" class="sidebar sidebar-fixed col-lg-2 visible-lg">
-                <ul class="nav nav-list">
-
-                    <li class="open active">
-                        <a class="menu-toggle" href="#">
-                            <i class="glyphicon glyphicon-user"></i>
-                            <span class="menu-text">Users</span>
-                            <span class="caret"></span>
-                        </a>
-                        <ul class="submenu">
-                            <li class="active">
-                                <a href="/admin/config/user">
-                                    <i class="glyphicon glyphicon-arrow-right"></i>
-                                    List </a>
-                            </li>
-                            <li>
-                                <a href="/admin/config/user/create">
-                                    <i class="glyphicon glyphicon-arrow-right"></i>
-                                    Create </a>
-                            </li>
-                        </ul>
-                    </li>
-
-                    <li>
-                        <a class="menu-toggle" href="#">
-                            <i class="glyphicon glyphicon-tower"></i>
-                            <span class="menu-text">Roles</span>
-                            <span class="caret"></span>
-                        </a>
-                        <ul class="submenu">
-                            <li>
-                                <a href="/admin/config/user/role">
-                                    <i class="glyphicon glyphicon-arrow-right"></i>
-                                    List </a>
-                            </li>
-                            <li>
-                                <a href="/admin/config/user/role/create">
-                                    <i class="glyphicon glyphicon-arrow-right"></i>
-                                    Create </a>
-                            </li>
-                        </ul>
-                    </li>
-
-                    <li>
-                        <a class="menu-toggle" href="#">
-                            <i class="glyphicon glyphicon-gbp"></i>
-                            <span class="menu-text">Package</span>
-                            <span class="caret"></span>
-                        </a>
-                        <ul class="submenu">
-                            <li>
-                                <a href="/admin/config/user/package">
-                                    <i class="glyphicon glyphicon-arrow-right"></i>
-                                    List </a>
-                            </li>
-                            <li>
-                                <a href="/admin/config/user/package/create">
-                                    <i class="glyphicon glyphicon-arrow-right"></i>
-                                    Create </a>
-                            </li>
-                        </ul>
-                    </li>
-
-                    <li>
-                        <a class="menu-toggle" href="#">
-                            <i class="glyphicon glyphicon-flash"></i>
-                            <span class="menu-text">Package Resources</span>
-                            <span class="caret"></span>
-                        </a>
-                        <ul class="submenu">
-                            <li>
-                                <a href="/admin/config/user/packageresource">
-                                    <i class="glyphicon glyphicon-arrow-right"></i>
-                                    List </a>
-                            </li>
-                            <li>
-                                <a href="/admin/config/user/packageresource/create">
-                                    <i class="glyphicon glyphicon-arrow-right"></i>
-                                    Create </a>
-                            </li>
-                        </ul>
-                    </li>
-
-                    <li>
-                        <a class="menu-toggle" href="#">
-                            <i class="glyphicon glyphicon-book"></i>
-                            <span class="menu-text">Category</span>
-                            <span class="caret"></span>
-                        </a>
-                        <ul class="submenu">
-                            <li>
-                                <a href="/admin/config/user/professional">
-                                    <i class="glyphicon glyphicon-arrow-right"></i>
-                                    List </a>
-                            </li>
-                            <li>
-                                <a href="/admin/config/user/professional/create">
-                                    <i class="glyphicon glyphicon-arrow-right"></i>
-                                    Create </a>
-                            </li>
-                        </ul>
-                    </li>
-
-                    <li>
-                        <a class="menu-toggle" href="#">
-                            <i class="glyphicon glyphicon-question-sign"></i>
-                            <span class="menu-text">Question</span>
-                            <span class="caret"></span>
-                        </a>
-                        <ul class="submenu">
-                            <li>
-                                <a href="/admin/config/user/question">
-                                    <i class="glyphicon glyphicon-arrow-right"></i>
-                                    List </a>
-                            </li>
-                            <li>
-                                <a href="/admin/config/user/question/create">
-                                    <i class="glyphicon glyphicon-arrow-right"></i>
-                                    Create </a>
-                            </li>
-                        </ul>
-                    </li>
-
-                    <li>
-                        <a class="menu-toggle" href="#">
-                            <i class="glyphicon glyphicon-bookmark"></i>
-                            <span class="menu-text">Payment</span>
-                            <span class="caret"></span>
-                        </a>
-                        <ul class="submenu">
-                            <li>
-                                <a href="/admin/config/user/paymenthistory">
-                                    <i class="glyphicon glyphicon-arrow-right"></i>
-                                    History </a>
-                            </li>
-                        </ul>
-                    </li>
-
-                    <li>
-                        <a class="menu-toggle" href="#">
-                            <i class="glyphicon glyphicon-question-sign"></i>
-                            <span class="menu-text">Feedback Question</span>
-                            <span class="caret"></span>
-                        </a>
-                        <ul class="submenu">
-                            <li>
-                                <a href="/admin/config/user/feedback">
-                                    <i class="glyphicon glyphicon-arrow-right"></i>
-                                    List </a>
-                            </li>
-                            <li>
-                                <a href="/admin/config/user/feedback/create">
-                                    <i class="glyphicon glyphicon-arrow-right"></i>
-                                    Create </a>
-                            </li>
-                        </ul>
-                    </li>
-
-                    <li>
-                        <a class="menu-toggle" href="#">
-                            <i class="glyphicon glyphicon-star-empty"></i>
-                            <span class="menu-text">Feedback Management</span>
-                            <span class="caret"></span>
-                        </a>
-                        <ul class="submenu">
-                            <li>
-                                <a href="/admin/config/user/feedback/user-feedback">
-                                    <i class="glyphicon glyphicon-arrow-right"></i>
-                                    User Feedback </a>
-                            </li>
-                            <li>
-                                <a href="/admin/config/user/feedback/dispute-feedback">
-                                    <i class="glyphicon glyphicon-arrow-right"></i>
-                                    Dispute Feedback </a>
-                            </li>
-                        </ul>
-                    </li>
-
-                    <li>
-                        <a class="menu-toggle" href="#">
-                            <i class="glyphicon glyphicon-gbp"></i>
-                            <span class="menu-text">Finance </span>
-                            <span class="caret"></span>
-                        </a>
-                        <ul class="submenu">
-                            <li>
-                                <a href="/admin/config/user/finance">
-                                    <i class="glyphicon glyphicon-arrow-right"></i>
-                                    Records </a>
-                            </li>
-                            <li>
-                                <a href="/admin/config/user/finance/tax">
-                                    <i class="glyphicon glyphicon-arrow-right"></i>
-                                    Tax Setting </a>
-                            </li>
-                            <li>
-                                <a href="/admin/config/user/finance/ni-tax">
-                                    <i class="glyphicon glyphicon-arrow-right"></i>
-                                    NI Tax Setting </a>
-                            </li>
-                        </ul>
-                    </li>
-                </ul>
-            </div>
+          @include('admin.layout.sidebar')
             <div class="col-lg-12 main-content">
                 <div id="breadcrumbs" class="breadcrumbs">
                     <div id="menu-toggler-container" class="hidden-lg">
@@ -231,10 +28,17 @@
                     <div id="tabs">
                         <div class="qus-tabs">
                             <ul>
-                                <li class="active"><a href="{{route('admin.users.index',['q'=>'Locum'])}}">Locum</a>
+
+                                <li class="{{ $controller->role=='Locum' ? 'active' : '' }}">
+                                    <a href="{{ route('admin.users.index', ['q' => 'Locum']) }}">Locum</a>
                                 </li>
-                                <li class><a href="{{route('admin.users.index',['q'=>'Employer'])}}">Employer</a></li>
-                                <li class><a href="{{route('admin.users.index',['q'=>'Administrator'])}}">Admin</a></li>
+                                <li class="{{ $controller->role=='Employer' ? 'active' : '' }}">
+                                    <a href="{{ route('admin.users.index', ['q' => 'Employer']) }}">Employer</a>
+                                </li>
+                                <li class="{{ $controller->role=='Administrator'  ? 'active' : '' }}">
+                                    <a href="{{ route('admin.users.index', ['q' => 'Administrator']) }}">Admin</a>
+                                </li>
+                                
                             </ul>
                         </div>
                         <div id="fre-tab">
@@ -331,7 +135,6 @@
                             
                             
                         </div>
-                        <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
                         <script type="text/javascript">
                             Gc.initTableList();
 
@@ -396,7 +199,7 @@
                                 //alert('track present');
                             } else {
                                 var url = window.location.href;
-                                window.location.href = url + "?page=1&c=3&q=fre";
+                                window.location.href = url + "?page=1&q=Locum";
                             }
                         </script>
                     </div>

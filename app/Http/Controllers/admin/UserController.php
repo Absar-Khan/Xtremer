@@ -16,8 +16,8 @@ class UserController extends Controller
 
     public function __construct(Request $request)
     {
-        $this->role = $request->input('q');
-        $this->profession = $request->input('c');
+        $this->role = $request->input('q','Locum');
+        $this->profession = $request->input('c',null);
         $this->professionslist=UserAclProfession::where('is_active',0)->get();
     }
 
@@ -52,7 +52,36 @@ class UserController extends Controller
         return view('admin.users.edit',compact('user','packages','roles','professionslist'));
     }
 
-    public function update(Request $request,$id){
-        dd($request->all());
+    public function update(Request $request, $id)
+    {
+        $validatedData = $request->validate([
+            'email' => 'required|email',
+            'login' => 'required',
+            'lastname' => 'required',
+            'firstname' => 'required',
+        ]);
+    
+        $user = User::find($id);
+        if ($user) {
+            $user->update($validatedData);
+            return redirect()->route('admin.users.index')->with('success', 'User updated successfully');
+        } else {
+            abort(500);
+        }
     }
+
+    public function destroy($id)
+    {
+        $user = User::find($id);
+        if ($user) {
+            $user->delete();
+            return redirect()->route('admin.users.index')->with('success', 'User deleted successfully');
+        } else {
+            abort(404);
+        }
+    }
+    
+
+    
+
 }
