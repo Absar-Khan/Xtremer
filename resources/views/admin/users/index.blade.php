@@ -1,5 +1,6 @@
 @extends('admin.layout.app')
 @section('content')
+@inject('controller', 'App\Http\Controllers\admin\UserController')
 
         <div class="main-container container">
             <div id="sidebar" class="sidebar sidebar-fixed col-lg-2 visible-lg">
@@ -230,32 +231,31 @@
                     <div id="tabs">
                         <div class="qus-tabs">
                             <ul>
-                                <li class="active"><a href="{{route('admin.users.index',['q'=>'fre'])}}">Locum</a>
+                                <li class="active"><a href="{{route('admin.users.index',['q'=>'Locum'])}}">Locum</a>
                                 </li>
-                                <li class><a href="{{route('admin.users.index',['q'=>'emp'])}}">Employer</a></li>
-                                <li class><a href="{{route('admin.users.index',['q'=>'adm'])}}">Admin</a></li>
+                                <li class><a href="{{route('admin.users.index',['q'=>'Employer'])}}">Employer</a></li>
+                                <li class><a href="{{route('admin.users.index',['q'=>'Administrator'])}}">Admin</a></li>
                             </ul>
                         </div>
                         <div id="fre-tab">
                             <div class="cat-tabs">
                                 <ul>
-                                    <li class><a
-                                            href="https://admin.locumkit.com/admin/config/user?q=fre&c=9">Audiologists</a>
+
+                                    @foreach ($controller->professionslist as $profession)
+                                        <li 
+                                        {{
+                                             $controller->profession==$profession->id ? " class=active": ""
+                                        }}
+                                       
+                                        
+                                        >
+                                        <a href="{{ route('admin.users.index', ['q' => $controller->role, 'c' => $profession->id]) }}">{{$profession->name}}</a>
+                                   
                                     </li>
-                                    <li class><a
-                                            href="https://admin.locumkit.com/admin/config/user?q=fre&c=1">Dentistry</a>
-                                    </li>
-                                    <li class><a href="https://admin.locumkit.com/admin/config/user?q=fre&c=10">Dispensing
-                                            Optician / Contact lens Optician</a>
-                                    </li>
-                                    <li class><a href="https://admin.locumkit.com/admin/config/user?q=fre&c=8">Domiciliary
-                                            Opticians</a>
-                                    </li>
-                                    <li class="active"><a
-                                            href="https://admin.locumkit.com/admin/config/user?q=fre&c=3">Optometry</a>
-                                    </li>
-                                    <li class><a href="https://admin.locumkit.com/admin/config/user?q=fre&c=4">Pharmacy</a>
-                                    </li>
+                                    @endforeach
+
+                                    
+                                   
                                 </ul>
                             </div>
                             <table class="table clickable table-striped table-hover">
@@ -323,36 +323,13 @@
                                 </tbody>
                             </table>
                             <div class="pagination">
-                                <link rel="stylesheet"
-                                    href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.1/css/font-awesome.min.css">
+                                <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.1/css/font-awesome.min.css">
                                 <p class="clearfix">
-                                <ul class="paginator-div">
-                                    <li class="active">1</li>
-                                    <li>
-                                        <a class="button float"
-                                            href="https://admin.locumkit.com/admin/config/user?q=fre&amp;c=3&page=2">
-                                            2 </a>
-                                    </li>
-                                    <li>
-                                        <a class="button float"
-                                            href="https://admin.locumkit.com/admin/config/user?q=fre&amp;c=3&page=3">
-                                            3 </a>
-                                    </li>
-                                    <li class="next">
-                                        <a class="button float"
-                                            href="https://admin.locumkit.com/admin/config/user?q=fre&amp;c=3&page=2">
-                                            <i class="fa fa-angle-right" aria-hidden="true"></i>
-                                        </a>
-                                    </li>
-                                    <li class="next">
-                                        <a class="button float"
-                                            href="https://admin.locumkit.com/admin/config/user?q=fre&amp;c=3&page=3">
-                                            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                                        </a>
-                                    </li>
-                                </ul>
+                                    {{ $users->appends(request()->query())->links() }}
                                 </p>
                             </div>
+                            
+                            
                         </div>
                         <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
                         <script type="text/javascript">

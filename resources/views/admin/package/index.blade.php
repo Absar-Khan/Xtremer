@@ -236,16 +236,17 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td>Gold</td>
-                                <td>Gold Package</td>
-                                <td>550</td>
+                            @foreach ($packages as $pkg)
+                                <tr>
+                                <td>{{$pkg->name}}</td>
+                                <td>{{$pkg->description}}</td>
+                                <td>{{$pkg->price}}</td>
                                 <td class="text-center">
                                     <a href="/admin/config/user/package/edit/1" class="edit-line">
                                         <img src="https://admin.locumkit.com/public/backend/images/icones/edit.png"
                                             alt="Edit">
                                     </a>
-                                </td>
+                            </td>
                                 <td class="text-center">
                                     <a href="/admin/config/user/package/delete/1" class="delete-line">
                                         <img src="https://admin.locumkit.com/public/backend/images/icones/delete.png"
@@ -253,57 +254,9 @@
                                     </a>
                                 </td>
                             </tr>
-                            <tr>
-                                <td>Silver</td>
-                                <td>Silver Package</td>
-                                <td>450</td>
-                                <td class="text-center">
-                                    <a href="/admin/config/user/package/edit/2" class="edit-line">
-                                        <img src="https://admin.locumkit.com/public/backend/images/icones/edit.png"
-                                            alt="Edit">
-                                    </a>
-                                </td>
-                                <td class="text-center">
-                                    <a href="/admin/config/user/package/delete/2" class="delete-line">
-                                        <img src="https://admin.locumkit.com/public/backend/images/icones/delete.png"
-                                            alt="Delete">
-                                    </a>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Bronze</td>
-                                <td>Bronze Package</td>
-                                <td>96</td>
-                                <td class="text-center">
-                                    <a href="/admin/config/user/package/edit/3" class="edit-line">
-                                        <img src="https://admin.locumkit.com/public/backend/images/icones/edit.png"
-                                            alt="Edit">
-                                    </a>
-                                </td>
-                                <td class="text-center">
-                                    <a href="/admin/config/user/package/delete/3" class="delete-line">
-                                        <img src="https://admin.locumkit.com/public/backend/images/icones/delete.png"
-                                            alt="Delete">
-                                    </a>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Free Subscription</td>
-                                <td>3 months trial membership</td>
-                                <td>0</td>
-                                <td class="text-center">
-                                    <a href="/admin/config/user/package/edit/4" class="edit-line">
-                                        <img src="https://admin.locumkit.com/public/backend/images/icones/edit.png"
-                                            alt="Edit">
-                                    </a>
-                                </td>
-                                <td class="text-center">
-                                    <a href="/admin/config/user/package/delete/4" class="delete-line">
-                                        <img src="https://admin.locumkit.com/public/backend/images/icones/delete.png"
-                                            alt="Delete">
-                                    </a>
-                                </td>
-                            </tr>
+                            @endforeach
+                            
+                            
                         </tbody>
                     </table>
 
