@@ -1,6 +1,6 @@
 @extends('admin.layout.app')
 @section('content')
-  
+
         <div class="main-container container">
             <div id="sidebar" class="sidebar sidebar-fixed col-lg-2 visible-lg">
                 <ul class="nav nav-list">
@@ -248,21 +248,21 @@
                                     </a>
                             </td>
                                 <td class="text-center">
-                                    <a href="/admin/config/user/package/delete/1" class="delete-line">
+                                    <a href="{{route('package.delete' , $pkg->id)}}" class="delete-line">
                                         <img src="https://admin.locumkit.com/public/backend/images/icones/delete.png"
                                             alt="Delete">
                                     </a>
                                 </td>
                             </tr>
                             @endforeach
-                            
-                            
+
+
                         </tbody>
                     </table>
 
                 </div>
             </div>
         </div>
-        
-                   
+
+
 @endsection

@@ -9,6 +9,12 @@ use Illuminate\Database\Eloquent\Model;
 class UserAclPackage extends Model
 {
     use HasFactory;
+    protected $fillable = [
+        'name',
+        'price',
+        'description',
+        'user_acl_package_resources_ids_list',
+    ];
 
     static public function getPaidPackagePrices(): array
     {
