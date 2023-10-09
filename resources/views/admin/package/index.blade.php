@@ -242,7 +242,7 @@
                                 <td>{{$pkg->description}}</td>
                                 <td>{{$pkg->price}}</td>
                                 <td class="text-center">
-                                    <a href="/admin/config/user/package/edit/1" class="edit-line">
+                                    <a href="{{route('package.edit' , $pkg->id)}}" class="edit-line">
                                         <img src="https://admin.locumkit.com/public/backend/images/icones/edit.png"
                                             alt="Edit">
                                     </a>

@@ -14,7 +14,7 @@
                 </ul>
             </div>
             <div class="page-content">
-                <form class="relative form-horizontal" action="/admin/config/user/package/edit/1" method="post"
+                <form class="relative form-horizontal" action="{{route('package.update' , $package->id)}}" method="post"
                     enctype="application/x-www-form-urlencoded">
                     @csrf
                     <div class="form-group">

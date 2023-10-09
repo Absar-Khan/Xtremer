@@ -17,7 +17,7 @@
                     </ul>
                 </div>
                 <div class="page-content">
-                    <form class="relative form-horizontal" action="{{route('categories.update' , $categories->id)}}" method="post"
+                    <form class="relative form-horizontal" action="{{route('categories.update', $categories->id)}}" method="post"
                     @csrf
                         enctype="application/x-www-form-urlencoded">
                         <div class="form-group">
