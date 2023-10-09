@@ -252,15 +252,15 @@ Route::prefix('email-grouping')->name('email-grouping.')->group(function () {
 
 });
 
-Route::controller(PackageController::class)->group(function () {
-    Route::get('/categories.edit/{id}', 'edit')->name('categories.edit');
-    Route::post('/categories.update/{id}', 'update')->name('categories.update');
-});
-Route::controller(PackageController::class)->group(function () {
-    Route::get('/package.edit/{id}', 'edit')->name('package.edit');
-    Route::post('/package.update/{id}', 'update')->name('package.update');
-    Route::post('/package.destroy/{id}', 'destroy')->name('package.delete');
-});
+// Route::controller(PackageController::class)->group(function () {
+//     Route::get('/categories.edit/{id}', 'edit')->name('categories.edit');
+//     Route::post('/categories.update/{id}', 'update')->name('categories.update');
+// });
+// Route::controller(PackageController::class)->group(function () {
+//     Route::get('/package.edit/{id}', 'edit')->name('package.edit');
+//     Route::post('/package.update/{id}', 'update')->name('package.update');
+//     Route::post('/package.destroy/{id}', 'destroy')->name('package.delete');
+// });
 
 
 //Mobile app route
