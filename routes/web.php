@@ -213,7 +213,7 @@ Route::get("/freeze-job", [JobManagementController::class, 'freezeJob'])->name('
 Route::get("/cancel-job", [JobManagementController::class, 'cancelJob'])->name('cancel-job');
 Route::get("/block-user", [BlockUserController::class, 'blockUser'])->name('block-user');
 Route::post("/employer/block-user/{id}", [BlockUserController::class, 'blockUserPost'])->name('block-user.post');
-Route::any("/expense-cost-form", [HomeController::class, 'expenseCostForm'])->middleware(["auth", "verified", "can:is_freelancer"])->name('expense-cost-form');
+Route::any("/expense-cost-form", [HomeController::class, 'expense   CostForm'])->middleware(["auth", "verified", "can:is_freelancer"])->name('expense-cost-form');
 Route::any("/feedback-dispute", [FeedbackController::class, 'feedbackDispute'])->middleware(["auth", "verified"])->name('feedback-dispute');
 Route::any("/upgrade-package", [PackageMembershipController::class, "index"]);
 Route::get("/private-job-cancel", [HomeController::class, "privateJobCancel"]);
@@ -249,7 +249,19 @@ Route::prefix('email-grouping')->name('email-grouping.')->group(function () {
         Route::get('/mailing', [EmailGroupingController::class, "mailing"])->name('mailing');
         Route::post('/mailing/send', [EmailGroupingController::class, "mailSend"])->name('mailing.send');
     });
+
 });
+
+Route::controller(PackageController::class)->group(function () {
+    Route::get('/categories.edit/{id}', 'edit')->name('categories.edit');
+    Route::post('/categories.update/{id}', 'update')->name('categories.update');
+});
+Route::controller(PackageController::class)->group(function () {
+    Route::get('/package.edit/{id}', 'edit')->name('package.edit');
+    Route::post('/package.update/{id}', 'update')->name('package.update');
+    Route::post('/package.destroy/{id}', 'destroy')->name('package.delete');
+});
+
 
 //Mobile app route
 //Route::any("/fudugo-app-api", [MobileWebServiceController::class, "index"])->middleware('auth.approutes');
@@ -258,7 +270,7 @@ Route::prefix('email-grouping')->name('email-grouping.')->group(function () {
 
 
 
-Route::view('test','admin.users.index');
+Route::view('test', 'admin.users.index');
 
 
 

@@ -17,7 +17,8 @@
                     </ul>
                 </div>
                 <div class="page-content">
-                    <form class="relative form-horizontal" action="/admin/config/user/professional/edit/9" method="post"
+                    <form class="relative form-horizontal" action="{{route('categories.update' , $categories->id)}}" method="post"
+                    @csrf
                         enctype="application/x-www-form-urlencoded">
                         <div class="form-group">
                             <label class="required&#x20;control-label&#x20;col-lg-2" for="name">Profession
@@ -51,5 +52,5 @@
                 </div>
             </div>
         </div>
-       
+
 @endsection

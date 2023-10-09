@@ -8,4 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class UserAclProfession extends Model
 {
     use HasFactory;
+    protected $table = 'user_acl_professions';
+    protected $fillable = [
+        'name',
+        'description',
+    ];
 }
