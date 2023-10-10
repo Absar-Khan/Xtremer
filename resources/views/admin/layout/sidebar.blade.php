@@ -9,12 +9,12 @@
             </a>
             <ul class="submenu">
                 <li>
-                    <a href="/admin/config/user">
+                    <a href="{{route('admin.users.index')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         List </a>
                 </li>
                 <li>
-                    <a href="/admin/config/user/create">
+                    <a href="{{route('admin.users.create')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         Create </a>
                 </li>
@@ -29,12 +29,12 @@
             </a>
             <ul class="submenu">
                 <li>
-                    <a href="/admin/config/user/role">
+                    <a href="{{route('admin.roles.index')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         List </a>
                 </li>
                 <li>
-                    <a href="/admin/config/user/role/create">
+                    <a href="{{route('admin.roles.create')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         Create </a>
                 </li>
@@ -49,12 +49,12 @@
             </a>
             <ul class="submenu">
                 <li>
-                    <a href="/admin/config/user/package">
+                    <a href="{{route('admin.package.index')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         List </a>
                 </li>
                 <li>
-                    <a href="/admin/config/user/package/create">
+                    <a href="{{route('admin.package.create')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         Create </a>
                 </li>

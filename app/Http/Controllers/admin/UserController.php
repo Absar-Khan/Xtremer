@@ -80,6 +80,41 @@ class UserController extends Controller
             abort(404);
         }
     }
+
+
+    public function create()
+    {
+       return view('admin.users.create');
+    }
+
+    public function store(Request $request){
+        // $rules = [
+        //     'email' => 'required|email|users:unique',
+        //     'login' => 'required|string|users:unique',
+        //     'password' => 'required|string|min:8|confirmed',
+        //     'lastname' => 'required|string',
+        //     'firstname' => 'required|string',
+        //     'active' => 'required|boolean',
+        //     'user_acl_role_id' => 'required|numeric',
+        //     'user_acl_profession_id' => 'nullable|numeric',
+        //     'user_acl_package_id' => 'nullable|numeric',
+        // ];
+    
+        // Validate the incoming request data
+        // $validatedData = $request->validate($rules);
+       $user=User::create($request->all());
+        if($user){
+            if($request->submit=="save"){
+                return redirect()->back()->with("success","added successfully");
+            }else if($request->submit=="Save & add new"){
+                return redirect()->route('admin.users.create')->with("success","added successfully");
+
+            }
+            return redirect()->route('admin.users.index');
+        }
+
+        abort(500);
+    }
     
 
     

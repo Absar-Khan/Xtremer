@@ -8,4 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 class UserAclRole extends Model
 {
     use HasFactory;
+    public $fillable = ['name', 'description', 'is_public'];
+
+    public function permissions()
+    {
+        return $this->belongsToMany(userAclPermisssion::class, 'user_acl', 'user_acl_role_id', 'user_acl_permission_id');
+    }
 }

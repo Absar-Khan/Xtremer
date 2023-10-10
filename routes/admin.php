@@ -10,6 +10,7 @@ use App\Http\Controllers\admin\FeedbackController;
 use App\Http\Controllers\admin\FinanceController;
 use App\Http\Controllers\admin\JobController;
 use App\Http\Controllers\admin\PackageController;
+use App\Http\Controllers\admin\RoleController;
 use App\Http\Controllers\admin\UserController;
 
 Route::get('admin/login', [LoginController::class,'showLoginForm'])->name('admin.login'); // Adjust the controller method as needed
@@ -30,6 +31,7 @@ Route::group(['middleware' => ['auth'], 'prefix' => 'admin'], function () {
     Route::resource('finance', FinanceController::class)->names('admin.finance');
     Route::resource('feedback', FeedbackController::class)->names('admin.feedback');
     Route::resource('config', ConfigController::class)->names('admin.config');
+    Route::resource('roles', RoleController::class)->names('admin.roles');
     
 
     // Route::get('/users', 'AdminController@users')->name('admin.users');

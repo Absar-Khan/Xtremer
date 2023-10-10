@@ -1,0 +1,169 @@
+@extends('admin.layout.app')
+@section('content')
+  
+        <div class="main-container container">
+           @include('admin.layout.sidebar')
+            <div class="col-lg-12 main-content">
+                <div id="breadcrumbs" class="breadcrumbs">
+                    <div id="menu-toggler-container" class="hidden-lg">
+                        <span id="menu-toggler">
+                            <i class="glyphicon glyphicon-new-window"></i>
+                            <span class="menu-toggler-text">Menu</span>
+                        </span>
+                    </div>
+                    <ul class="breadcrumb">
+                        <li>
+                            <i class="glyphicon glyphicon-home home-icon"></i>
+                            <a href="/admin">Dashboard</a>
+                        </li>
+                        <li>
+                            <a href="/admin/config">Config</a>
+                        </li>
+                        <li>
+                            <a href="/admin/config/user">User</a>
+                        </li>
+                        <li class="active">
+                            Create </li>
+                    </ul>
+                </div>
+                <div class="page-content">
+                    <form class="relative form-horizontal" action="{{route('admin.users.store')}}" method="post"
+                        enctype="application/x-www-form-urlencoded">
+                        @csrf
+                        <div class="form-group">
+                            <label class="required&#x20;control-label&#x20;col-lg-2" for="email">Email</label>
+                            <div class="col-lg-10">
+                                <input type="text" name="email" class="form-control" id="email" value>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="required&#x20;control-label&#x20;col-lg-2" for="login">Login</label>
+                            <div class="col-lg-10">
+                                <input type="text" name="login" class="form-control" id="login" value>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="required&#x20;control-label&#x20;col-lg-2" for="password">Password</label>
+                            <div class="col-lg-10">
+                                <input type="text" name="password" class="form-control" autocomplete="off"
+                                    id="password" value>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="required&#x20;control-label&#x20;col-lg-2" for="password_confirm">Password
+                                Confirm</label>
+                            <div class="col-lg-10">
+                                <input type="text" name="password_confirm" class="form-control" autocomplete="off"
+                                    id="password_confirm" value>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="required&#x20;control-label&#x20;col-lg-2" for="lastname">Lastname</label>
+                            <div class="col-lg-10">
+                                <input type="text" name="lastname" class="form-control" id="lastname" value>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="required&#x20;control-label&#x20;col-lg-2" for="firstname">Firstname</label>
+                            <div class="col-lg-10">
+                                <input type="text" name="firstname" class="form-control" id="firstname" value>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="required&#x20;control-label&#x20;col-lg-2" for="active">User Status</label>
+                            <div class="col-lg-10">
+                                <select name="active" class="form-control" id="active">
+                                    <option value="0">Disable</option>
+                                    <option value="1">Active</option>
+                                    <option value="2">Block</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group" id="role_select">
+                            <label class="required&#x20;control-label&#x20;col-lg-2" for="user_acl_role_id">Role</label>
+                            <div class="col-lg-10">
+                                <select name="user_acl_role_id" class="form-control">
+                                 @foreach (\App\Models\UserAclRole::all() as $role)
+                                 <option value="{{$role->id}}">{{$role->name}}</option>
+
+                                 @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div id="if_freelancer">
+                            <div class="form-group" id="if_emp">
+                                <label class="required&#x20;control-label&#x20;col-lg-2"
+                                    for="user_acl_profession_id">Category</label>
+                                <div class="col-lg-10">
+                                    <select name="user_acl_profession_id" class="form-control">
+                                        <option value="0">-- Select the category --</option>
+
+                                        @foreach (\App\Models\UserAclProfession::all() as $profession)
+                                         <option value="{{$profession->id}}">{{$profession->name}}</option>
+
+                                        @endforeach
+                                        
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group if_fre">
+                                <label class="required&#x20;control-label&#x20;col-lg-2"
+                                    for="user_acl_package_id">Package</label>
+                                <div class="col-lg-10">
+                                    <select name="user_acl_package_id" class="form-control">
+                                        <option value="0">-- Select the package --</option>
+                                        <option value="1">Gold</option>
+                                        <option value="2">Silver</option>
+                                        <option value="3">Bronze</option>
+                                        <option value="4">Free Subscription</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <input id="input-save" type="submit" class="btn btn-warning" value="Save" name="submit">
+                        <input id="input-save" type="submit" class="btn btn-warning" value="Save &amp; add new"
+                            name="addNew">
+                        <input id="input-save" type="submit" class="btn btn-warning" value="Save &amp; return to list"
+                            name="returnToList">
+                    </form>
+                    <script type="text/javascript">
+                        $(function() {
+                            Gc.saveCommand();
+                            Gc.checkDataChanged();
+                        });
+                        var role = $("#role_select select").val();
+                        if (role && role == 2) {
+                            $("#if_freelancer").show(700);
+                            $(".if_fre").show(700);
+                        }
+                        if (role && role == 3) {
+                            $("#if_freelancer").show(700);
+                            $(".if_fre").hide(700);
+                        }
+                        if (role && role != 3 && role != 2) {
+                            $("#if_freelancer").hide(700);
+                        }
+                        $("#role_select select").change(function() {
+                            var newRole = $("#role_select select").val();
+                            if (newRole && newRole == 2) {
+                                $("#if_freelancer").show(700);
+                                $(".if_fre").show(700);
+                            }
+                            if (newRole && newRole == 3) {
+                                $("#if_freelancer").show(700);
+                                $(".if_fre").hide(700);
+                            }
+                            if (newRole && newRole != 3 && newRole != 2) {
+                                $("#if_freelancer").hide(700);
+                            }
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+      
+    </body>
+
+    </html>
+@endsection

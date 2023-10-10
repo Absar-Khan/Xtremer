@@ -38,7 +38,7 @@
                                 <td>{{$category->name}}</td>
                                 <td>{{$category->description}}</td>
                                 <td class="text-center">
-                                    <a href="{{route('categories.edit' , $categories->id)}}" class="edit-line">
+                                    <a href="{{route('categories.edit' , $category->id)}}" class="edit-line">
                                         <img src="https://admin.locumkit.com/public/backend/images/icones/edit.png"
                                             alt="Edit">
                                     </a>
