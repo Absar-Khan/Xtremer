@@ -19,6 +19,10 @@ class CategoryController extends Controller
         $categories = UserAclProfession::find($id);
         return view('admin.category.edit');
     }
+    public function create()
+    {
+        return view('admin.category.create');
+    }
     public function update(Request $request, $id)
     {
         $validatedData = $request->validate([

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\UserAclPackage;
+use App\Models\UserAclPackageResource;
 use Illuminate\Http\Request;
 
 class PackageController extends Controller
@@ -15,8 +16,9 @@ class PackageController extends Controller
     }
     public function edit($id)
     {
-        $packages = UserAclPackage::find($id);
-        return view('admin.package.edit');
+        $package = UserAclPackage::find($id);
+        $resources = UserAclPackageResource::all();
+        return view('admin.package.edit', compact('resources', 'package'));
     }
     public function update(Request $request, $id)
     {
@@ -32,17 +34,36 @@ class PackageController extends Controller
             'name' => $validatedData['name'],
             'price' => $validatedData['price'],
             'description' => $validatedData['description'],
-            'user_acl_package_resources_ids_list' => $validatedData['user_acl_package_resources_ids_list'],
+            'user_acl_package_resources_ids_list' => json_encode($validatedData['user_acl_package_resources_ids_list']),
 
         ]);
 
 
         return redirect()->route('admin.package.index');
     }
+
+    public function store(Request $request)
+    {
+        ///validation here
+
+        UserAclPackage::create(array_merge($request->except(['user_acl_package_resources_ids_list', 'addNew']), ['user_acl_package_resources_ids_list' => json_encode($request->user_acl_package_resources_ids_list)]));
+
+        return redirect()->back()->with('success', 'Package added successfully');
+    }
+
     public function destroy($id)
     {
+        
         $package = UserAclPackage::find($id);
-        $package->destroy();
+        $package->delete();
         return redirect()->route('admin.package.index');
+    }
+
+
+    public function create(Request $request)
+    {
+        $resources = UserAclPackageResource::all();
+
+        return view('admin.package.create', compact('resources'));
     }
 }

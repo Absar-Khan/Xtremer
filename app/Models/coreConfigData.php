@@ -5,7 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class config extends Model
+class coreConfigData extends Model
 {
     use HasFactory;
+    public $table="core_config_data";
 }

@@ -69,12 +69,12 @@
             </a>
             <ul class="submenu">
                 <li>
-                    <a href="/admin/config/user/packageresource">
+                    <a href="{{route('admin.pkgresource.index')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         List </a>
                 </li>
                 <li>
-                    <a href="/admin/config/user/packageresource/create">
+                    <a href="{{route('admin.pkgresource.create')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         Create </a>
                 </li>
@@ -89,12 +89,12 @@
             </a>
             <ul class="submenu">
                 <li>
-                    <a href="/admin/config/user/professional">
+                    <a href="{{route('admin.category.index')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         List </a>
                 </li>
                 <li>
-                    <a href="/admin/config/user/professional/create">
+                    <a href="{{route('admin.category.create')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         Create </a>
                 </li>
