@@ -109,12 +109,12 @@
             </a>
             <ul class="submenu">
                 <li>
-                    <a href="/admin/config/user/question">
+                    <a href="{{route('admin.question.index')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         List </a>
                 </li>
                 <li>
-                    <a href="/admin/config/user/question/create">
+                    <a href="{{route('admin.question.create')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         Create </a>
                 </li>
@@ -144,12 +144,12 @@
             </a>
             <ul class="submenu">
                 <li>
-                    <a href="/admin/config/user/feedback">
+                    <a href="{{route('admin.feedback.index')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         List </a>
                 </li>
                 <li>
-                    <a href="/admin/config/user/feedback/create">
+                    <a href="{{route('admin.feedback.create')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         Create </a>
                 </li>
