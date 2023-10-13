@@ -1,6 +1,6 @@
 @extends('admin.layout.app')
 @section('content')
-   
+@inject('controller','App\Http\Controllers\admin\FinanceController' )
         <div class="main-container container">
             @include('admin.layout.sidebar')
 
@@ -24,8 +24,8 @@
                                     <div class="input-group pull-right">
                                         <select name="y" onchange="this.form.submit();"
                                             class="form-control pull-right">
-                                            <option value="2023" selected><a
-                                                    href="https://admin.locumkit.com/admin/config/user/finance?y=2023&c=3">2023</a>
+                                            <option value="2023" {{$controller->year==2023?'selected':''}}><a
+                                                    href="{{route('admin.finance.index',['y'=>'2023','c'=>$controller->year])}}">2023</a>
                                             </option>
                                             <option value="2022"><a
                                                     href="https://admin.locumkit.com/admin/config/user/finance?y=2022&c=3">2022</a>

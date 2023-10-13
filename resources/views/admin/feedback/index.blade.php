@@ -37,7 +37,7 @@
                                 <td>Hearcare specialists</td>
                                 <td class="text-center">
                                     <a href="/admin/config/user/professional/edit/9" class="edit-line">
-                                        <img src="https://admin.locumkit.com/public/backend/images/icones/edit.png"
+                                        <img src="/backend/images/icones/edit.png"
                                             alt="Edit">
                                     </a>
                                 </td>
@@ -48,7 +48,7 @@
                                 <td>Specialist in medical Dentist</td>
                                 <td class="text-center">
                                     <a href="/admin/config/user/professional/edit/1" class="edit-line">
-                                        <img src="https://admin.locumkit.com/public/backend/images/icones/edit.png"
+                                        <img src="/backend/images/icones/edit.png"
                                             alt="Edit">
                                     </a>
                                 </td>
@@ -59,7 +59,7 @@
                                 <td>Dispensing Optician / Contact lens Optician</td>
                                 <td class="text-center">
                                     <a href="/admin/config/user/professional/edit/10" class="edit-line">
-                                        <img src="https://admin.locumkit.com/public/backend/images/icones/edit.png"
+                                        <img src="/backend/images/icones/edit.png"
                                             alt="Edit">
                                     </a>
                                 </td>
@@ -70,7 +70,7 @@
                                 <td>Outrace Opticians</td>
                                 <td class="text-center">
                                     <a href="/admin/config/user/professional/edit/8" class="edit-line">
-                                        <img src="https://admin.locumkit.com/public/backend/images/icones/edit.png"
+                                        <img src="/backend/images/icones/edit.png"
                                             alt="Edit">
                                     </a>
                                 </td>
@@ -81,7 +81,7 @@
                                 <td>Specialist in Opticians</td>
                                 <td class="text-center">
                                     <a href="/admin/config/user/professional/edit/3" class="edit-line">
-                                        <img src="https://admin.locumkit.com/public/backend/images/icones/edit.png"
+                                        <img src="/backend/images/icones/edit.png"
                                             alt="Edit">
                                     </a>
                                 </td>
@@ -92,7 +92,7 @@
                                 <td>Special in Pharmacist</td>
                                 <td class="text-center">
                                     <a href="/admin/config/user/professional/edit/4" class="edit-line">
-                                        <img src="https://admin.locumkit.com/public/backend/images/icones/edit.png"
+                                        <img src="/backend/images/icones/edit.png"
                                             alt="Edit">
                                     </a>
                                 </td>

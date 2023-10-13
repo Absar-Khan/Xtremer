@@ -49,13 +49,13 @@
                                 <td>{{$role->description}}</td>
                                 <td class="text-center">
                                     <a href="{{route('admin.roles.edit',$role->id)}}" class="edit-line">
-                                        <img src="https://admin.locumkit.com/public/backend/images/icones/edit.png"
+                                        <img src="/backend/images/icones/edit.png"
                                             alt="Edit">
                                     </a>
                                 </td>
                                 <td class="text-center">
                                     <a href="{{route('admin.roles.destroy',$role->id)}}" class="delete-line">
-                                        <img src="https://admin.locumkit.com/public/backend/images/icones/delete.png"
+                                        <img src="/backend/images/icones/delete.png"
                                             alt="Delete">
                                     </a>
                                 </td>
