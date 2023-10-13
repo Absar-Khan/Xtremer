@@ -109,12 +109,12 @@
             </a>
             <ul class="submenu">
                 <li>
-                    <a href="/admin/config/user/question">
+                    <a href="{{route('viewQuestionindex')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         List </a>
                 </li>
                 <li>
-                    <a href="/admin/config/user/question/create">
+                    <a href="">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         Create </a>
                 </li>
@@ -129,7 +129,7 @@
             </a>
             <ul class="submenu">
                 <li>
-                    <a href="/admin/config/user/paymenthistory">
+                    <a href="{{route('payment.History')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         History </a>
                 </li>

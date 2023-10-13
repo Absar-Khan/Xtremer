@@ -65,6 +65,10 @@ class User extends Authenticatable implements MustVerifyEmail
 
     const USER_PROFESSION_DEFAULT = 3;
 
+    public function paymentInfo()
+    {
+        return $this->hasOne(UserPaymentInfo::class);
+    }
     public function role()
     {
         return $this->belongsTo(UserAclRole::class, "user_acl_role_id", "id");

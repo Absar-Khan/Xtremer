@@ -53,7 +53,14 @@ class PackageController extends Controller
 
     public function destroy($id)
     {
-        
+
+        $package = UserAclPackage::find($id);
+        $package->delete();
+        return redirect()->route('admin.package.index');
+    }
+    public function  packageDestroy($id)
+    {
+
         $package = UserAclPackage::find($id);
         $package->delete();
         return redirect()->route('admin.package.index');

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\UserPaymentInfo;
 use Illuminate\Http\Request;
 
 class paymentController extends Controller
@@ -13,6 +14,9 @@ class paymentController extends Controller
     public function index()
     {
         //
+        $paymentHistory=UserPaymentInfo::with('user')->get();
+
+        return view('admin.payment.index',compact('paymentHistory'));
     }
 
     /**

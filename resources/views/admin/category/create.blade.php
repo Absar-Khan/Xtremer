@@ -15,8 +15,17 @@
                     </ul>
                 </div>
                 <div class="page-content">
-                    <form class="relative form-horizontal" action="/admin/config/user/professional/create" method="post"
+                    @if (session('success'))
+                    <div class="alert alert-success alert-dismissible">
+                        {{ session('success') }}
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                @endif
+                    <form class="relative form-horizontal" action="{{route('category.create')}}" method="post"
                         enctype="application/x-www-form-urlencoded">
+                        @csrf
                         <div class="form-group">
                             <label class="required&#x20;control-label&#x20;col-lg-2" for="name">Profession
                                 Name</label>
