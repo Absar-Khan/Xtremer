@@ -28,7 +28,7 @@
                                                     href="{{route('admin.finance.index',['y'=>'2023','c'=>$controller->year])}}">2023</a>
                                             </option>
                                             <option value="2022"><a
-                                                    href="https://admin.locumkit.com/admin/config/user/finance?y=2022&c=3">2022</a>
+                                                    href="/admin/config/user/finance?y=2022&c=3">2022</a>
                                             </option>
                                         </select>
                                         <input type="hidden" value="3" name="c">
@@ -42,22 +42,22 @@
                         <div class="cat-tabs">
                             <ul>
                                 <li class><a
-                                        href="https://admin.locumkit.com/admin/config/user/finance?y=2023&c=9">Audiologists</a>
+                                        href="/admin/config/user/finance?y=2023&c=9">Audiologists</a>
                                 </li>
                                 <li class><a
-                                        href="https://admin.locumkit.com/admin/config/user/finance?y=2023&c=1">Dentistry</a>
+                                        href="/admin/config/user/finance?y=2023&c=1">Dentistry</a>
                                 </li>
                                 <li class><a
-                                        href="https://admin.locumkit.com/admin/config/user/finance?y=2023&c=10">Dispensing
+                                        href="/admin/config/user/finance?y=2023&c=10">Dispensing
                                         Optician / Contact lens Optician</a></li>
                                 <li class><a
-                                        href="https://admin.locumkit.com/admin/config/user/finance?y=2023&c=8">Domiciliary
+                                        href="/admin/config/user/finance?y=2023&c=8">Domiciliary
                                         Opticians</a></li>
                                 <li class="active"><a
-                                        href="https://admin.locumkit.com/admin/config/user/finance?y=2023&c=3">Optometry</a>
+                                        href="/admin/config/user/finance?y=2023&c=3">Optometry</a>
                                 </li>
                                 <li class><a
-                                        href="https://admin.locumkit.com/admin/config/user/finance?y=2023&c=4">Pharmacy</a>
+                                        href="/admin/config/user/finance?y=2023&c=4">Pharmacy</a>
                                 </li>
                             </ul>
                         </div>

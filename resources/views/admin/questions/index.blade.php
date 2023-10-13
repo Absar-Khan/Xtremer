@@ -1,61 +1,130 @@
 @extends('admin.layout.app')
 @section('content')
-    <div class="main-container container">
-        @include('admin.layout.sidebar')
-        <div class="col-lg-12 main-content">
-            <div id="breadcrumbs" class="breadcrumbs">
-                <div id="menu-toggler-container" class="hidden-lg">
-                    <span id="menu-toggler">
-                        <i class="glyphicon glyphicon-new-window"></i>
-                        <span class="menu-toggler-text">Menu</span>
-                    </span>
+@inject('controller', 'App\Http\Controllers\admin\UserController')
+        <div class="main-container container">
+          @include('admin.layout.sidebar')
+            <div class="col-lg-12 main-content">
+                <div id="breadcrumbs" class="breadcrumbs">
+                    <div id="menu-toggler-container" class="hidden-lg">
+                        <span id="menu-toggler">
+                            <i class="glyphicon glyphicon-new-window"></i>
+                            <span class="menu-toggler-text">Menu</span>
+                        </span>
+                    </div>
+                    <ul class="breadcrumb">
+                    </ul>
                 </div>
-                <ul class="breadcrumb">
-                </ul>
+                <div class="page-content">
+                    <div class="question">
+                        <div class="qus-tabs">
+                            <ul>
+                                <li class="active"><a
+                                        href="{{route('admin.question.index',['q'=>'Locum','c'=>$controller->profession])}}">Locum</a></li>
+                                <li class><a
+                                        href="{{route('admin.question.index',['q'=>'Employer','c'=>$controller->profession])}}">Employer</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div id="fre-tab">
+                            <div class="cat-tabs">
+                                <ul>
+                                    @foreach ($controller->professionslist as $profession)
+                                         <li class="active"><a
+                                            href="{{route('admin.question.index',['q'=>$controller->role,'c'=>$profession->id])}}"">{{$profession->name}}</a>
+                                    </li>
+                                    @endforeach
+                                   
+                                    
+                                </ul>
+                            </div>
+                            <table class="table clickable table-striped table-hover">
+                                <colgroup>
+
+                                    <col width="50%">
+                                    <col width="10%">
+                                    <col width="10%">
+                                    <col width="10%">
+                                    <col width="1%">
+                                    <col width="1%">
+                                </colgroup>
+                                <thead>
+                                    @foreach ($UserQuestion as $question)
+                                        
+                                    @endforeach
+                                    <tr>
+
+                                        <th>Question</th>
+                                        <th>Type</th>
+                                        <th>Option Value</th>
+                                        <th>Sort Order</th>
+                                        <th class="text-center">Edit</th>
+                                        <th class="text-center">Delete</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach ($UserQuestion as $q)
+                                        <tr>
+
+                                        <td>Question one for locum ?</td>
+                                        <td>Select Option </td>
+                                        <td>
+                                            <p>1. opton1</p>
+                                            <p>2. option2</p>
+                                            <p>3. option3</p>
+                                            <p>4. option4</p>
+                                            <p>5. option5</p>
+                                            <p>6. option6</p>
+                                            <p>7. option7</p>
+                                            <p>8. op8</p>
+                                        </td>
+                                        <td>0</td>
+                                        <td class="text-center">
+                                            <a href="/admin/config/user/question/edit/1" class="edit-line">
+                                                <img src="https://admin.locumkit.com/public/backend/images/icones/edit.png"
+                                                    alt="Edit">
+                                            </a>
+                                        </td>
+                                        <td class="text-center">
+                                            <a href="/admin/config/user/question/delete/1" class="delete-line">
+                                                <img src="https://admin.locumkit.com/public/backend/images/icones/delete.png"
+                                                    alt="Delete">
+                                            </a>
+                                        </td>
+                                    </tr> 
+                                    @endforeach
+                                   
+                              
+                                </tbody>
+                            </table>
+                            <div class="pagination">
+                                <link rel="stylesheet"
+                                    href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.1/css/font-awesome.min.css">
+                                <p class="clearfix">
+                                <ul class="paginator-div">
+                                </ul>
+                                </p>
+                            </div>
+                        </div>
+                        <script type="text/javascript">
+                            Gc.initTableList();
+                        </script>
+                        <style>
+                            table tr td:nth-child(3) {
+                                height: 135px;
+                                overflow: auto;
+                                display: block;
+                            }
+                        </style>
+                    </div>
+                </div>
             </div>
-            <div class="page-content">
-                <table class="table clickable table-striped table-hover">
-                    <colgroup>
-                        <col width="30%">
-                        <col width="40%">
-                        <col width="20%">
-                        <col width="5%">
-                        <col width="5%">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Privileges</th>
-                            <th class="text-center">Edit</th>
-                            <th class="text-center">Delete</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($packages as $pkg)
-<tr>
-                        <td>{{ $pkg->id }}</td>
-                        <td> {{ $pkg->resource_key }} </td>
-                        <td class="text-center">
-                            <a href="{{route('admin.package.edit', $pkg) }}" class="edit-line">
-                                <img src="/backend/images/icones/edit.png"
-                                    alt="Edit">
-                            </a>
-                        </td>
-                        
-                        <td class="text-center">
-                            <a href="{{route('admin.package.destroy', $pkg) }}" class="delete-line">
-                                <img src="/backend/images/icones/delete.png"
-                                    alt="Delete">
-                            </a>
-                        </td>
-                    </tr>
-                        @endforeach
+            <script type="text/javascript">
+                Gc.keepAlive('/admin/keep-alive');
+            </script>
+            <a class="btn-scroll-up btn btn-small btn-inverse" id="btn-scroll-up" href="#">
+                <i class="glyphicon glyphicon-open"></i>
+            </a>
+    </body>
 
-
-                    </tbody>
-                </table>
-
-            </div>
-        </div>
-    </div>
+    </html>
 @endsection

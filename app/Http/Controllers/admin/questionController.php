@@ -2,18 +2,27 @@
 
 namespace App\Http\Controllers\admin;
 
-use App\Http\Controllers\Controller;
+use App\Models\UserQuestion;
 use Illuminate\Http\Request;
+use App\Models\UserAclProfession;
+use App\Http\Controllers\Controller;
 
 class questionController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    public $role,$profession,$professionslist;
+
+    public function __construct(Request $request)
+    {
+        $this->role = $request->input('q','Locum');
+        $this->profession = $request->input('c',null);
+        $this->professionslist=UserAclProfession::where('is_active',0)->get();
+    }
     public function index()
     {
-        
-        return view('admin.questions.index');
+
+        $UserQuestion=UserQuestion::latest()->get();
+       return view('admin.questions.index',compact('UserQuestion'));
+
     }
 
     /**

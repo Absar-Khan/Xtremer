@@ -13,6 +13,7 @@ use App\Http\Controllers\admin\CategoryController;
 use App\Http\Controllers\admin\FeedbackController;
 use App\Http\Controllers\admin\auth\logincontroller;
 use App\Http\Controllers\admin\pkgresourceController;
+use App\Http\Controllers\admin\questionController;
 
 Route::get('admin/login', [LoginController::class,'showLoginForm'])->name('admin.login'); // Adjust the controller method as needed
 
@@ -34,6 +35,7 @@ Route::group(['middleware' => ['auth'], 'prefix' => 'admin'], function () {
     Route::resource('config', ConfigController::class)->names('admin.config');
     Route::resource('roles', RoleController::class)->names('admin.roles');
     Route::resource('pacakgeResource', pkgresourceController::class)->names('admin.pkgresource');
+    Route::resource('question', questionController::class)->names('admin.question');
     
 
     // Route::get('/users', 'AdminController@users')->name('admin.users');
