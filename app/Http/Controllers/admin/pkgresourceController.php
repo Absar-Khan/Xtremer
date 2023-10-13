@@ -28,7 +28,7 @@ class pkgresourceController extends Controller
             'resource_key' => 'required|max:255',
             'resource_value' => 'required',
             'allow_count' => 'required|numeric',
-         
+
         ]);
         $package->update($validatedData);
 
@@ -47,10 +47,10 @@ class pkgresourceController extends Controller
 
     public function destroy($id)
     {
-        
+
         $package = UserAclPackageResource::find($id);
         $package->delete();
-        return redirect()->route('admin.pkgresource.index');
+        return redirect()->route('admin.pkgresource.index')->with('success','deleted successfully');
     }
 
 

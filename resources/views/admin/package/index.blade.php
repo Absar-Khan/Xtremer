@@ -39,8 +39,10 @@
                                 <td>{{$pkg->description}}</td>
                                 <td>{{$pkg->price}}</td>
                                 <td class="text-center">
+
                                     <a href="{{route('admin.package.edit',$pkg)}}" class="edit-line">
                                         <img src="/backend/images/icones/edit.png"
+
                                             alt="Edit">
                                     </a>
                             </td>
@@ -48,12 +50,12 @@
                                     <form action="{{ route('admin.package.destroy', $pkg->id) }}" method="POST">
                                         @csrf
                                         @method('DELETE')
-                                        
+
                                         <button type="submit" class="delete-line">
                                             <img src="/backend/images/icones/delete.png" alt="Delete">
                                         </button>
                                     </form>
-                                    
+
                                 </td>
                             </tr>
                             @endforeach

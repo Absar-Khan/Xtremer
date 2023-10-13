@@ -17,4 +17,9 @@ class UserPaymentInfo extends Model
         "payment_status",
         "payment_token"
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }
