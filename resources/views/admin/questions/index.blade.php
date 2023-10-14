@@ -33,8 +33,8 @@
                                             href="{{route('admin.question.index',['q'=>$controller->role,'c'=>$profession->id])}}"">{{$profession->name}}</a>
                                     </li>
                                     @endforeach
-                                   
-                                    
+
+
                                 </ul>
                             </div>
                             <table class="table clickable table-striped table-hover">
@@ -49,7 +49,7 @@
                                 </colgroup>
                                 <thead>
                                     @foreach ($UserQuestion as $question)
-                                        
+
                                     @endforeach
                                     <tr>
 
@@ -64,22 +64,23 @@
                                 <tbody>
                                     @foreach ($UserQuestion as $q)
                                         <tr>
+                                            {{-- @dd($UserQuestion) --}}
+                                            <td>{{ $role === 'Employer' ? $q->employer_question : $q->freelancer_question }}</td>
+                                            <td>Select Option</td>
+                                            <td>
+                                                @php
+                                                    $options = json_decode($q->values, true);
+                                                @endphp
 
-                                        <td>Question one for locum ?</td>
-                                        <td>Select Option </td>
-                                        <td>
-                                            <p>1. opton1</p>
-                                            <p>2. option2</p>
-                                            <p>3. option3</p>
-                                            <p>4. option4</p>
-                                            <p>5. option5</p>
-                                            <p>6. option6</p>
-                                            <p>7. option7</p>
-                                            <p>8. op8</p>
-                                        </td>
-                                        <td>0</td>
+                                                @if ($options)
+                                                    @foreach ($options as $index => $option)
+                                                        <p>{{ $index + 1 }}. {{ $option }}</p>
+                                                    @endforeach
+                                                @endif
+                                            </td>
+                                        <td>{{ $q->sort_order }}</td>
                                         <td class="text-center">
-                                            <a href="/admin/config/user/question/edit/1" class="edit-line">
+                                            <a href="{{ route('admin.question.edit',$q) }}" class="edit-line">
                                                 <img src="https://admin.locumkit.com/public/backend/images/icones/edit.png"
                                                     alt="Edit">
                                             </a>
@@ -90,10 +91,10 @@
                                                     alt="Delete">
                                             </a>
                                         </td>
-                                    </tr> 
+                                    </tr>
                                     @endforeach
-                                   
-                              
+
+
                                 </tbody>
                             </table>
                             <div class="pagination">

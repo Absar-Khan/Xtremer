@@ -17,13 +17,33 @@ class questionController extends Controller
         $this->profession = $request->input('c',null);
         $this->professionslist=UserAclProfession::where('is_active',0)->get();
     }
+    // public function index()
+    // {
+
+    //   $UserQuestion=UserQuestion::latest()->get();
+    //    return view('admin.questions.index',compact('UserQuestion'));
+
+    // }
+
+
     public function index()
-    {
+{
+    // $userQuestionsQuery = UserQuestion::query();
+    $UserQuestion=UserQuestion::latest()->get();
 
-        $UserQuestion=UserQuestion::latest()->get();
-       return view('admin.questions.index',compact('UserQuestion'));
+   $data=UserQuestion::all();
+   $role=$this->role;
 
-    }
+
+
+    // Paginate the results
+    // $userQuestions = $userQuestionsQuery->paginate(10); // Adjust the number of items per page as needed
+
+    return view('admin.questions.index', compact('UserQuestion','data','role'));
+}
+
+
+
 
     /**
      * Show the form for creating a new resource.
@@ -53,10 +73,14 @@ class questionController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
-    {
-        //
-    }
+     public function edit(int $id)
+{
+    $data = UserQuestion::findOrFail($id);
+    $userAclProfessions = UserAclProfession::all(); // Fetch the professions
+
+    return view('admin.questions.edit', compact('data', 'userAclProfessions'));
+}
+
 
     /**
      * Update the specified resource in storage.
