@@ -17,15 +17,26 @@
                     </ul>
                 </div>
                 <div class="page-content">
-                    <form class="relative form-horizontal" action="{{route('categories.update' , $categories->id)}}" method="post"
+                    @if (session('success'))
+                    <div class="alert alert-success alert-dismissible">
+                        {{ session('success') }}
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                @endif
+                  
+                    <form class="relative form-horizontal" action="{{route('categories.update', $categories->id)}}" method="post"
                     @csrf
+
                         enctype="application/x-www-form-urlencoded">
+                        @csrf
                         <div class="form-group">
                             <label class="required&#x20;control-label&#x20;col-lg-2" for="name">Profession
                                 Name</label>
                             <div class="col-lg-10">
                                 <input type="text" name="name" class="form-control" id="name"
-                                    value="Audiologists">
+                                    value="{{$category->name}}">
                             </div>
                         </div>
                         <div class="form-group">
@@ -33,7 +44,7 @@
                             <div class="col-lg-10">
                                 <div id="qus_field">
                                     <p><input type="text" name="description" class="form-control" id="description"
-                                            value="Hearcare&#x20;specialists"></p>
+                                            value="{{$category->description}}"></p>
                                 </div>
 
                             </div>

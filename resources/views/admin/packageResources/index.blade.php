@@ -14,6 +14,14 @@
                 </ul>
             </div>
             <div class="page-content">
+                @if (session('success'))
+                <div class="alert alert-success alert-dismissible">
+                    {{ session('success') }}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            @endif
                 <table class="table clickable table-striped table-hover">
                     <colgroup>
                         <col width="30%">
@@ -41,12 +49,17 @@
                                     alt="Edit">
                             </a>
                         </td>
-                        
+
                         <td class="text-center">
-                            <a href="{{route('admin.pkgresource.destroy', $pkg) }}" class="delete-line">
-                                <img src="/backend/images/icones/delete.png"
-                                    alt="Delete">
-                            </a>
+
+                            <form action="{{ route('admin.pkgresource.destroy', $pkg->id) }}" method="POST">
+                                @csrf
+                                @method('DELETE')
+
+                                <button type="submit" class="delete-line">
+                                    <img src="/backend/images/icones/delete.png" alt="Delete">
+                                </button>
+                            </form>
                         </td>
                     </tr>
                         @endforeach

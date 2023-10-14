@@ -19,8 +19,10 @@ class questionController extends Controller
     }
     public function index()
     {
+
         $UserQuestion=UserQuestion::latest()->get();
        return view('admin.questions.index',compact('UserQuestion'));
+
     }
 
     /**
@@ -29,6 +31,7 @@ class questionController extends Controller
     public function create()
     {
         //
+        return view('admin.questions.create');
     }
 
     /**

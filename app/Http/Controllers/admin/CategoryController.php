@@ -16,14 +16,14 @@ class CategoryController extends Controller
     }
     public function edit($id)
     {
-        $categories = UserAclProfession::find($id);
-        return view('admin.category.edit');
+        $category = UserAclProfession::find($id);
+        return view('admin.category.edit',compact('category'));
     }
     public function create()
     {
         return view('admin.category.create');
     }
-    public function update(Request $request, $id)
+    public function categoryUpdate(Request $request, $id)
     {
         $validatedData = $request->validate([
             'name' => 'required',
@@ -38,7 +38,23 @@ class CategoryController extends Controller
         ]);
 
 
-        return redirect()->route('admin.categories.index')->with('Success', 'Data has been updated');
+        return redirect()->back()->with('Success', 'Data has been updated');
+    }
+
+    public function categoryCreate(Request $request)
+    {
+        $validatedData = $request->validate([
+            'name' => 'required',
+            'description' => 'required',
+        ]);
+        UserAclProfession::create([
+            'name' => $validatedData['name'],
+            'description' => $validatedData['description'],
+        ]);
+        return redirect()->back()->with('success','category created successfully');
+
+
+
     }
 
 }
