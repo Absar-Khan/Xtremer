@@ -637,52 +637,52 @@ var Gc = (function($)
             });
         },
 
-        showDeleteDialog: function($url, $elementToRemove)
-        {
-            var $string = 'These items will be permanently deleted and cannot be recovered. Are you sure?',
-            $template = '<div id="dialog" title=""> \
-                    <p>' + Translator.translate($string) + '</p> \
-                </div>';
+        // showDeleteDialog: function($url, $elementToRemove)
+        // {
+        //     var $string = 'These items will be permanently deleted and cannot be recovered. Are you sure?',
+        //     $template = '<div id="dialog" title=""> \
+        //             <p>' + Translator.translate($string) + '</p> \
+        //         </div>';
 
-            $($template).dialog({
-                bgiframe :  false,
-                resizable : false,
-                modal :     true,
-                title:      '<div class="widget-header widget-header-small"> \
-                    <h4><i class="glyphicon glyphicon-warning-sign"></i> \
-                    ' + Translator.translate('Delete element') + '</h4></div>',
-                overlay     : {
-                    backgroundColor: '#000',
-                    opacity: 0.5
-                },
-                buttons: [
-                    {
-                        'text':  Translator.translate('Cancel'),
-                        'class': 'btn btn-warning',
-                        'click': function() {
-                            $(this).dialog('close');
+        //     $($template).dialog({
+        //         bgiframe :  false,
+        //         resizable : false,
+        //         modal :     true,
+        //         title:      '<div class="widget-header widget-header-small"> \
+        //             <h4><i class="glyphicon glyphicon-warning-sign"></i> \
+        //             ' + Translator.translate('Delete element') + '</h4></div>',
+        //         overlay     : {
+        //             backgroundColor: '#000',
+        //             opacity: 0.5
+        //         },
+        //         buttons: [
+        //             {
+        //                 'text':  Translator.translate('Cancel'),
+        //                 'class': 'btn btn-warning',
+        //                 'click': function() {
+        //                     $(this).dialog('close');
 
-                            return false;
-                        }
-                    },
-                    {
-                        'text':  Translator.translate('Confirm'),
-                        'class': 'btn btn-danger btn-mini',
-                        'click': function() {
-                            $.get($url, function(data) {
-                                if(data.success === true) {
-                                    $elementToRemove.remove();
-                                }
-                            });
+        //                     return false;
+        //                 }
+        //             },
+        //             {
+        //                 'text':  Translator.translate('Confirm'),
+        //                 'class': 'btn btn-danger btn-mini',
+        //                 'click': function() {
+        //                     $.get($url, function(data) {
+        //                         if(data.success === true) {
+        //                             $elementToRemove.remove();
+        //                         }
+        //                     });
 
-                            $(this).dialog('close');
+        //                     $(this).dialog('close');
 
-                            return true;
-                        }
-                    }
-                ]
-            });
-        },
+        //                     return true;
+        //                 }
+        //             }
+        //         ]
+        //     });
+        // },
 
         showCopyForm: function($url, $action, $options)
         {

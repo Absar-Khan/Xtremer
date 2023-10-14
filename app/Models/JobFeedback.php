@@ -36,4 +36,9 @@ class JobFeedback extends Model
     {
         return $this->belongsTo(JobPost::class, "job_id", "id");
     }
+
+
+    // JobFeedback.php
+
+
 }

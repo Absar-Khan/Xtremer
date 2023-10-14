@@ -26,6 +26,9 @@ class CreateUserTable extends Migration
 			$table->rememberToken();
 			$table->timestamps();
 		});
+
+
+        
 	}
 
 	public function down()

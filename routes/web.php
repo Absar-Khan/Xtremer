@@ -256,12 +256,12 @@ Route::prefix('email-grouping')->name('email-grouping.')->group(function () {
     });
 
 });
-Route::post('/category/create',[CategoryController::class,'categoryCreate'])->name('category.create');
-Route::post('/category/update/{id}',[CategoryController::class,'categoryUpdate'])->name('categories.update');
-Route::post('/admin/pkgresource/destroy/{id}',[pkgresourceController::class,'packageDestroy'])->name('admin.pkgresource.destroy');
+// Route::post('/category/create',[CategoryController::class,'categoryCreate'])->name('category.create');
+// Route::post('/category/update/{id}',[CategoryController::class,'categoryUpdate'])->name('categories.update');
+// Route::post('/admin/pkgresource/destroy/{id}',[pkgresourceController::class,'packageDestroy'])->name('admin.pkgresource.destroy');
 
-Route::get('/viewQuestionindex',[questionController::class,'index'])->name('viewQuestionindex');
-Route::get('/viewQuestioncreate',[questionController::class,'create'])->name('viewQuestioncreate');
+// Route::get('/viewQuestionindex',[questionController::class,'index'])->name('viewQuestionindex');
+// Route::get('/viewQuestioncreate',[questionController::class,'create'])->name('viewQuestioncreate');
 
 // Route::controller(PackageController::class)->group(function () {
 //     Route::get('/categories.edit/{id}', 'edit')->name('categories.edit');
@@ -280,7 +280,7 @@ Route::get('/viewQuestioncreate',[questionController::class,'create'])->name('vi
 //Email service route
 
 
-Route::get('/payment.History',[paymentController::class,'index'])->name('payment.History');
+// Route::get('/payment.History',[paymentController::class,'index'])->name('payment.History');
 Route::view('test', 'admin.users.index');
 
 

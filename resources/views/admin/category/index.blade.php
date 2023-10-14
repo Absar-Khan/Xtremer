@@ -15,6 +15,14 @@
                     </ul>
                 </div>
                 <div class="page-content">
+                    @if (session('success'))
+                    <div class="alert alert-success alert-dismissible">
+                        {{ session('success') }}
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                @endif
                     <table class="table clickable table-striped table-hover">
                         <colgroup>
                             <col width="30%">

@@ -25,9 +25,9 @@
                         </button>
                     </div>
                 @endif
-                  
-                    <form class="relative form-horizontal" action="{{route('categories.update', $categories->id)}}" method="post"
-                    @csrf
+
+                    <form class="relative form-horizontal" action="{{route('categories.update', $category->id)}}" method="post"
+
 
                         enctype="application/x-www-form-urlencoded">
                         @csrf
