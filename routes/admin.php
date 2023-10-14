@@ -14,6 +14,8 @@ use App\Http\Controllers\admin\FeedbackController;
 use App\Http\Controllers\admin\auth\logincontroller;
 use App\Http\Controllers\admin\pkgresourceController;
 use App\Http\Controllers\admin\questionController;
+use App\Http\Controllers\admin\paymentController;
+
 
 Route::get('admin/login', [LoginController::class,'showLoginForm'])->name('admin.login'); // Adjust the controller method as needed
 
@@ -36,7 +38,21 @@ Route::group(['middleware' => ['auth'], 'prefix' => 'admin'], function () {
     Route::resource('roles', RoleController::class)->names('admin.roles');
     Route::resource('pacakgeResource', pkgresourceController::class)->names('admin.pkgresource');
     Route::resource('question', questionController::class)->names('admin.question');
-    
+
+    Route::post('/category/create',[CategoryController::class,'categoryCreate'])->name('category.create');
+Route::post('/category/update/{id}',[CategoryController::class,'categoryUpdate'])->name('categories.update');
+Route::post('/admin/pkgresource/destroy/{id}',[pkgresourceController::class,'packageDestroy'])->name('admin.pkgresource.destroy');
+
+Route::get('/viewQuestionindex',[questionController::class,'index'])->name('viewQuestionindex');
+Route::get('/viewQuestioncreate',[questionController::class,'create'])->name('viewQuestioncreate');
+Route::get('/payment.History',[paymentController::class,'index'])->name('payment.History');
+
+Route::get('/feedback.Edit/{id}',[FeedbackController::class,'FeedbackEdit'])->name('feedback.Edit');
+Route::post('/Feedback.update/{id}',[FeedbackController::class, 'FeedbackUpdate'])->name('Feedback.update');
+
+Route::DELETE('/feedback/del/{id}',[FeedbackController::class,'feedbackDel'])->name('feedback.del');
+
+
 
     // Route::get('/users', 'AdminController@users')->name('admin.users');
 });

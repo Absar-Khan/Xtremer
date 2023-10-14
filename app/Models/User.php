@@ -207,4 +207,18 @@ class User extends Authenticatable implements MustVerifyEmail
         }
         return null;
     }
+
+
+    // User.php
+
+public function feedbackGiven()
+{
+    return $this->hasMany(JobFeedback::class, 'employer_id');
+}
+
+public function feedbackReceived()
+{
+    return $this->hasMany(JobFeedback::class, 'freelancer_id');
+}
+
 }
