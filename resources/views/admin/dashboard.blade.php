@@ -22,26 +22,26 @@
                     <div class="dashbord-short-links">
                         <div class="col-md-3 col-sm-6 col-xs-12">
                             <div class="dashbord-btn">
-                                <a href="/admin/config/user" class="dashbord-btn-link"><i
-                                        class="glyphicon glyphicon-user"></i> &nbsp; Users</a>
+                                <a href="{{route('admin.users.index')}}" class="dashbord-btn-link"><i
+                                        class="glyphicon glyphicon-user"></i>   Users</a>
                             </div>
                         </div>
                         <div class="col-md-3 col-sm-6 col-xs-12">
                             <div class="dashbord-btn">
-                                <a href="/admin/config/user/job" class="dashbord-btn-link"><i
-                                        class="glyphicon glyphicon-briefcase"></i> &nbsp;Jobs</a>
+                                <a href="{{route('admin.jobs.index')}}" class="dashbord-btn-link"><i
+                                        class="glyphicon glyphicon-briefcase"></i>  Jobs</a>
                             </div>
                         </div>
                         <div class="col-md-3 col-sm-6 col-xs-12">
                             <div class="dashbord-btn">
-                                <a href="/admin/config/user/finance" class="dashbord-btn-link"><i
-                                        class="glyphicon glyphicon-gbp"></i> &nbsp;Finance</a>
+                                <a href="{{route('admin.finance.index')}}" class="dashbord-btn-link"><i
+                                        class="glyphicon glyphicon-gbp"></i>  Finance</a>
                             </div>
                         </div>
                         <div class="col-md-3 col-sm-6 col-xs-12">
                             <div class="dashbord-btn">
-                                <a href="/admin/config/user/feedback/user-feedback" class="dashbord-btn-link"><i
-                                        class="glyphicon glyphicon-star-empty"></i> &nbsp;Feedback</a>
+                                <a href="{{route('admin.feedback.index')}}" class="dashbord-btn-link"><i
+                                        class="glyphicon glyphicon-star-empty"></i>  Feedback</a>
                             </div>
                         </div>
                     </div>
@@ -149,7 +149,7 @@
             <script type="text/javascript">
                 $(function() {
                     var userData = {
-                        labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"],
+                        labels:@json($months),
                         datasets: [{
                                 label: "Locums",
                                 fillColor: "rgba(220,220,220,0.5)",
@@ -158,7 +158,7 @@
                                 pointStrokeColor: "#fff",
                                 pointHighlightFill: "#fff",
                                 pointHighlightStroke: "rgba(220,220,220,1)",
-                                data: [0, 0, 5, 5, 4, 15, 17, 9, 14, 1]
+                                data: @json($locumCounts)
                             },
                             {
                                 label: "Employer",
@@ -168,7 +168,7 @@
                                 pointStrokeColor: "#fff",
                                 pointHighlightFill: "#fff",
                                 pointHighlightStroke: "rgba(151,187,205,1)",
-                                data: [0, 0, 1, 4, 1, 2, 1, 1, 2, 0]
+                                data:@json($employeeCounts)
                             }
                         ]
                     };
@@ -210,13 +210,13 @@
 
 
                     var data = [{
-                            value: 82,
+                            value: @json($allusersCount),
                             color: "#00a9e0",
                             highlight: "#0498c7",
                             label: "Total Users"
                         },
                         {
-                            value: 28,
+                            value: @json($alljobPost),
                             color: "#f75b36",
                             highlight: "#ea4821",
                             label: "Total Jobs"
