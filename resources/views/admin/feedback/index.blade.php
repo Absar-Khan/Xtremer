@@ -1,6 +1,7 @@
 @extends('admin.layout.app')
 @section('content')
 
+
 <div class="main-container container">
             @include('admin.layout.sidebar')
 
@@ -121,3 +122,4 @@ $statusOptions = [
 <i class="glyphicon glyphicon-open"></i>
 </a>
         @endsection
+
