@@ -1,6 +1,8 @@
 <?php
 
 namespace App\Http\Controllers\admin;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 use Illuminate\Http\Request;
 use App\Models\UserAclPackage;
@@ -38,7 +40,31 @@ class pkgresourceController extends Controller
 
     public function store(Request $request)
     {
-        ///validation here
+
+        $rules = [
+            'resource_key' => ['required', 'max:255', Rule::unique('user_acl_package_resources')],
+            'resource_value' => 'required',
+            'allow_count' => 'required|numeric',
+        ];
+
+
+        $messages = [
+            'resource_key.required' => 'The Privilege Key field is required.',
+            'resource_key.max' => 'The Privilege Key field may not be greater than 255 characters.',
+            'resource_value.required' => 'The Privilege field is required.',
+            'allow_count.required' => 'The Privilege value field is required.',
+            'allow_count.numeric' => 'The Privilege value must be a number.',
+        ];
+
+        $validator = Validator::make($request->all(), $rules, $messages);
+
+        if ($validator->fails()) {
+            return redirect()
+                ->back()
+                ->withErrors($validator)
+                ->withInput();
+        }
+
 
         UserAclPackageResource::create(array_merge($request->except(['user_acl_package_resources_ids_list', 'addNew']), ['user_acl_package_resources_ids_list' => json_encode($request->user_acl_package_resources_ids_list)]));
 

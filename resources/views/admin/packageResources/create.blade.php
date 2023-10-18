@@ -19,24 +19,33 @@
                 <form class="relative form-horizontal" action="{{ route('admin.pkgresource.store') }}" method="post"
                     enctype="application/x-www-form-urlencoded">
                     @csrf
-                    
-                    
+
+
                     <div class="form-group">
                         <label class="required control-label col-lg-2" for="name">Privilege Key</label>
                         <div class="col-lg-10">
                             <input type="text" name="resource_key" class="form-control" id="name" value>
+                            @error('resource_key')
+                        <div class="text-danger">{{ $message }}</div>
+                        @enderror
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="optional control-label col-lg-2" for="resource_value">Privilege</label>
                         <div class="col-lg-10">
                             <input type="text" name="resource_value" class="form-control" id="resource_value" value>
+                            @error('resource_value')
+                        <div class="text-danger">{{ $message }}</div>
+                        @enderror
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="required control-label col-lg-2" for="name">Privilege value</label>
                         <div class="col-lg-10">
                             <input type="number" name="resource_allow_count" class="form-control" id="name" value>
+                            @error('resource_allow_count')
+                        <div class="text-danger">{{ $message }}</div>
+                        @enderror
                         </div>
                     </div>
                     <input id="input-save" type="submit" class="btn btn-warning" value="Save" name="submit">
