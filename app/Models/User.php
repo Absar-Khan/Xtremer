@@ -221,4 +221,15 @@ public function feedbackReceived()
     return $this->hasMany(JobFeedback::class, 'freelancer_id');
 }
 
+
+
+//  aded for admin apnel
+
+
+public function financeIncomes()
+{
+    return $this->hasMany(FinanceIncome::class, 'freelancer_id', 'id');
+}
+
+
 }

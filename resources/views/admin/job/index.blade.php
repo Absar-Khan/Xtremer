@@ -72,13 +72,13 @@
                                 <tr>
                                 <td data-order="{{$job->id}}">#{{$job->id}}</td>
                                 <td>{{$job->job_title}}</td>
-                                <td>{{$job->job_type}} --- ||</td>
+                                <td>{{$job->category->name}}</td>
                                 <td data-order="{{$job->job_start_time}}">{{$job->job_start_time}}</td>
                                 <td data-order="{{$job->job_rate}}">{{$job->job_rate}}</td>
                                 <td style="text-align:center;">{{$job->employer_id}}</td>
-                                <td>{{$job->employer->name}}</td>
-                                <td data-order="1">{{$job->user_acl_profession_id}}</td>
-                                <td>{{$job->job_status}}</td>
+                                <td>{{$job->employer->firstname." ".$job->employer->lastname}}</td>
+                                <td data-order="1">{{$job->getAcceptedFreelancerData()['id']}}</td>
+                                <td>{{$job->getAcceptedFreelancerData()['name']}}</td>
                                 <td>
                                     <sapn style="color: green;   font-weight: 700;">Accepted</span>
                                 </td>

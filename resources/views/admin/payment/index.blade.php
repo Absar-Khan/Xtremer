@@ -251,7 +251,7 @@
                         <td>{{$paymentHistory->price}}</td>
                         <td>{{$paymentHistory->payment_type}}</td>
                         <td>{{$paymentHistory->payment_token}}</td>
-                        <td> <a href="/admin/config/user/paymenthistory/updatepending/70">{{$paymentHistory->payment_status}}</a></td>
+                        <td> <a href="/admin/config/user/paymenthistory/updatepending/70">{{$paymentHistory->payment_status==1?"Paid":"UnPaid"}}</a></td>
                         <td class="text-center">
                             <a href="/admin/config/user/paymenthistory/delete/70" class="delete-line">
                                 <img src="https://admin.locumkit.com/public/backend/images/icones/delete.png"

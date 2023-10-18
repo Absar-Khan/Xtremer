@@ -9,6 +9,8 @@ use Illuminate\Http\Request;
 
 class PackageController extends Controller
 {
+
+//  ### table name ------- user_acl_packages
     public function index()
     {
         $packages = UserAclPackage::latest()->get();

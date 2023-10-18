@@ -9,6 +9,10 @@ use App\Models\UserAclPackageResource;
 
 class pkgresourceController extends Controller
 {
+
+    // protected $name = 'user_acl_package_resources';
+    // resource_key must be uniqque
+
     public function index()
     {
         $packages = UserAclPackageResource::latest()->get();
@@ -38,6 +42,8 @@ class pkgresourceController extends Controller
 
     public function store(Request $request)
     {
+
+        // resource_key must be uniqid
         ///validation here
 
         UserAclPackageResource::create(array_merge($request->except(['user_acl_package_resources_ids_list', 'addNew']), ['user_acl_package_resources_ids_list' => json_encode($request->user_acl_package_resources_ids_list)]));
