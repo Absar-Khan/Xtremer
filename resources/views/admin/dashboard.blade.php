@@ -222,7 +222,7 @@
                             label: "Total Jobs"
                         },
                         {
-                            value: 0.00,
+                            value: @json($yearturnover),
                             color: "#1cdc00",
                             highlight: "#1cb306",
                             label: "Total Income ( x1000 ) "

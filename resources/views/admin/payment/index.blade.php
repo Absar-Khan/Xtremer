@@ -51,10 +51,12 @@
                         <td><a href="/cdn-cgi/l/email-protection" class="_cf_email_"
                                 data-cfemail="790b161b100a1617094e483911160d14181015571a1614">{{$history->email}}<a>
                         </td>
+
                         <td>{{$history->price}}</td>
                         <td>{{$history->payment_type}}</td>
                         <td>{{$history->payment_token}}</td>
                         <td> <a href="/admin/config/user/history/updatepending/70">{{$history->payment_status}}</a></td>
+
                         <td class="text-center">
                             {{-- <a href="{{route('payment.Delete')}}" class="delete-line">
                                 <img src="https://admin.locumkit.com/public/backend/images/icones/delete.png"

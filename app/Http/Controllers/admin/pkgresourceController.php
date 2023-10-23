@@ -11,6 +11,10 @@ use App\Models\UserAclPackageResource;
 
 class pkgresourceController extends Controller
 {
+
+    // protected $name = 'user_acl_package_resources';
+    // resource_key must be uniqque
+
     public function index()
     {
         $packages = UserAclPackageResource::latest()->get();
@@ -41,6 +45,10 @@ class pkgresourceController extends Controller
     public function store(Request $request)
     {
 
+
+        // resource_key must be uniqid
+        ///validation here
+
         $rules = [
             'resource_key' => ['required', 'max:255', Rule::unique('user_acl_package_resources')],
             'resource_value' => 'required',
@@ -64,6 +72,7 @@ class pkgresourceController extends Controller
                 ->withErrors($validator)
                 ->withInput();
         }
+
 
 
         UserAclPackageResource::create(array_merge($request->except(['user_acl_package_resources_ids_list', 'addNew']), ['user_acl_package_resources_ids_list' => json_encode($request->user_acl_package_resources_ids_list)]));

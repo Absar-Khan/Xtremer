@@ -8,6 +8,9 @@ use Illuminate\Http\Request;
 
 class paymentController extends Controller
 {
+
+
+    // ###  table  =  user_payment_infos
     /**
      * Display a listing of the resource.
      */

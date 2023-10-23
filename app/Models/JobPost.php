@@ -47,6 +47,10 @@ class JobPost extends Model
     {
         return $this->belongsTo(User::class, "employer_id", "id");
     }
+    public function category()
+    {
+        return $this->belongsTo( UserAclProfession::class, "user_acl_profession_id", "id");
+    }
 
     public function job_store()
     {

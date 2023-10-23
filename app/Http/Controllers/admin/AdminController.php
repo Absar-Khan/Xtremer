@@ -7,6 +7,7 @@ use App\Models\JobPost;
 use Illuminate\Http\Request;
 use App\Models\FinanceIncome;
 use App\Http\Controllers\Controller;
+use App\Models\UserPaymentInfo;
 use Carbon\Carbon;
 
 class AdminController extends Controller
@@ -48,9 +49,10 @@ class AdminController extends Controller
 
         $allusersCount = User::whereYear('created_at',  date('Y'))->count();
         $alljobPost =  JobPost::whereYear('created_at',  date('Y'))->count();
+        $yearturnover=  UserPaymentInfo::whereYear('created_at',  date('Y'))->sum('price');
     
         // Pass the data to your view
-        return view('admin.dashboard', compact('months', 'locumCounts', 'employeeCounts','allusersCount','alljobPost'));
+        return view('admin.dashboard', compact('months', 'locumCounts', 'employeeCounts','allusersCount','alljobPost','yearturnover'));
     }
     
 }
