@@ -1,6 +1,8 @@
 <?php
 
 namespace App\Http\Controllers\admin;
+use Illuminate\Support\Facades\Validator;
+
 
 use App\Http\Controllers\Controller;
 use App\Models\UserAclPackage;
@@ -46,7 +48,30 @@ class PackageController extends Controller
 
     public function store(Request $request)
     {
-        ///validation here
+
+ $rules = [
+    'name' => 'required|string|max:255',
+    'price' => 'required|numeric',
+    'description' => 'required|string',
+];
+
+// Custom validation error messages
+$messages = [
+    'name.required' => 'The name field is required.',
+    'price.required' => 'The price field is required.',
+    'description.required' => 'The description field is required.',
+];
+
+$validator = Validator::make($request->all(), $rules, $messages);
+
+if ($validator->fails()) {
+    return redirect()
+        ->back()
+        ->withErrors($validator)
+        ->withInput();
+}
+
+
 
         UserAclPackage::create(array_merge($request->except(['user_acl_package_resources_ids_list', 'addNew']), ['user_acl_package_resources_ids_list' => json_encode($request->user_acl_package_resources_ids_list)]));
 

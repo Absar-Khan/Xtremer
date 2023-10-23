@@ -17,9 +17,8 @@ class paymentController extends Controller
     public function index()
     {
         //
-        $paymentHistory=UserPaymentInfo::with('user')->get();
-
-        return view('admin.payment.index',compact('paymentHistory'));
+        $paymentHistory = UserPaymentInfo::with('user')->paginate(1);
+        return view('admin.payment.index', compact('paymentHistory'));
     }
 
     /**
@@ -65,8 +64,13 @@ class paymentController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function paymentDelete($id)
     {
-        //
+
+        $payment=UserPaymentInfo::find($id);
+        $payment->delete();
+return redirect()->back()->with('message','deleted successfully');        //
     }
+
+
 }

@@ -37,7 +37,7 @@ class UserController extends Controller
         }
 
         // Paginate the results
-        $users = $usersQuery->paginate(1); 
+        $users = $usersQuery->paginate(1);
 
         return view('admin.users.index', compact('users'));
     }
@@ -60,7 +60,7 @@ class UserController extends Controller
             'lastname' => 'required',
             'firstname' => 'required',
         ]);
-    
+
         $user = User::find($id);
         if ($user) {
             $user->update($validatedData);
@@ -88,21 +88,22 @@ class UserController extends Controller
     }
 
     public function store(Request $request){
-        // $rules = [
-        //     'email' => 'required|email|users:unique',
-        //     'login' => 'required|string|users:unique',
-        //     'password' => 'required|string|min:8|confirmed',
-        //     'lastname' => 'required|string',
-        //     'firstname' => 'required|string',
-        //     'active' => 'required|boolean',
-        //     'user_acl_role_id' => 'required|numeric',
-        //     'user_acl_profession_id' => 'nullable|numeric',
-        //     'user_acl_package_id' => 'nullable|numeric',
-        // ];
-    
-        // Validate the incoming request data
-        // $validatedData = $request->validate($rules);
-       $user=User::create($request->all());
+        $rules = [
+            'email' => 'required|email',
+            'login' => 'required|string',
+            'password' => 'required|string|min:8|confirmed',
+            'lastname' => 'required|string',
+            'firstname' => 'required|string',
+            'active' => 'required|boolean',
+            'user_acl_role_id' => 'required|numeric',
+            'user_acl_profession_id' => 'nullable|numeric',
+            'user_acl_package_id' => 'required',
+
+        ];
+
+
+        $validatedData = $request->validate($rules);
+       $user=User::create($validatedData);
         if($user){
             if($request->submit=="save"){
                 return redirect()->back()->with("success","added successfully");
@@ -115,8 +116,8 @@ class UserController extends Controller
 
         abort(500);
     }
-    
 
-    
+
+
 
 }

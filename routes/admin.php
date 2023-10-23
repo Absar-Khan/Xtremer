@@ -46,11 +46,14 @@ Route::post('/admin/pkgresource/destroy/{id}',[pkgresourceController::class,'pac
 Route::get('/viewQuestionindex',[questionController::class,'index'])->name('viewQuestionindex');
 Route::get('/viewQuestioncreate',[questionController::class,'create'])->name('viewQuestioncreate');
 Route::get('/payment.History',[paymentController::class,'index'])->name('payment.History');
+Route::DELETE('/payment.Delete/{id}',[paymentController::class,'paymentDelete'])->name('payment.Delete');
 
 Route::get('/feedback.Edit/{id}',[FeedbackController::class,'FeedbackEdit'])->name('feedback.Edit');
 Route::post('/Feedback.update/{id}',[FeedbackController::class, 'FeedbackUpdate'])->name('Feedback.update');
 
 Route::DELETE('/feedback/del/{id}',[FeedbackController::class,'feedbackDel'])->name('feedback.del');
+
+Route::get('/listSupplier',[FinanceController::class, 'listSupplier'])->name('listSupplier');
 
 
 

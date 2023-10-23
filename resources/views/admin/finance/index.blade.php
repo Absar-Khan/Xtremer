@@ -41,24 +41,18 @@
                     <div id="fre-tab">
                         <div class="cat-tabs">
                             <ul>
-                                <li class><a
-                                        href="/admin/config/user/finance?y=2023&c=9">Audiologists</a>
-                                </li>
-                                <li class><a
-                                        href="/admin/config/user/finance?y=2023&c=1">Dentistry</a>
-                                </li>
-                                <li class><a
-                                        href="/admin/config/user/finance?y=2023&c=10">Dispensing
-                                        Optician / Contact lens Optician</a></li>
-                                <li class><a
-                                        href="/admin/config/user/finance?y=2023&c=8">Domiciliary
-                                        Opticians</a></li>
-                                <li class="active"><a
-                                        href="/admin/config/user/finance?y=2023&c=3">Optometry</a>
-                                </li>
-                                <li class><a
-                                        href="/admin/config/user/finance?y=2023&c=4">Pharmacy</a>
-                                </li>
+                                @foreach ($controller->professionslist as $profession)
+                                <li
+                                {{
+                                     $controller->profession==$profession->id ? " class=active": ""
+                                }}
+
+
+                                >
+                                <a href="{{ route('admin.finance.index', ['y' => $controller->year, 'c' => $profession->id]) }}">{{$profession->name}}</a>
+
+                            </li>
+                            @endforeach
                             </ul>
                         </div>
                         <table class="table clickable table-striped table-hover">
@@ -101,7 +95,7 @@
                                     </td>
                                     <td class="text-center"><a href="/admin/config/user/finance/all-transactions/75/2023"
                                             class="btn btn-xs btn-info">All Transactions</a></td>
-                                    <td class="text-center"><a href="/admin/config/user/finance/supplier-list/75/2023"
+                                    <td class="text-center"><a href="{{route('listSupplier')}}"
                                             class="btn btn-xs btn-info">Supplier List</a></td>
                                 </tr>
                                 <tr>
@@ -261,5 +255,5 @@
                 </div>
             </div>
         </div>
-       
+
 @endsection

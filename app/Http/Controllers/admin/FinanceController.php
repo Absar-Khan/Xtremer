@@ -4,6 +4,7 @@ namespace App\Http\Controllers\admin;
 
 use Carbon\Carbon;
 use App\Models\User;
+use App\Models\Supplier;
 use Illuminate\Http\Request;
 use App\Models\FinanceIncome;
 use App\Models\UserAclProfession;
@@ -16,11 +17,22 @@ class FinanceController extends Controller
 
     public function __construct(Request $request)
     {
+
         $this->year = $request->input('y', 2023);
         $this->profession = $request->input('c', null);
         $this->professionslist = UserAclProfession::where('is_active', 0)->get();
     }
 
+
+
+
+
+
+
+
+//     public function index(){
+        // Assuming you have a User model, you can use a query to filter users.
+        // $usersQuery = User::query();
 
 
     public function index()
@@ -47,6 +59,7 @@ class FinanceController extends Controller
         return view('admin.finance.index', ['filteredUsers' => $filteredUsers]);
     }
     
+
 
 
 
@@ -113,4 +126,17 @@ class FinanceController extends Controller
 
     //     return view('admin.finance.index');
     // }
+
+        // // Paginate the results
+        // $users = $usersQuery->paginate(1);
+
+//         return view('admin.finance.index');
+//     }
+
+    public function listSupplier()
+    {
+        $suppliers=Supplier::all();
+        return view('admin.finance.allSuppliers',compact('suppliers'));
+    }
+
 }

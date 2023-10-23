@@ -22,18 +22,27 @@
                             <label class="required&#x20;control-label&#x20;col-lg-2" for="name">Package Name</label>
                             <div class="col-lg-10">
                                 <input type="text" name="name" class="form-control" id="name" value>
+                                @error('name')
+                                <div class="text-danger">{{ $message }}</div>
+                                @enderror
                             </div>
                         </div>
                         <div class="form-group">
                             <label class="optional&#x20;control-label&#x20;col-lg-2" for="price">Price</label>
                             <div class="col-lg-10">
                                 <input type="text" name="price" class="form-control" id="price" value>
+                                @error('price')
+                        <div class="text-danger">{{ $message }}</div>
+                        @enderror
                             </div>
                         </div>
                         <div class="form-group">
                             <label class="optional&#x20;control-label&#x20;col-lg-2" for="description">Description</label>
                             <div class="col-lg-10">
                                 <input type="text" name="description" class="form-control" id="description" value>
+                                @error('description')
+                        <div class="text-danger">{{ $message }}</div>
+                        @enderror
                             </div>
                         </div>
                         <div class="form-group">
@@ -47,8 +56,8 @@
                                         class="form-control" value="{{$r->id}}" />
                                     {{$r->resource_key}} </label>
                                 @endforeach
-                              
-                             
+
+
                             </div>
                         </div>
                         <input id="input-save" type="submit" class="btn btn-warning" value="Save" name="submit">
@@ -76,5 +85,5 @@
 
 
 
-        
+
 @endsection
