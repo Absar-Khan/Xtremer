@@ -17,7 +17,7 @@ class JobController extends Controller
 
 
     public function index(){
-        $jobs=JobPost::latest()->get();
+        $jobs=JobPost::where('job_status','!=',JobPost::JOB_STATUS_DELETED)->latest()->get();
         return view('admin.job.index',compact('jobs'));
     }
 }

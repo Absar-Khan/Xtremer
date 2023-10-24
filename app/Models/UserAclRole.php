@@ -14,4 +14,5 @@ class UserAclRole extends Model
     {
         return $this->belongsToMany(userAclPermisssion::class, 'user_acl', 'user_acl_role_id', 'user_acl_permission_id');
     }
+    
 }

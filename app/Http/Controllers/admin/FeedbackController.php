@@ -2,12 +2,22 @@
 
 namespace App\Http\Controllers\admin;
 
-use App\Http\Controllers\Controller;
 use App\Models\JobFeedback;
 use Illuminate\Http\Request;
+use App\Models\UserAclProfession;
+use App\Http\Controllers\Controller;
 
 class FeedbackController extends Controller
 {
+    public $role,$profession,$professionslist;
+
+    public function __construct(Request $request)
+    {
+        $this->role = $request->input('q','Locum');
+        $this->profession = $request->input('c',null);
+        $this->professionslist=UserAclProfession::where('is_active',0)->get();
+    }
+    
     public function index()
     {
         $allfeedback=JobFeedback::all();

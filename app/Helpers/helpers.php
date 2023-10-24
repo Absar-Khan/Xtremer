@@ -895,6 +895,7 @@ if (!function_exists('send_test_mail')) {
         }
     }
 }
+
 if (!function_exists('is_valid_date')) {
     function is_valid_date(string $date, array $formats = ['Y-m-d'], bool $return = false): bool|Carbon
     {
@@ -905,5 +906,17 @@ if (!function_exists('is_valid_date')) {
             }
         }
         return false;
+    }
+}
+
+if (!function_exists('checkPermission')) {
+    function checkPermission(string $permisssion): bool|Carbon
+    {
+        // return true;
+    //    $userPermission=\App\Models\userAclPermisssion::where('permission',$permisssion)->first();
+    //    if($userPermission){
+       return auth()->user()->role->permissions()->where('permission',$permisssion)->exists();
+   
+      
     }
 }

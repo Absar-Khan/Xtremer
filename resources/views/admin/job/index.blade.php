@@ -69,6 +69,7 @@
                         <tbody>
 
                             @foreach ($jobs as $job)
+                           
                                 <tr>
                                 <td data-order="{{$job->id}}">#{{$job->id}}</td>
                                 <td>{{$job->job_title}}</td>

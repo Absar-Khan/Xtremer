@@ -44,7 +44,7 @@ class FinanceController extends Controller
         $catId = 3; // Set to your desired category ID
     
         // Retrieve users who meet the financial income criteria
-        $filteredUsers = User::where('user_acl_role_id', 2) // Assuming 2 is the role for freelancers
+        $filteredUsers = User::where('user_acl_role_id', User::USER_ROLE_LOCUM) // Assuming 2 is the role for freelancers
             ->where('active', 1)
             ->with(['financeIncomes' => function ($query) use ($year) {
                 $query->whereYear('job_date', $year);
@@ -52,7 +52,7 @@ class FinanceController extends Controller
             ->get();
     
         // Filter users based on the category and financial income criteria
-      return  $filteredUsers = $filteredUsers->filter(function ($user) use ($catId) {
+        $filteredUsers = $filteredUsers->filter(function ($user) use ($catId) {
             return $user->user_acl_profession_id == $catId && !$user->financeIncomes->isEmpty();
         });
     

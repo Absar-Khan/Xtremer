@@ -59,7 +59,7 @@
 
                         <td class="text-center">
                             {{-- <a href="{{route('payment.Delete')}}" class="delete-line">
-                                <img src="https://admin.locumkit.com/public/backend/images/icones/delete.png"
+                                <img src="/backend/images/icones/delete.png"
                                     alt="Delete">
                             </a> --}}
 
@@ -67,7 +67,7 @@
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit">
-                                    <img src="https://admin.locumkit.com/public/backend/images/icones/delete.png" alt="Delete">
+                                    <img src="/backend/images/icones/delete.png" alt="Delete">
                                 </button>
                             </form>
                         </td>

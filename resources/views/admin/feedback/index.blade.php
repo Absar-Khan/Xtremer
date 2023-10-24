@@ -1,5 +1,6 @@
 @extends('admin.layout.app')
 @section('content')
+@inject('controller', 'App\Http\Controllers\admin\FeedbackController')
 
 
 <div class="main-container container">
@@ -10,20 +11,29 @@
 <div class="question">
 <div class="qus-tabs">
 <ul>
-<li class="active"><a href="https://admin.locumkit.com/admin/config/user/feedback/user-feedback?q=fre">Locum</a></li>
-<li class><a href="https://admin.locumkit.com/admin/config/user/feedback/user-feedback?q=emp">Employer</a></li>
+    <li class="{{ $controller->role=='Locum' ? 'active' : '' }}">
+        <a href="{{ route('admin.feedback.index', ['q' => 'Locum']) }}">Locum</a>
+    </li>
+    <li class="{{ $controller->role=='Employer' ? 'active' : '' }}">
+        <a href="{{ route('admin.feedback.index', ['q' => 'Employer']) }}">Employer</a>
+    </li>
 </ul>
 </div>
 <div id="fre-tab">
 <div class="cat-tabs">
 <ul>
-<li class><a href="https://admin.locumkit.com/admin/config/user/feedback/user-feedback?q=fre&c=11">1</a></li>
-<li class><a href="https://admin.locumkit.com/admin/config/user/feedback/user-feedback?q=fre&c=9">Audiologists</a></li>
-<li class><a href="https://admin.locumkit.com/admin/config/user/feedback/user-feedback?q=fre&c=1">Dentistry</a></li>
-<li class><a href="https://admin.locumkit.com/admin/config/user/feedback/user-feedback?q=fre&c=10">Dispensing Optician / Contact lens Optician</a></li>
-<li class><a href="https://admin.locumkit.com/admin/config/user/feedback/user-feedback?q=fre&c=8">Domiciliary Opticians</a></li>
-<li class="active"><a href="https://admin.locumkit.com/admin/config/user/feedback/user-feedback?q=fre&c=3">Optometry</a></li>
-<li class><a href="https://admin.locumkit.com/admin/config/user/feedback/user-feedback?q=fre&c=4">Pharmacy</a></li>
+    @foreach ($controller->professionslist as $profession)
+    <li 
+    {{
+         $controller->profession==$profession->id ? " class=active": ""
+    }}
+   
+    
+    >
+    <a href="{{ route('admin.feedback.index', ['q' => $controller->role, 'c' => $profession->id]) }}">{{$profession->name}}</a>
+
+</li>
+@endforeach
 </ul>
 </div>
 <table class="table clickable table-striped table-hover">
@@ -78,7 +88,7 @@ $statusOptions = [
 <span style="color:green">{{ $statusOptions[$allfeedback->status] }}</span>
 <td class="text-center">
 <a href="{{route('feedback.Edit',$allfeedback->id)}}" class="edit-line">
-<img src="https://admin.locumkit.com/public/backend/images/icones/edit.png" alt="Edit">
+<img src="/public/backend/images/icones/edit.png" alt="Edit">
 </a>
 </td>
 <td class="text-center">
@@ -86,7 +96,7 @@ $statusOptions = [
         @csrf
         @method('DELETE')
         <button type="submit">
-            <img src="https://admin.locumkit.com/public/backend/images/icones/delete.png" alt="Delete">
+            <img src="/public/backend/images/icones/delete.png" alt="Delete">
         </button>
     </form>
 </td>

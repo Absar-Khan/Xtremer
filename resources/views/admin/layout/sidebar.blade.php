@@ -1,6 +1,9 @@
 <div id="sidebar" class="sidebar sidebar-fixed col-lg-2 visible-lg">
+   
+
     <ul class="nav nav-list">
 
+        @cando('user/list')
         <li class="open active">
             <a class="menu-toggle" href="#">
                 <i class="glyphicon glyphicon-user"></i>
@@ -13,13 +16,17 @@
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         List </a>
                 </li>
+                @cando('user/create')
                 <li>
                     <a href="{{route('admin.users.create')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         Create </a>
                 </li>
+                @endcando
             </ul>
         </li>
+
+        @endcando
 
         <li>
             <a class="menu-toggle" href="#">
@@ -207,4 +214,6 @@
             </ul>
         </li>
     </ul>
+
+  
 </div>

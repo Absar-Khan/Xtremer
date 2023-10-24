@@ -81,13 +81,13 @@
                                         <td>{{ $q->sort_order }}</td>
                                         <td class="text-center">
                                             <a href="{{ route('admin.question.edit',$q) }}" class="edit-line">
-                                                <img src="https://admin.locumkit.com/public/backend/images/icones/edit.png"
+                                                <img src="/backend/images/icones/edit.png"
                                                     alt="Edit">
                                             </a>
                                         </td>
                                         <td class="text-center">
                                             <a href="/admin/config/user/question/delete/1" class="delete-line">
-                                                <img src="https://admin.locumkit.com/public/backend/images/icones/delete.png"
+                                                <img src="/backend/images/icones/delete.png"
                                                     alt="Delete">
                                             </a>
                                         </td>
