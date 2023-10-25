@@ -6,6 +6,7 @@ use App\Models\JobFeedback;
 use Illuminate\Http\Request;
 use App\Models\UserAclProfession;
 use App\Http\Controllers\Controller;
+use App\Models\FeedbackQuestion;
 
 class FeedbackController extends Controller
 {
@@ -17,12 +18,22 @@ class FeedbackController extends Controller
         $this->profession = $request->input('c',null);
         $this->professionslist=UserAclProfession::where('is_active',0)->get();
     }
-    
+
     public function index()
     {
         $allfeedback=JobFeedback::all();
         return view('admin.feedback.index',compact('allfeedback'));
     }
+
+    public function create(){
+        $categories = UserAclProfession::all();
+        return view('admin.feedback.create', compact('categories'));
+    }
+
+    public function store(Request $request){
+        
+    }
+
     public function FeedbackEdit($id)
     {
         $feedback=JobFeedback::find($id);

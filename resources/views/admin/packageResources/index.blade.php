@@ -15,13 +15,13 @@
             </div>
             <div class="page-content">
                 @if (session('success'))
-                <div class="alert alert-success alert-dismissible">
-                    {{ session('success') }}
-                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-            @endif
+                    <div class="alert alert-success alert-dismissible">
+                        {{ session('success') }}
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                @endif
                 <table class="table clickable table-striped table-hover">
                     <colgroup>
                         <col width="30%">
@@ -34,34 +34,41 @@
                         <tr>
                             <th>#</th>
                             <th>Privileges</th>
+                            @cando('packageResource/edit')
                             <th class="text-center">Edit</th>
+                            @endcando
+                            @cando('packageResource/delete')
                             <th class="text-center">Delete</th>
+                            @endcando
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($packages as $pkg)
-<tr>
-                        <td>{{ $pkg->id }}</td>
-                        <td> {{ $pkg->resource_key }} </td>
-                        <td class="text-center">
-                            <a href="{{route('admin.pkgresource.edit', $pkg) }}" class="edit-line">
-                                <img src="/backend/images/icones/edit.png"
-                                    alt="Edit">
-                            </a>
-                        </td>
+                            <tr>
+                                <td>{{ $pkg->id }}</td>
+                                <td> {{ $pkg->resource_key }} </td>
+                                @cando('packageResource/edit')
+                                <td class="text-center">
+                                    <a href="{{ route('admin.pkgresource.edit', $pkg) }}" class="edit-line">
+                                        <img src="/backend/images/icones/edit.png" alt="Edit">
+                                    </a>
+                                </td>
+                                @endcando
 
-                        <td class="text-center">
+                                @cando('packageResource/delete')
+                                <td class="text-center">
 
-                            <form action="{{ route('admin.pkgresource.destroy', $pkg->id) }}" method="POST">
-                                @csrf
-                                @method('DELETE')
+                                    <form action="{{ route('admin.pkgresource.destroy', $pkg->id) }}" method="POST">
+                                        @csrf
+                                        @method('DELETE')
 
-                                <button type="submit" class="delete-line">
-                                    <img src="/backend/images/icones/delete.png" alt="Delete">
-                                </button>
-                            </form>
-                        </td>
-                    </tr>
+                                        <button type="submit" class="delete-line">
+                                            <img src="/backend/images/icones/delete.png" alt="Delete">
+                                        </button>
+                                    </form>
+                                </td>
+                                @endcando
+                            </tr>
                         @endforeach
 
 

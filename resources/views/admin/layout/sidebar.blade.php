@@ -1,5 +1,5 @@
 <div id="sidebar" class="sidebar sidebar-fixed col-lg-2 visible-lg">
-   
+
 
     <ul class="nav nav-list">
 
@@ -28,6 +28,7 @@
 
         @endcando
 
+        @cando('role/list')
         <li>
             <a class="menu-toggle" href="#">
                 <i class="glyphicon glyphicon-tower"></i>
@@ -40,14 +41,17 @@
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         List </a>
                 </li>
+                @cando('role/create')
                 <li>
                     <a href="{{route('admin.roles.create')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         Create </a>
                 </li>
+                @endcando
             </ul>
         </li>
-
+        @endcando
+        @cando('package/list')
         <li>
             <a class="menu-toggle" href="#">
                 <i class="glyphicon glyphicon-gbp"></i>
@@ -60,14 +64,18 @@
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         List </a>
                 </li>
+               @cando('package/create')
                 <li>
                     <a href="{{route('admin.package.create')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         Create </a>
                 </li>
+                @endcando
             </ul>
         </li>
+        @endcando
 
+        @cando('packageResource/list')
         <li>
             <a class="menu-toggle" href="#">
                 <i class="glyphicon glyphicon-flash"></i>
@@ -80,14 +88,18 @@
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         List </a>
                 </li>
+                @cando('packageResource/create')
                 <li>
                     <a href="{{route('admin.pkgresource.create')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         Create </a>
                 </li>
+                @endcando
             </ul>
         </li>
+        @endcando
 
+        @cando('category/list')
         <li>
             <a class="menu-toggle" href="#">
                 <i class="glyphicon glyphicon-book"></i>
@@ -100,14 +112,20 @@
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         List </a>
                 </li>
+
+                @cando('category/create')
                 <li>
                     <a href="{{route('admin.category.create')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         Create </a>
                 </li>
+                @endcando
+
             </ul>
         </li>
+        @endcando
 
+        @cando('question/list')
         <li>
             <a class="menu-toggle" href="#">
                 <i class="glyphicon glyphicon-question-sign"></i>
@@ -124,6 +142,7 @@
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         List </a>
                 </li>
+                @cando('question/create')
                 <li>
 
                     <a href="{{route('admin.question.create')}}">
@@ -131,9 +150,12 @@
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         Create </a>
                 </li>
+                @endcando
             </ul>
         </li>
+        @endcando
 
+        @cando('paymentHistory/list')
         <li>
             <a class="menu-toggle" href="#">
                 <i class="glyphicon glyphicon-bookmark"></i>
@@ -141,14 +163,18 @@
                 <span class="caret"></span>
             </a>
             <ul class="submenu">
+                @cando('paymentHistory')
                 <li>
                     <a href="{{route('payment.History')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         History </a>
                 </li>
+                @endcando
             </ul>
         </li>
+        @endcando
 
+        @cando('feedback/list')
         <li>
             <a class="menu-toggle" href="#">
                 <i class="glyphicon glyphicon-question-sign"></i>
@@ -157,18 +183,22 @@
             </a>
             <ul class="submenu">
                 <li>
-                    <a href="{{route('admin.feedback.index')}}">
+                    <a href="{{route('admin.feedbackquestion.index')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         List </a>
                 </li>
+                @cando('feedback/create')
                 <li>
-                    <a href="{{route('admin.feedback.create')}}">
+                    <a href="{{route('admin.feedbackquestion.create')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         Create </a>
                 </li>
+                @endcando
             </ul>
         </li>
+        @endcando
 
+        @cando('feedback/feedbackList')
         <li>
             <a class="menu-toggle" href="#">
                 <i class="glyphicon glyphicon-star-empty"></i>
@@ -181,14 +211,18 @@
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         User Feedback </a>
                 </li>
+                @cando('feedback/feedbackDispute')
                 <li>
                     <a href="/admin/config/user/feedback/dispute-feedback">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         Dispute Feedback </a>
                 </li>
+                @endcando
             </ul>
         </li>
+        @endcando
 
+        @cando('finance/list')
         <li>
             <a class="menu-toggle" href="#">
                 <i class="glyphicon glyphicon-gbp"></i>
@@ -196,11 +230,13 @@
                 <span class="caret"></span>
             </a>
             <ul class="submenu">
+                @cando('finance/balancesheet')
                 <li>
                     <a href="/admin/config/user/finance">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         Records </a>
                 </li>
+                @endcando
                 <li>
                     <a href="/admin/config/user/finance/tax">
                         <i class="glyphicon glyphicon-arrow-right"></i>
@@ -213,7 +249,6 @@
                 </li>
             </ul>
         </li>
+        @endcando
     </ul>
-
-  
 </div>

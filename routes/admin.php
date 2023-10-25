@@ -9,12 +9,13 @@ use App\Http\Controllers\admin\AdminController;
 use App\Http\Controllers\admin\configController;
 use App\Http\Controllers\admin\FinanceController;
 use App\Http\Controllers\admin\PackageController;
+use App\Http\Controllers\admin\paymentController;
 use App\Http\Controllers\admin\CategoryController;
 use App\Http\Controllers\admin\FeedbackController;
+use App\Http\Controllers\admin\questionController;
 use App\Http\Controllers\admin\auth\logincontroller;
 use App\Http\Controllers\admin\pkgresourceController;
-use App\Http\Controllers\admin\questionController;
-use App\Http\Controllers\admin\paymentController;
+use App\Http\Controllers\admin\FeedbackQuestionController;
 
 
 Route::get('admin/login', [LoginController::class,'showLoginForm'])->name('admin.login'); // Adjust the controller method as needed
@@ -34,6 +35,7 @@ Route::group(['middleware' => ['auth'], 'prefix' => 'admin'], function () {
     Route::resource('package', PackageController::class)->names('admin.package'); // Corrected 'pacakge' to 'package'
     Route::resource('finance', FinanceController::class)->names('admin.finance');
     Route::resource('feedback', FeedbackController::class)->names('admin.feedback');
+    Route::resource('feedbackQuestion', FeedbackQuestionController::class)->names('admin.feedbackquestion');
     Route::resource('config', ConfigController::class)->names('admin.config');
     Route::resource('roles', RoleController::class)->names('admin.roles');
     Route::resource('pacakgeResource', pkgresourceController::class)->names('admin.pkgresource');
