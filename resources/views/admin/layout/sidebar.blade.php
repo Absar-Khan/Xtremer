@@ -207,13 +207,13 @@
             </a>
             <ul class="submenu">
                 <li>
-                    <a href="/admin/config/user/feedback/user-feedback">
+                    <a href="{{route('admin.userfeedback.index')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         User Feedback </a>
                 </li>
                 @cando('feedback/feedbackDispute')
                 <li>
-                    <a href="/admin/config/user/feedback/dispute-feedback">
+                    <a href="{{route('disputefeedback.list')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         Dispute Feedback </a>
                 </li>
@@ -232,7 +232,7 @@
             <ul class="submenu">
                 @cando('finance/balancesheet')
                 <li>
-                    <a href="/admin/config/user/finance">
+                    <a href="{{route('finance.record')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         Records </a>
                 </li>

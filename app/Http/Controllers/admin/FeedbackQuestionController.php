@@ -116,4 +116,10 @@ class FeedbackQuestionController extends Controller
         $fQuestion->delete();
         return redirect()->route('admin.feedbackquestion.index')->with('success', 'Question deleted successfully');
     }
+    public function record()
+    {
+        dd('sdkjfsdf');
+        return view('admin.finance.record');
+    }
+
 }
