@@ -59,7 +59,7 @@ class FinanceController extends Controller
         return view('admin.finance.index', ['filteredUsers' => $filteredUsers]);
     }
 
-    
+
 
 
 
@@ -142,5 +142,36 @@ class FinanceController extends Controller
     public function record()
     {
         return view('admin.finance.record');
+    }
+
+    public function profitAndLoss(){
+        return view('admin.finance.profitloss');
+    }
+    public function balanceSheet(){
+        return view('admin.finance.balancesheet');
+    }
+    public function transactions(){
+        return view('admin.finance.alltransactions');
+    }
+    public function supplierList(){
+        return view('admin.finance.supplierlist');
+    }
+    public function taxList(){
+        return view('admin.taxSetting.index');
+    }
+    public function taxCreate(){
+        return view('admin.taxSetting.create');
+    }
+    public function taxEdit($id){
+        return view('admin.taxSetting.edit');
+    }
+    public function niTaxList(){
+        return view('admin.niTaxSetting.index');
+    }
+    public function niTaxCreate(){
+        return view('admin.niTaxSetting.create');
+    }
+    public function niTaxEdit($id){
+        return view('admin.niTaxSetting.edit');
     }
 }

@@ -238,12 +238,12 @@
                 </li>
                 @endcando
                 <li>
-                    <a href="/admin/config/user/finance/tax">
+                    <a href="{{route('tax.list')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         Tax Setting </a>
                 </li>
                 <li>
-                    <a href="/admin/config/user/finance/ni-tax">
+                    <a href="{{route('nitax.list')}}">
                         <i class="glyphicon glyphicon-arrow-right"></i>
                         NI Tax Setting </a>
                 </li>

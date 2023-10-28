@@ -38,25 +38,25 @@
                     <div class="cat-tabs">
                         <ul>
                             <li class=""><a
-                                    href="https://admin.locumkit.com/admin/config/user/finance?y=2023&amp;c=9">Audiologists</a>
+                                    href="">Audiologists</a>
                             </li>
                             <li class=""><a
-                                    href="https://admin.locumkit.com/admin/config/user/finance?y=2023&amp;c=1">Dentistry</a>
+                                    href="">Dentistry</a>
                             </li>
                             <li class=""><a
-                                    href="https://admin.locumkit.com/admin/config/user/finance?y=2023&amp;c=10">Dispensing
+                                    href="">Dispensing
                                     Optician / Contact lens Optician</a></li>
                             <li class=""><a
-                                    href="https://admin.locumkit.com/admin/config/user/finance?y=2023&amp;c=8">Domiciliary
+                                    href="">Domiciliary
                                     Opticians</a></li>
                             <li class="active"><a
-                                    href="https://admin.locumkit.com/admin/config/user/finance?y=2023&amp;c=3">Optometry</a>
+                                    href="">Optometry</a>
                             </li>
                             <li class=""><a
-                                    href="https://admin.locumkit.com/admin/config/user/finance?y=2023&amp;c=4">Pharmacy</a>
+                                    href="">Pharmacy</a>
                             </li>
                             <li class=""><a
-                                    href="https://admin.locumkit.com/admin/config/user/finance?y=2023&amp;c=11">test </a>
+                                    href="">test </a>
                             </li>
                         </ul>
                     </div>
@@ -91,16 +91,16 @@
                                     Apr-Mar(2023-2024)
                                 </td>
                                 <td class="text-center">
-                                    <a href="/admin/config/user/finance/profitloss/75/2023"
+                                    <a href="{{route('finance.profit.loss')}}"
                                         class="btn btn-xs btn-info">&nbsp; View &nbsp;</a>
                                 </td>
                                 <td class="text-center">
-                                    <a href="/admin/config/user/finance/balancesheet/75/2023"
+                                    <a href="{{route('finance.balancesheet')}}"
                                         class="btn btn-xs btn-info">&nbsp; View &nbsp;</a>
                                 </td>
-                                <td class="text-center"><a href="/admin/config/user/finance/all-transactions/75/2023"
+                                <td class="text-center"><a href="{{route('finance.alltransactions')}}"
                                         class="btn btn-xs btn-info">All Transactions</a></td>
-                                <td class="text-center"><a href="/admin/config/user/finance/supplier-list/75/2023"
+                                <td class="text-center"><a href="{{route('finance.supplierlist')}}"
                                         class="btn btn-xs btn-info">Supplier List</a></td>
                             </tr>
                             <tr>
@@ -110,16 +110,16 @@
                                     Apr-Mar(2023-2024)
                                 </td>
                                 <td class="text-center">
-                                    <a href="/admin/config/user/finance/profitloss/73/2023" class="btn btn-xs btn-info">
+                                    <a href="{{route('finance.profit.loss')}}" class="btn btn-xs btn-info">
                                         Create </a>
                                 </td>
                                 <td class="text-center">
-                                    <a href="/admin/config/user/finance/balancesheet/73/2023" class="btn btn-xs btn-info">
+                                    <a href="{{route('finance.balancesheet')}}" class="btn btn-xs btn-info">
                                         Create </a>
                                 </td>
-                                <td class="text-center"><a href="/admin/config/user/finance/all-transactions/73/2023"
+                                <td class="text-center"><a href="{{route('finance.alltransactions')}}"
                                         class="btn btn-xs btn-info">All Transactions</a></td>
-                                <td class="text-center"><a href="/admin/config/user/finance/supplier-list/73/2023"
+                                <td class="text-center"><a href="{{route('finance.supplierlist')}}"
                                         class="btn btn-xs btn-info">Supplier List</a></td>
                             </tr>
                             <tr>
@@ -129,16 +129,16 @@
                                     Apr-Mar(2023-2024)
                                 </td>
                                 <td class="text-center">
-                                    <a href="/admin/config/user/finance/profitloss/1/2023" class="btn btn-xs btn-info">
+                                    <a href="{{route('finance.profit.loss')}}" class="btn btn-xs btn-info">
                                         Create </a>
                                 </td>
                                 <td class="text-center">
-                                    <a href="/admin/config/user/finance/balancesheet/1/2023" class="btn btn-xs btn-info">
+                                    <a href="{{route('finance.balancesheet')}}" class="btn btn-xs btn-info">
                                         Create </a>
                                 </td>
-                                <td class="text-center"><a href="/admin/config/user/finance/all-transactions/1/2023"
+                                <td class="text-center"><a href="{{route('finance.alltransactions')}}"
                                         class="btn btn-xs btn-info">All Transactions</a></td>
-                                <td class="text-center"><a href="/admin/config/user/finance/supplier-list/1/2023"
+                                <td class="text-center"><a href="{{route('finance.supplierlist')}}"
                                         class="btn btn-xs btn-info">Supplier List</a></td>
                             </tr>
                         </tbody>

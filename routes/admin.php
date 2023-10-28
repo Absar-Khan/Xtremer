@@ -31,6 +31,16 @@ Route::get('admin/login', [LoginController::class, 'showLoginForm'])->name('admi
 
 Route::group(['middleware' => ['auth'], 'prefix' => 'admin'], function () {
     Route::get('finance/record', [FinanceController::class, 'record'])->name('finance.record');
+    Route::get('finance/profitandloss', [FinanceController::class, 'profitAndLoss'])->name('finance.profit.loss');
+    Route::get('finance/balancesheet', [FinanceController::class, 'balanceSheet'])->name('finance.balancesheet');
+    Route::get('finance/transactions', [FinanceController::class, 'transactions'])->name('finance.alltransactions');
+    Route::get('finance/supplierlist', [FinanceController::class, 'supplierList'])->name('finance.supplierlist');
+    Route::get('taxsetting', [FinanceController::class, 'taxList'])->name('tax.list');
+    Route::get('tax/create', [FinanceController::class, 'taxCreate'])->name('tax.create');
+    Route::get('tax/edit/{id}', [FinanceController::class, 'taxEdit'])->name('tax.edit');
+    Route::get('nitaxsetting', [FinanceController::class, 'niTaxList'])->name('nitax.list');
+    Route::get('nitax/create', [FinanceController::class, 'niTaxCreate'])->name('nitax.create');
+    Route::get('nitax/edit/{id}', [FinanceController::class, 'niTaxEdit'])->name('nitax.edit');
 
 
 
