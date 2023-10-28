@@ -20,6 +20,7 @@ class JobFeedback extends Model
         "comments",
         "user_type",
         "cat_id",
+        'status'
     ];
 
     public function employer()

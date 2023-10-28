@@ -27,21 +27,25 @@
             </div>
         </div>
         <div class="page-content" style="margin-top: -10px">
-            <form class="relative form-horizontal" action="/admin/config/user/feedback/user-feedback/edit/1" method="post"
+            <form class="relative form-horizontal" action="{{route('admin.userfeedback.update', $userFeedback->id)}}" method="post"
                 enctype="application/x-www-form-urlencoded">
-                <inpute type="hidden" name="user_type" value="2">
+                @csrf
+                @method('PUT')
+                <input type="hidden" name="user_type" value="2">
                     <div class="form-group">
                         <label class="required control-label col-lg-2" for="feedback_from">Feedback From</label>
                         <div class="col-lg-10">
-                            <p class="form-control" readonly="" style="text-transform: capitalize;">Isidro Steuber (3)
+                            <p class="form-control" readonly="" style="text-transform: capitalize;">
+                                {{ $userFeedback['user_type'] == 'employer' ? $userFeedback->employer->firstname : $userFeedback->freelancer->firstname }}
                             </p>
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="required control-label col-lg-2" for="feedback_to">Feedback To</label>
                         <div class="col-lg-10">
-                            <p class="form-control" readonly="" style="text-transform: capitalize;">Francesco Powlowski
-                                (2)</p>
+                            <p class="form-control" readonly="" style="text-transform: capitalize;">
+                                {{ $userFeedback['user_type'] == 'employer' ? $userFeedback->freelancer->firstname : $userFeedback->employer->firstname }}
+                            </p>
                         </div>
                     </div>
                     <div class="form-group">
@@ -49,141 +53,42 @@
                         <div class="col-lg-10">
                             <div id="stars-rating col-lg-5" class="user-rating"
                                 style="width: 130px;  float: left;  padding: 6px 0;">
-                                <span class="glyphicon glyphicon-star"></span>
-                                <span class="glyphicon glyphicon-star"></span>
-                                <span class="glyphicon glyphicon-star"></span>
-                                <span class="glyphicon glyphicon-star"></span>
-                                <span class="glyphicon glyphicon-star-empty"></span>
+                                @for ($i = 1; $i <= 5; $i++)
+                                    @if ($i <= $userFeedback->rating)
+                                        <span class="glyphicon glyphicon-star"></span>
+                                    @else
+                                        <span class="glyphicon glyphicon-star-empty"></span>
+                                    @endif
+                                @endfor
                             </div>
                             <div id="stars-rating col-lg-5" style="width: 130px;  float: left;  padding: 8px 0;">
                                 <a href="javascript:void(0)" id="show-details-feedback">Show Deatils</a>
                             </div>
                             <div id="details-feedback" style="display:none;">
-                                <div class="feedback-qus-ans">
-                                    <p class="qus"><span>Qus. 1)</span>Was the store/equipment as described in the job
-                                        advert?</p>
-                                    <div class="user-rating">
-
-                                    </div>
-                                    <div style="clear:both">
-                                        <div class="rating pull-left" id="note-rate-1">
-                                            <span><input type="radio" name="rating" value="5"><label
-                                                    for="str5"></label></span>
-                                            <span class="checked"><input type="radio" name="rating" value="4"
-                                                    checked="checked"><label for="str4"></label></span>
-                                            <span><input type="radio" name="rating" value="3"><label
-                                                    for="str3"></label></span>
-                                            <span><input type="radio" name="rating" value="2"><label
-                                                    for="str2"></label></span>
-                                            <span><input type="radio" name="rating" value="1"><label
-                                                    for="str1"></label></span>
-                                            <input type="hidden" name="ratevalue[]" id="rate-val-1" value="4">
-                                            <input type="hidden" name="fdqus[]" id="fd-qus-emp-1"
-                                                value="Was the store/equipment as described in the job advert?">
-                                            <input type="hidden" name="fdqusid[]" id="fd-qus-id-1" value="11">
+                                @foreach (json_decode($userFeedback->feedback) as $item)
+                                    <div class="feedback-qus-ans">
+                                        <p class="qus"><span>Qus. {{ $loop->iteration }})</span>{{ $item->qus }}</p>
+                                        <div class="user-rating"></div>
+                                        <div style="clear:both">
+                                            <div class="rating pull-left" id="note-rate-{{ $loop->iteration }}">
+                                                @for ($i = 5; $i >= 1; $i--)
+                                                    <span>
+                                                        <input type="radio" name="rating{{ $loop->iteration }}"
+                                                            value="{{ $i }}"
+                                                            @if ($i == $item->qusRate) checked @endif>
+                                                        <label for="str{{ $i }}"></label>
+                                                    </span>
+                                                @endfor
+                                                <input type="hidden" name="ratevalue[]"
+                                                    id="rate-val-{{ $loop->iteration }}" value="{{ $item->qusRate }}">
+                                                <input type="hidden" name="fdqus[]" id="fd-qus-emp-{{ $loop->iteration }}"
+                                                    value="{{ $item->qus }}">
+                                                <input type="hidden" name="fdqusid[]"
+                                                    id="fd-qus-id-{{ $loop->iteration }}" value="{{ $item->qusId }}">
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="feedback-qus-ans">
-                                    <p class="qus"><span>Qus. 2)</span>How would you rate the employer's professionalism?
-                                    </p>
-                                    <div class="user-rating">
-
-                                    </div>
-                                    <div style="clear:both">
-                                        <div class="rating pull-left" id="note-rate-2">
-                                            <span class="checked"><input type="radio" name="rating" value="5"
-                                                    checked="checked"><label for="str5"></label></span>
-                                            <span><input type="radio" name="rating" value="4"><label
-                                                    for="str4"></label></span>
-                                            <span><input type="radio" name="rating" value="3"><label
-                                                    for="str3"></label></span>
-                                            <span><input type="radio" name="rating" value="2"><label
-                                                    for="str2"></label></span>
-                                            <span><input type="radio" name="rating" value="1"><label
-                                                    for="str1"></label></span>
-                                            <input type="hidden" name="ratevalue[]" id="rate-val-2" value="5">
-                                            <input type="hidden" name="fdqus[]" id="fd-qus-emp-2"
-                                                value="How would you rate the employer's professionalism?">
-                                            <input type="hidden" name="fdqusid[]" id="fd-qus-id-2" value="20">
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="feedback-qus-ans">
-                                    <p class="qus"><span>Qus. 3)</span>How satisfied were you with the the team and
-                                        working environment?</p>
-                                    <div class="user-rating">
-
-                                    </div>
-                                    <div style="clear:both">
-                                        <div class="rating pull-left" id="note-rate-3">
-                                            <span class="checked"><input type="radio" name="rating" value="5"
-                                                    checked="checked"><label for="str5"></label></span>
-                                            <span><input type="radio" name="rating" value="4"><label
-                                                    for="str4"></label></span>
-                                            <span><input type="radio" name="rating" value="3"><label
-                                                    for="str3"></label></span>
-                                            <span><input type="radio" name="rating" value="2"><label
-                                                    for="str2"></label></span>
-                                            <span><input type="radio" name="rating" value="1"><label
-                                                    for="str1"></label></span>
-                                            <input type="hidden" name="ratevalue[]" id="rate-val-3" value="5">
-                                            <input type="hidden" name="fdqus[]" id="fd-qus-emp-3"
-                                                value="How satisfied were you with the the team and working environment?">
-                                            <input type="hidden" name="fdqusid[]" id="fd-qus-id-3" value="21">
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="feedback-qus-ans">
-                                    <p class="qus"><span>Qus. 4)</span>How would you rate the stores' time-keeping and
-                                        diary management?</p>
-                                    <div class="user-rating">
-
-                                    </div>
-                                    <div style="clear:both">
-                                        <div class="rating pull-left" id="note-rate-4">
-                                            <span><input type="radio" name="rating" value="5"><label
-                                                    for="str5"></label></span>
-                                            <span class="checked"><input type="radio" name="rating" value="4"
-                                                    checked="checked"><label for="str4"></label></span>
-                                            <span><input type="radio" name="rating" value="3"><label
-                                                    for="str3"></label></span>
-                                            <span><input type="radio" name="rating" value="2"><label
-                                                    for="str2"></label></span>
-                                            <span><input type="radio" name="rating" value="1"><label
-                                                    for="str1"></label></span>
-                                            <input type="hidden" name="ratevalue[]" id="rate-val-4" value="4">
-                                            <input type="hidden" name="fdqus[]" id="fd-qus-emp-4"
-                                                value="How would you rate the stores' time-keeping and diary management?">
-                                            <input type="hidden" name="fdqusid[]" id="fd-qus-id-4" value="22">
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="feedback-qus-ans">
-                                    <p class="qus"><span>Qus. 5)</span>Overall how satisfied were you with the employer?
-                                    </p>
-                                    <div class="user-rating">
-
-                                    </div>
-                                    <div style="clear:both">
-                                        <div class="rating pull-left" id="note-rate-5">
-                                            <span><input type="radio" name="rating" value="5"><label
-                                                    for="str5"></label></span>
-                                            <span><input type="radio" name="rating" value="4"><label
-                                                    for="str4"></label></span>
-                                            <span class="checked"><input type="radio" name="rating" value="3"
-                                                    checked="checked"><label for="str3"></label></span>
-                                            <span><input type="radio" name="rating" value="2"><label
-                                                    for="str2"></label></span>
-                                            <span><input type="radio" name="rating" value="1"><label
-                                                    for="str1"></label></span>
-                                            <input type="hidden" name="ratevalue[]" id="rate-val-5" value="3">
-                                            <input type="hidden" name="fdqus[]" id="fd-qus-emp-5"
-                                                value="Overall how satisfied were you with the employer?">
-                                            <input type="hidden" name="fdqusid[]" id="fd-qus-id-5" value="23">
-                                        </div>
-                                    </div>
-                                </div>
+                                @endforeach
                                 <input type="hidden" name="total-rates" id="total-rates" value="3">
                                 <div class="feedback-comment">
                                     <label class="required control-label " for="feedback_comment">Feedback Comment</label>
@@ -348,7 +253,7 @@
                                 var coutQus = jQuery("input[name='ratevalue[]']").length;
                                 jQuery("input[name='ratevalue[]']").each(function() {
                                     values.push(isNaN(parseInt(jQuery(this).val())) ? 0 : parseInt(jQuery(this)
-                                    .val()));
+                                        .val()));
                                 });
                                 var totalRateValues = 0;
                                 jQuery.each(values, function() {
@@ -393,7 +298,6 @@
                             return valid;
                         }
                     </script>
-                </inpute>
             </form>
         </div>
     </div>

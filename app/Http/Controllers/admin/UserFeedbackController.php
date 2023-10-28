@@ -2,17 +2,41 @@
 
 namespace App\Http\Controllers\admin;
 
-use App\Http\Controllers\Controller;
+use App\Models\JobFeedback;
 use Illuminate\Http\Request;
+use App\Models\UserAclProfession;
+use App\Http\Controllers\Controller;
+use App\Models\UserFeedback;
 
 class UserFeedbackController extends Controller
 {
+
+    public $role, $profession, $professionslist;
+
+    public function __construct(Request $request)
+    {
+        $this->role = $request->input('q', 'freelancer');
+        $this->profession = $request->input('c', null);
+        $this->professionslist = UserAclProfession::where('is_active', 0)->get();
+    }
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        return view('admin.userfeedback.index');
+
+        $jobFeedbackQuery = JobFeedback::query();
+        if ($this->profession != null) {
+            $jobFeedbackQuery->where('cat_id', $this->profession);
+        }
+        if ($this->role != null) {
+            $jobFeedbackQuery->where('user_type', $this->role);
+        }
+
+        $userFeedbacks =  $jobFeedbackQuery->with('employer','freelancer')->get();
+        // return $userFeedbacks;
+
+        return view('admin.userfeedback.index', compact('userFeedbacks'));
     }
 
     /**
@@ -44,7 +68,8 @@ class UserFeedbackController extends Controller
      */
     public function edit(string $id)
     {
-        return view('admin.userfeedback.edit');
+        $userFeedback = JobFeedback::with('employer','freelancer')->find($id);
+        return view('admin.userfeedback.edit', compact('userFeedback'));
     }
 
     /**
@@ -52,7 +77,15 @@ class UserFeedbackController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $data = [
+            'status' => $request->input('status'),
+        ];
+
+        $jobFeedback = JobFeedback::findOrFail($id);
+        if ($jobFeedback) {
+            $jobFeedback->update($data);
+        }
+        return redirect()->route('admin.userfeedback.index');
     }
 
     /**
@@ -60,7 +93,9 @@ class UserFeedbackController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $jobFeedback = JobFeedback::findOrFail($id);
+        $jobFeedback->delete();
+        return redirect()->route('admin.userfeedback.index');
     }
 
     public function disputeFeedback(){
