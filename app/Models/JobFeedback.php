@@ -2,8 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\JobFeedbackDispute;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class JobFeedback extends Model
 {
@@ -36,6 +37,10 @@ class JobFeedback extends Model
     public function job()
     {
         return $this->belongsTo(JobPost::class, "job_id", "id");
+    }
+
+    public function jobFeedbackDispute(){
+        return $this->hasOne(JobFeedbackDispute::class,"feedback_id", "id");
     }
 
 
