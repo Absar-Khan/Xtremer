@@ -15,6 +15,7 @@ class MailGroupAuthenticate
      */
     public function handle(Request $request, Closure $next): Response
     {
+
         if (!auth()->guard('mail_group_web')->check()) {
             return redirect()->route('email-grouping.login');
         }

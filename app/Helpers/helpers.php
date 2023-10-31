@@ -912,11 +912,12 @@ if (!function_exists('is_valid_date')) {
 if (!function_exists('checkPermission')) {
     function checkPermission(string $permisssion): bool|Carbon
     {
+        return true;
         // return true;
     //    $userPermission=\App\Models\userAclPermisssion::where('permission',$permisssion)->first();
     //    if($userPermission){
        return auth()->user()->role->permissions()->where('permission',$permisssion)->exists();
-   
-      
+
+
     }
 }

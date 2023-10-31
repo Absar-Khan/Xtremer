@@ -14,41 +14,59 @@
             </div>
             <div class="collapse navbar-collapse" id="gotcms-main-menu">
                 <ul class="nav navbar-nav">
+
                     <li>
                         <a href="{{route('admin.dashboard.index')}}" class title="Dashboard">
                             <span class="glyphicon glyphicon-dashboard"></span> Dashboard </a>
                     </li>
-
-
+                    @cando('user/list')
                     <li>
                         <a href="{{route('admin.users.index')}}" class title="Configuration">
                             <span class="glyphicon glyphicon-user"></span> User </a>
                     </li>
+                    @endcando
+                    @cando('job/list')
                     <li>
                         <a href="{{route('admin.jobs.index')}}" class title="Job">
                             <span class="glyphicon glyphicon-briefcase"
                                 style="    font-size: 15px;  margin-right: 3px;"></span> Job </a>
                     </li>
+                    @endcando
+
+                    @cando('category/list')
                     <li>
                         <a href="{{route('admin.category.index')}}" class title="Configuration">
                             <span class="glyphicon glyphicon-book"></span> Category </a>
                     </li>
+                    @endcando
+                    @cando('package/list')
                     <li>
                         <a href="{{route('admin.package.index')}}" class title="Configuration">
                             <span class="glyphicon glyphicon-gbp"></span> User Package </a>
                     </li>
+                    @endcando
+
+                    @cando('finance/list')
                     <li>
                         <a href="{{route('admin.finance.index')}}" class title="Configuration">
                             <span class="glyphicon glyphicon-gbp"></span> Finance </a>
                     </li>
+                    @endcando
+
+                    @cando('feedback/list')
                     <li>
                         <a href="{{route('admin.feedback.index')}}" class title="Configuration">
                             <span class="glyphicon glyphicon-star-empty"></span> User Feedback </a>
                     </li>
+                    @endcando
+
+                    @cando('config/system')
                     <li>
                         <a href="{{route('admin.config.index')}}" class title="Configuration">
                             <span class="glyphicon glyphicon-cog"></span> Configuration </a>
                     </li>
+                    @endcando
+
                 </ul>
                 <ul class="nav navbar-nav navbar-right">
                     <li>

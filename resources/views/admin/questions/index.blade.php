@@ -57,8 +57,13 @@
                                         <th>Type</th>
                                         <th>Option Value</th>
                                         <th>Sort Order</th>
+                                        @cando('question/edit')
                                         <th class="text-center">Edit</th>
+                                        @endcando
+                                        @cando('question/delete')
                                         <th class="text-center">Delete</th>
+                                        @endcando
+
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -79,22 +84,24 @@
                                                 @endif
                                             </td>
                                         <td>{{ $q->sort_order }}</td>
+                                        @cando('question/edit')
                                         <td class="text-center">
                                             <a href="{{ route('admin.question.edit',$q) }}" class="edit-line">
                                                 <img src="/backend/images/icones/edit.png"
                                                     alt="Edit">
                                             </a>
                                         </td>
+                                        @endcando
+                                        @cando('question/delete')
                                         <td class="text-center">
                                             <a href="/admin/config/user/question/delete/1" class="delete-line">
                                                 <img src="/backend/images/icones/delete.png"
                                                     alt="Delete">
                                             </a>
                                         </td>
+                                        @endcando
                                     </tr>
                                     @endforeach
-
-
                                 </tbody>
                             </table>
                             <div class="pagination">

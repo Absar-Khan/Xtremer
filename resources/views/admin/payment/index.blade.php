@@ -41,7 +41,9 @@
                         <th>Type</th>
                         <th>Information (Card/token)</th>
                         <th>Status</th>
+                        @cando('paymentHistory/delete')
                         <th class="text-center">Delete</th>
+                        @endcando
                     </tr>
                 </thead>
                 <tbody>
@@ -57,6 +59,7 @@
                         <td>{{$history->payment_token}}</td>
                         <td> <a href="/admin/config/user/history/updatepending/70">{{$history->payment_status}}</a></td>
 
+                        @cando('paymentHistory/delete')
                         <td class="text-center">
                             {{-- <a href="{{route('payment.Delete')}}" class="delete-line">
                                 <img src="/backend/images/icones/delete.png"
@@ -71,6 +74,7 @@
                                 </button>
                             </form>
                         </td>
+                        @endcando
                     </tr>
                     @endforeach
 

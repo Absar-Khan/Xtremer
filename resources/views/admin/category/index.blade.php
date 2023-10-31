@@ -34,8 +34,9 @@
                             <tr>
                                 <th>Name</th>
                                 <th>Description</th>
+                                @cando('category/edit')
                                 <th class="text-center">Edit</th>
-
+                                @endcando
                             </tr>
                         </thead>
                         <tbody>
@@ -44,12 +45,14 @@
                                 <tr>
                                 <td>{{$category->name}}</td>
                                 <td>{{$category->description}}</td>
+                                @cando('category/edit')
                                 <td class="text-center">
                                     <a href="{{route('admin.category.edit' , $category->id)}}" class="edit-line">
                                         <img src="/backend/images/icones/edit.png"
                                             alt="Edit">
                                     </a>
                                 </td>
+                                @endcando
 
                             </tr>
                             @endforeach

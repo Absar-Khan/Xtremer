@@ -30,19 +30,19 @@ class FinanceController extends Controller
 
 
 
-//     public function index(){
-        // Assuming you have a User model, you can use a query to filter users.
-        // $usersQuery = User::query();
+    //     public function index(){
+    // Assuming you have a User model, you can use a query to filter users.
+    // $usersQuery = User::query();
 
 
     public function index()
     {
         // Get the current year
         $year = date('Y');
-    
+
         // Get the profession category ID (you may get it from the request, for example)
         $catId = 3; // Set to your desired category ID
-    
+
         // Retrieve users who meet the financial income criteria
         $filteredUsers = User::where('user_acl_role_id', User::USER_ROLE_LOCUM) // Assuming 2 is the role for freelancers
             ->where('active', 1)
@@ -50,15 +50,15 @@ class FinanceController extends Controller
                 $query->whereYear('job_date', $year);
             }])
             ->get();
-    
+
         // Filter users based on the category and financial income criteria
         $filteredUsers = $filteredUsers->filter(function ($user) use ($catId) {
             return $user->user_acl_profession_id == $catId && !$user->financeIncomes->isEmpty();
         });
-    
+
         return view('admin.finance.index', ['filteredUsers' => $filteredUsers]);
     }
-    
+
 
 
 
@@ -122,21 +122,56 @@ class FinanceController extends Controller
     //     // }
 
     //     // // Paginate the results
-    //     // $users = $usersQuery->paginate(1); 
+    //     // $users = $usersQuery->paginate(1);
 
     //     return view('admin.finance.index');
     // }
 
-        // // Paginate the results
-        // $users = $usersQuery->paginate(1);
+    // // Paginate the results
+    // $users = $usersQuery->paginate(1);
 
-//         return view('admin.finance.index');
-//     }
+    //         return view('admin.finance.index');
+    //     }
 
     public function listSupplier()
     {
-        $suppliers=Supplier::all();
-        return view('admin.finance.allSuppliers',compact('suppliers'));
+        $suppliers = Supplier::all();
+        return view('admin.finance.allSuppliers', compact('suppliers'));
     }
 
+    public function record()
+    {
+        return view('admin.finance.record');
+    }
+
+    public function profitAndLoss(){
+        return view('admin.finance.profitloss');
+    }
+    public function balanceSheet(){
+        return view('admin.finance.balancesheet');
+    }
+    public function transactions(){
+        return view('admin.finance.alltransactions');
+    }
+    public function supplierList(){
+        return view('admin.finance.supplierlist');
+    }
+    public function taxList(){
+        return view('admin.taxSetting.index');
+    }
+    public function taxCreate(){
+        return view('admin.taxSetting.create');
+    }
+    public function taxEdit($id){
+        return view('admin.taxSetting.edit');
+    }
+    public function niTaxList(){
+        return view('admin.niTaxSetting.index');
+    }
+    public function niTaxCreate(){
+        return view('admin.niTaxSetting.create');
+    }
+    public function niTaxEdit($id){
+        return view('admin.niTaxSetting.edit');
+    }
 }

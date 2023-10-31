@@ -81,7 +81,7 @@ class RoleController extends Controller
     public function show(string $id)
     {
 
-        
+
         //
     }
 
@@ -114,15 +114,12 @@ class RoleController extends Controller
 
          $permissions= $permissionGroups;
 
-       
+
          if ($role) {
              $rolePermissions = $role->permissions->pluck('id')->toArray();
          } else {
              $rolePermissions = [];
          }
-        // $permissionGroups now contains the desired structure
-
-        // $permissionGroups now contains the desired structure
         return view('admin.role.edit', compact('permissions','rolePermissions','role'));
     }
 
@@ -133,22 +130,22 @@ class RoleController extends Controller
     {
         // Find the role by ID
         $role = UserAclRole::find($id);
-    
+
         if (!$role) {
             // Handle the case where the role is not found, e.g., show an error message or redirect
             return redirect()->route('roles.index')->with('error', 'Role not found');
         }
-    
+
         // Update the role's attributes
         $role->name = $request->input('name');
         $role->description = $request->input('description');
-    
+
         // Save the updated role
         $role->save();
-    
+
         // Detach all existing permissions from the role
         $role->permissions()->detach();
-    
+
         // Attach new permissions to the role
         if ($request->has('permissions') && is_array($request->permissions)) {
             $permissions = userAclPermisssion::whereIn('id', $request->permissions)->get();
@@ -162,10 +159,10 @@ class RoleController extends Controller
     }
     return redirect()->route('admin.roles.create')->with('success', 'Role updated successfully');
 
-    
+
         // Redirect to a success page or return a response
     }
-    
+
 
     /**
      * Remove the specified resource from storage.

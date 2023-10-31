@@ -1,6 +1,6 @@
 @extends('admin.layout.app')
 @section('content')
-   
+
         <div class="main-container container">
          @include('admin.layout.sidebar')
             <div class="col-lg-12 main-content">
@@ -38,8 +38,12 @@
                             <tr>
                                 <th>Name</th>
                                 <th>Description</th>
+                                @cando('role/edit')
                                 <th class="text-center">Edit</th>
+                                @endcando
+                                @cando('role/delete')
                                 <th class="text-center">Delete</th>
+                                @endcando
                             </tr>
                         </thead>
                         <tbody>
@@ -47,22 +51,26 @@
                                 <tr>
                                 <td>{{$role->name}}</td>
                                 <td>{{$role->description}}</td>
+                                @cando('role/edit')
                                 <td class="text-center">
                                     <a href="{{route('admin.roles.edit',$role->id)}}" class="edit-line">
                                         <img src="/backend/images/icones/edit.png"
                                             alt="Edit">
                                     </a>
                                 </td>
+                                @endcando
+                                @cando('role/delete')
                                 <td class="text-center">
                                     <a href="{{route('admin.roles.destroy',$role->id)}}" class="delete-line">
                                         <img src="/backend/images/icones/delete.png"
                                             alt="Delete">
                                     </a>
                                 </td>
+                                @endcando
                             </tr>
                             @endforeach
-                            
-                            
+
+
                         </tbody>
                     </table>
                     <script type="text/javascript">
