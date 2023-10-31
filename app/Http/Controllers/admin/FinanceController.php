@@ -7,6 +7,8 @@ use App\Models\User;
 use App\Models\Supplier;
 use Illuminate\Http\Request;
 use App\Models\FinanceIncome;
+use App\Models\FinanceTaxRecord;
+use App\Models\FinanceNiTaxRecord;
 use App\Models\UserAclProfession;
 use App\Http\Controllers\Controller;
 
@@ -157,7 +159,14 @@ class FinanceController extends Controller
         return view('admin.finance.supplierlist');
     }
     public function taxList(){
-        return view('admin.taxSetting.index');
+        //
+        $financetaxrecord = FinanceTaxRecord::all();
+        return view('admin.taxSetting.index',compact('financetaxrecord'));
+    }
+    public function taxdelete($id){
+        //
+        $financetaxrecord = FinanceTaxRecord::find($id)->delete();
+        return redirect()->back();
     }
     public function taxCreate(){
         return view('admin.taxSetting.create');
@@ -166,12 +175,18 @@ class FinanceController extends Controller
         return view('admin.taxSetting.edit');
     }
     public function niTaxList(){
-        return view('admin.niTaxSetting.index');
+        //dalta
+        $niTaxSetting = FinanceNiTaxRecord::all();
+        return view('admin.niTaxSetting.index',compact('niTaxSetting'));
     }
     public function niTaxCreate(){
         return view('admin.niTaxSetting.create');
     }
     public function niTaxEdit($id){
         return view('admin.niTaxSetting.edit');
+    }
+    public function nitaxdelete($id){
+        $financetaxrecord = FinanceNiTaxRecord::find($id)->delete();
+        return redirect()->back();
     }
 }

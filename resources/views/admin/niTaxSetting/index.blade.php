@@ -25,7 +25,7 @@
                         </ul>
                     </div>
                     <div class="pull-right">
-                        <a href="{{route('nitax.create')}}" class="btn btn-warning"><i
+                        <a href="{{ route('nitax.create') }}" class="btn btn-warning"><i
                                 class="glyphicon glyphicon-plus-sign"></i> Add New</a>
                     </div>
                 </section>
@@ -60,30 +60,36 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>2020-2021</td>
-                            <td>9500.00</td>
-                            <td>0.00</td>
-                            <td>50000.00</td>
-                            <td>12.00</td>
-                            <td>50001.00</td>
-                            <td>2.00</td>
-                            <td>6475.00</td>
-                            <td>159.00</td>
-                            <td class="text-center">
-                                <a href="{{route('nitax.edit', 1)}}" class="edit-line">
-                                    <img src="https://admin.locumkit.com/public/backend/images/icones/edit.png"
-                                        alt="Edit">
-                                </a>
-                            </td>
-                            <td class="text-center">
-                                <a href="/admin/config/user/finance/ni-tax/delete/5" class="delete-line">
-                                    <img src="https://admin.locumkit.com/public/backend/images/icones/delete.png"
-                                        alt="Delete">
-                                </a>
-                            </td>
-                        </tr>
+                        @if ($niTaxSetting)
+                            @foreach ($niTaxSetting as $key => $taxsetting)
+                                <tr>
+                                    <td>{{ $key + 1 }}</td>
+                                    <td>{{ $taxsetting->finance_year }}</td>
+                                    <td>{{ $taxsetting->c4_min_ammount_1 }}</td>
+                                    <td>{{ $taxsetting->c4_min_ammount_tax_1 }}</td>
+                                    <td>{{ $taxsetting->c4_min_ammount_2 }}</td>
+                                    <td>{{ $taxsetting->c4_min_ammount_tax_2 }}</td>
+                                    <td>{{ $taxsetting->c4_min_ammount_3 }}</td>
+                                    <td>{{ $taxsetting->c4_min_ammount_tax_3 }}</td>
+                                    <td>{{ $taxsetting->c2_min_ammount }}</td>
+                                    <td>{{ $taxsetting->c2_tax }}</td>
+
+                                    <td class="text-center">
+                                        <a href="{{ route('nitax.edit', $taxsetting->id) }}" class="edit-line">
+                                            <img src="https://admin.locumkit.com/public/backend/images/icones/edit.png"
+                                                alt="Edit">
+                                        </a>
+                                    </td>
+                                    <td class="text-center">
+                                        <a href="{{ route('nitax.delete', $taxsetting->id) }}" class="delete-line">
+                                            <img src="https://admin.locumkit.com/public/backend/images/icones/delete.png"
+                                                alt="Delete">
+                                        </a>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        @endif
+
                     </tbody>
                 </table>
                 <div class="pagination">
