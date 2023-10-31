@@ -15,10 +15,10 @@
                 <ul class="breadcrumb">
                     <li>
                         <i class="glyphicon glyphicon-home home-icon"></i>
-                        <a href="/admin">Dashboard</a>
+                        <a href="">Dashboard</a>
                     </li>
                     <li>
-                        <a href="/admin/config">Feedback Management</a>
+                        <a href="">Feedback Management</a>
                     </li>
                     <li class="active">
                         Dispute Feedback </li>
@@ -29,38 +29,24 @@
             <div class="question">
                 <div class="qus-tabs">
                     <ul>
-                        <li class="active"><a
-                                href="">Locum</a>
+                        <li class="{{ $controller->role == 'Employer' ? 'active' : '' }}">
+                            <a href="{{ route('disputefeedback.list', ['q' => 'Employer']) }}">Locum</a>
                         </li>
-                        <li class=""><a
-                                href="">Employer</a>
+                        <li class="{{ $controller->role == 'freelancer' ? 'active' : '' }}">
+                            <a href="{{ route('disputefeedback.list', ['q' => 'freelancer']) }}">Employer</a>
                         </li>
                     </ul>
                 </div>
                 <div id="fre-tab">
                     <div class="cat-tabs">
                         <ul>
-                            <li class=""><a
-                                    href="">Audiologists</a>
-                            </li>
-                            <li class=""><a
-                                    href="">Dentistry</a>
-                            </li>
-                            <li class=""><a
-                                    href="">Dispensing
-                                    Optician / Contact lens Optician</a></li>
-                            <li class=""><a
-                                    href="">Domiciliary
-                                    Opticians</a></li>
-                            <li class="active"><a
-                                    href="">Optometry</a>
-                            </li>
-                            <li class=""><a
-                                    href="">Pharmacy</a>
-                            </li>
-                            <li class=""><a
-                                    href="">test
-                                </a></li>
+                            @foreach ($controller->professionslist as $profession)
+                                <li {{ $controller->profession == $profession->id ? ' class=active' : '' }}>
+                                    <a
+                                        href="{{ route('disputefeedback.list', ['q' => $controller->role, 'c' => $profession->id]) }}">{{ $profession->name }}</a>
+
+                                </li>
+                            @endforeach
                         </ul>
                     </div>
                     <table class="table clickable table-striped table-hover">
@@ -87,9 +73,54 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-
-                            </tr>
+                            @foreach ($jobFeedbackDispute as $key => $data)
+                                <tr>
+                                    <td style="text-transform: capitalize;">{{ $key + 1 }}</td>
+                                    <td style="text-transform: capitalize;">#{{ $data->job_id }}</td>
+                                    <td style="text-transform: capitalize;">
+                                        {{ $controller->role == 'freelancer' ? $data->freelancer->firstname : $data->employer->firstname }}
+                                    </td>
+                                    <td style="text-transform: capitalize;">
+                                        {{ $controller->role == 'freelancer' ? $data->employer->firstname : $data->freelancer->firstname }}
+                                    </td>
+                                    <td>
+                                        <div id="stars-rating">
+                                            @for ($i = 1; $i <= 5; $i++)
+                                                @if ($i <= $data->rating)
+                                                    <span class="glyphicon glyphicon-star"></span>
+                                                @else
+                                                    <span class="glyphicon glyphicon-star-empty"></span>
+                                                @endif
+                                            @endfor
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span
+                                            style="{{ $data->status == 0 ? 'color:red' : 'color:green' }}">{{ $data->status == 0 ? 'Deactive' : 'Active' }}</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <a href="{{ route('admin.userfeedback.edit', $data->id) }}" class="edit-line">
+                                            <img src="https://admin.locumkit.com/public/backend/images/icones/edit.png"
+                                                alt="Edit">
+                                        </a>
+                                    </td>
+                                    <td class="text-center">
+                                        <form action="{{ route('admin.userfeedback.destroy', $data->id) }}" method="POST">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit"
+                                                style="border: none;
+                                            background: none;
+                                            padding: 0;
+                                            margin: 0;
+                                            cursor: pointer;"
+                                                onclick="return confirm('are you sure to delete this record!')">
+                                                <img src="/backend/images/icones/delete.png" alt="Delete">
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            @endforeach
                         </tbody>
                     </table>
                     <div class="pagination">

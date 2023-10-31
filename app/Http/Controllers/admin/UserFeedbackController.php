@@ -6,6 +6,7 @@ use App\Models\JobFeedback;
 use Illuminate\Http\Request;
 use App\Models\UserAclProfession;
 use App\Http\Controllers\Controller;
+use App\Models\JobFeedbackDispute;
 use App\Models\UserFeedback;
 
 class UserFeedbackController extends Controller
@@ -33,7 +34,7 @@ class UserFeedbackController extends Controller
             $jobFeedbackQuery->where('user_type', $this->role);
         }
 
-        $userFeedbacks =  $jobFeedbackQuery->with('employer','freelancer')->get();
+        $userFeedbacks =  $jobFeedbackQuery->with('employer', 'freelancer')->get();
         // return $userFeedbacks;
 
         return view('admin.userfeedback.index', compact('userFeedbacks'));
@@ -68,7 +69,7 @@ class UserFeedbackController extends Controller
      */
     public function edit(string $id)
     {
-        $userFeedback = JobFeedback::with('employer','freelancer')->find($id);
+        $userFeedback = JobFeedback::with('employer', 'freelancer')->find($id);
         return view('admin.userfeedback.edit', compact('userFeedback'));
     }
 
@@ -98,10 +99,23 @@ class UserFeedbackController extends Controller
         return redirect()->route('admin.userfeedback.index');
     }
 
-    public function disputeFeedback(){
-        return view('admin.userfeedback.disputfeedback');
+    public function disputeFeedback()
+    {
+
+        $jobs = JobFeedbackDispute::with('jobFeedback')->get();
+        return $jobs[0]->jobFeedback()->employer;
+
+        $jobFeedbackDisputeQuery = JobFeedbackDispute::query();
+
+        if ($this->role != null) {
+            $jobFeedbackDisputeQuery->where('user_type', $this->role);
+        }
+
+        $jobFeedbackDispute = $jobFeedbackDisputeQuery;
+        return view('admin.userfeedback.disputfeedback', compact('jobFeedbackDispute'));
     }
-    public function disputeFeedbackEdit($id){
+    public function disputeFeedbackEdit($id)
+    {
         return view('admin.userfeedback.disputfeedbackedit');
     }
 }
