@@ -102,10 +102,9 @@ class UserFeedbackController extends Controller
     public function disputeFeedback()
     {
 
-        $jobs = JobFeedbackDispute::with('jobFeedback')->get();
-        return $jobs[0]->jobFeedback()->employer;
 
-        $jobFeedbackDisputeQuery = JobFeedbackDispute::query();
+
+        $jobFeedbackDisputeQuery = JobFeedbackDispute::get();
 
         if ($this->role != null) {
             $jobFeedbackDisputeQuery->where('user_type', $this->role);

@@ -38,9 +38,11 @@ Route::group(['middleware' => ['auth'], 'prefix' => 'admin'], function () {
     Route::get('taxsetting', [FinanceController::class, 'taxList'])->name('tax.list');
     Route::get('tax/create', [FinanceController::class, 'taxCreate'])->name('tax.create');
     Route::get('tax/edit/{id}', [FinanceController::class, 'taxEdit'])->name('tax.edit');
+    Route::get('tax/delete/{id}', [FinanceController::class, 'taxdelete'])->name('tax.delete');
     Route::get('nitaxsetting', [FinanceController::class, 'niTaxList'])->name('nitax.list');
     Route::get('nitax/create', [FinanceController::class, 'niTaxCreate'])->name('nitax.create');
     Route::get('nitax/edit/{id}', [FinanceController::class, 'niTaxEdit'])->name('nitax.edit');
+    Route::get('nitax/delete/{id}', [FinanceController::class, 'nitaxdelete'])->name('nitax.delete');
 
 
 
@@ -79,4 +81,3 @@ Route::group(['middleware' => ['auth'], 'prefix' => 'admin'], function () {
 
     // Route::get('/users', 'AdminController@users')->name('admin.users');
 });
-

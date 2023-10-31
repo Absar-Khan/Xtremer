@@ -19,7 +19,7 @@
             <div class="page-content" style="margin-top: -10px;">
                 <section class="add-new-record">
                     <div class="pull-right">
-                        <a href="{{route('tax.create')}}" class="btn btn-warning"><i
+                        <a href="{{ route('tax.create') }}" class="btn btn-warning"><i
                                 class="glyphicon glyphicon-plus-sign"></i> Add New</a>
                     </div>
                 </section>
@@ -55,31 +55,37 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>2020-2021</td>
-                            <td>12500.00</td>
-                            <td>0</td>
-                            <td>50000.00</td>
-                            <td>20</td>
-                            <td>150000.00</td>
-                            <td>40</td>
-                            <td>150001.00</td>
-                            <td>45</td>
-                            <td>19</td>
-                            <td class="text-center">
-                                <a href="{{route('tax.edit', 1)}}" class="edit-line">
-                                    <img src="https://admin.locumkit.com/public/backend/images/icones/edit.png"
-                                        alt="Edit">
-                                </a>
-                            </td>
-                            <td class="text-center">
-                                <a href="/admin/config/user/finance/tax/delete/6" class="delete-line">
-                                    <img src="https://admin.locumkit.com/public/backend/images/icones/delete.png"
-                                        alt="Delete">
-                                </a>
-                            </td>
-                        </tr>
+
+                        @if ($financetaxrecord)
+                            @foreach ($financetaxrecord as $key => $taxrecord)
+                                <tr>
+                                    <td>{{ $key + 1 }}</td>
+                                    <td>{{ $taxrecord->finance_year }}</td>
+                                    <td>{{ $taxrecord->personal_allowance_rate }}</td>
+                                    <td>{{ $taxrecord->personal_allowance_rate_tax }}</td>
+                                    <td>{{ $taxrecord->basic_rate }}</td>
+                                    <td>{{ $taxrecord->basic_rate_tax }}</td>
+                                    <td>{{ $taxrecord->higher_rate }}</td>
+                                    <td>{{ $taxrecord->higher_rate_tax }}</td>
+                                    <td>{{ $taxrecord->additional_rate }}</td>
+                                    <td>{{ $taxrecord->additional_rate_tax }}</td>
+                                    <td>{{ $taxrecord->company_limited_tax }}</td>
+                                    <td class="text-center">
+                                        <a href="{{ route('tax.edit', $taxrecord->id) }}" class="edit-line">
+                                            <img src="https://admin.locumkit.com/public/backend/images/icones/edit.png"
+                                                alt="Edit">
+                                        </a>
+                                    </td>
+                                    <td class="text-center">
+                                        <a href="{{ route('tax.delete', $taxrecord->id) }}" class="delete-line">
+                                            <img src="https://admin.locumkit.com/public/backend/images/icones/delete.png"
+                                                alt="Delete">
+                                        </a>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        @endif
+
                     </tbody>
                 </table>
                 <div class="pagination">

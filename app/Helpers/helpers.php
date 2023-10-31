@@ -910,14 +910,14 @@ if (!function_exists('is_valid_date')) {
 }
 
 if (!function_exists('checkPermission')) {
-    function checkPermission(string $permisssion): bool|Carbon
+    function checkPermission(string $permisssion): bool
     {
         return true;
         // return true;
-    //    $userPermission=\App\Models\userAclPermisssion::where('permission',$permisssion)->first();
+       $userPermission=\App\Models\userAclPermisssion::where('permission',$permisssion)->first();
     //    if($userPermission){
        return auth()->user()->role->permissions()->where('permission',$permisssion)->exists();
-
+       //}
 
     }
 }
