@@ -1328,8 +1328,8 @@ class JobMailHelper
             $cancelJobMsg .= '<h3 style="background: #ff0000;margin: 0; padding: 5px 10px;  color: #fff;">Reason provided for cancellation:</h3><div style="padding: 10px;"> ' . $cancel_reason . '</div>';
             $cancelJobMsg .= '</div>';
 
-            $cancelJobMsg .= '<div style="border: 1px solid #00a9e0; margin-top: 20px;">';
-            $cancelJobMsg .= '<h3 style="margin: 0;padding: 5px 10px;background: #00a9e0;color: #fff;">Additional information </h3>';
+            $cancelJobMsg .= '<div style="border: 1px solid #00A9E0; margin-top: 20px;">';
+            $cancelJobMsg .= '<h3 style="margin: 0;padding: 5px 10px;background: #00A9E0;color: #fff;">Additional information </h3>';
             $cancelJobMsg .= '<p style="padding: 10px;">Please, bear in mind that your cancellation percentage is visible to other potential employers. That is one of the ways in which we try to promote supportive and pleasant working environment with minimum cancellation. We understand that sometimes this action is necessary; therefore, employers can see your reason for cancellation. Your cancellation percentage is based on your results in the past six months.</p>';
 
             $cancelJobMsg .= '</div></div>';
@@ -1366,8 +1366,8 @@ class JobMailHelper
         $cancelJobMsg .= '<div style="margin: 0; margin-top: 20px;border: 1px solid #ff0000;">';
         $cancelJobMsg .= '<h3 style="background: #ff0000;margin: 0; padding: 5px 10px;  color: #fff;">Reason for cancellation:</h3><div style="padding: 10px;"> ' . $cancel_reason . '</div>';
         $cancelJobMsg .= '</div>';
-        $cancelJobMsg .= '<div style="border: 1px solid #00a9e0; margin-top: 20px;">';
-        $cancelJobMsg .= '<h3 style="margin: 0;padding: 5px 10px;background: #00a9e0;color: #fff;">Additional information</h3>';
+        $cancelJobMsg .= '<div style="border: 1px solid #00A9E0; margin-top: 20px;">';
+        $cancelJobMsg .= '<h3 style="margin: 0;padding: 5px 10px;background: #00A9E0;color: #fff;">Additional information</h3>';
         $cancelJobMsg .= '<p style="padding:0px 10px;"><b>To avoid using this locum in the future, please <a href="' . $blockFreLink . '"> click here </a></b></p><p style="padding: 0px 10px;">For the betterment of the profession, we would only advise you to do this, if you strongly feel this locum has a tendency of continuously cancelling last minute.</p>';
         if ($is_relist == 1) {
             $cancelJobMsg .= '<p style="padding: 0px 10px;">Please <a href="' . $manageJobHref . '">click here</a> to relist the job so that Locumkit can find you a matching locum.</p>';
@@ -1455,8 +1455,8 @@ class JobMailHelper
         $cancelJobMsg .= '<div style="margin: 0; margin-top: 20px;border: 1px solid #ff0000;">';
         $cancelJobMsg .= '<h3 style="background: #ff0000;margin: 0; padding: 5px 10px;  color: #fff;">Reason for cancellation:</h3><div style="padding: 10px;"> ' . $cancel_reason . '</div>';
         $cancelJobMsg .= '</div>';
-        $cancelJobMsg .= '<div style="border: 1px solid #00a9e0; margin-top: 20px;">';
-        $cancelJobMsg .= '<h3 style="margin: 0;padding: 5px 10px;background: #00a9e0;color: #fff;">Additional information </h3>';
+        $cancelJobMsg .= '<div style="border: 1px solid #00A9E0; margin-top: 20px;">';
+        $cancelJobMsg .= '<h3 style="margin: 0;padding: 5px 10px;background: #00A9E0;color: #fff;">Additional information </h3>';
         $cancelJobMsg .= '<p style="padding:0px 10px;">We have updated your calendar such that you are now available for the jobs on the designated day. You will now receive e-mails for that day. If you are no longer available to work on this day, please login and adjust your availability settings. We apologise for any inconvience this may have caused you. </p>';
 
         $cancelJobMsg .= '</div></div>';
@@ -1510,8 +1510,8 @@ class JobMailHelper
         $cancelJobMsg .= '<h3 style="background: #ff0000;margin: 0; padding: 5px 10px;  color: #fff;">Your reason for cancellation was:</h3><div style="padding: 10px;"> ' . $cancel_reason . '</div>';
         $cancelJobMsg .= '</div>';
 
-        $cancelJobMsg .= '<div style="border: 1px solid #00a9e0; margin-top: 20px;">';
-        $cancelJobMsg .= '<h3 style="margin: 0;padding: 5px 10px;background: #00a9e0;color: #fff;">Important Information</h3>';
+        $cancelJobMsg .= '<div style="border: 1px solid #00A9E0; margin-top: 20px;">';
+        $cancelJobMsg .= '<h3 style="margin: 0;padding: 5px 10px;background: #00A9E0;color: #fff;">Important Information</h3>';
         $cancelJobMsg .= "<p style='padding: 0px 10px;margin: 10px 0px 0px;'>Your cancellation rate is based on the last six months of results. </p><p style='padding: 0px 10px;'>Your cancellation percentage is advertised to all locums that you invite for future potential bookings.</p><p style='padding: 0px 10px;margin: 0px 0px 10px;'>Our aim at Locumkit is to promote an environment where these cancellations are kept at a minimum and we hope to achieve this by having everyone's cancellation rates transparent. </p>";
 
         $cancelJobMsg .= '</div></div>';

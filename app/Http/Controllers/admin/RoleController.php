@@ -169,6 +169,7 @@ class RoleController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        UserAclRole::find($id)->delete();
+        return redirect()->back();
     }
 }

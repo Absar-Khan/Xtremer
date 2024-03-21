@@ -14,7 +14,7 @@
                     <ul class="breadcrumb">
                         <li>
                             <i class="glyphicon glyphicon-home home-icon"></i>
-                            <a href="/admin">Dashboard</a>
+                            <a href="/admin/dashboard">Dashboard</a>
                         </li>
                         <li>
                             <a href="/admin/config">Config</a>
@@ -61,10 +61,15 @@
                                 @endcando
                                 @cando('role/delete')
                                 <td class="text-center">
-                                    <a href="{{route('admin.roles.destroy',$role->id)}}" class="delete-line">
-                                        <img src="/backend/images/icones/delete.png"
-                                            alt="Delete">
-                                    </a>
+                                    <form action="{{route('admin.roles.destroy',$role->id)}}" method="POST">
+                                        @csrf
+                                        @method('delete') 
+                                        <button type="submit" class="delete-line ">
+                                            <img src="/backend/images/icones/delete.png"
+                                                alt="Delete">
+                                        </button>
+                                        
+                                    </form>
                                 </td>
                                 @endcando
                             </tr>

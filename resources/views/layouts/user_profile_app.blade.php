@@ -37,6 +37,14 @@
 
     @stack('styles')
 
+    <style>
+        .d-none{
+            display: none;
+        }
+        .d-block{
+            display: block;
+        }
+    </style>
 </head>
 
 <body>
@@ -366,7 +374,7 @@
             <div class="modal-dialog">
                 <form action="/freelancer/update-employment-status" method="post">
                     @csrf
-                    <div class="modal-content">
+                    <div class="modal-content first-model d-block" id="model-1">
                         <div class="modal-header">
                             <button type="button" class="close" data-dismiss="modal">&times;</button>
                             <h4 class="modal-title"> Employment status </h4>
@@ -376,7 +384,7 @@
                                 <div class="form-group" id="bank_date">
                                     <div class="col-md-5">Who are you?</div>
                                     <div class="col-md-7">
-                                        <select name="user_finance_type" class="form-control" required>
+                                        <select name="user_finance_type" id="user_finance_type" class="form-control" onchange="limitedCompany()" required id="employmentStatus">
                                             <option value="">Select</option>
                                             <option value="soletrader">Sole trader</option>
                                             <option value="limitedcompany">Limited company</option>
@@ -385,6 +393,42 @@
                                 </div>
                                 <div style="display: flex; justify-content: center" class="form-group">
                                     <button type="submit" class="btn btn-primary">Save</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-content second-model d-none" id="model-2">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                            <h4 class="modal-title"> Select Start And End Month </h4>
+                        </div>
+                        <div class="modal-body">
+                            <div class="col-md-12 pad0 financeform">
+                                <div class="form-group" id="bank_date">
+                                    <div class="col-md-5">Select the Start Month</div>
+                                    <div class="col-md-7">
+                                        <select name="start_month" onchange="remove_disabled()" class="form-control">
+                                            <option value="">Select</option>
+                                            <option value="1">January</option>
+                                            <option value="2">Febrary</option>
+                                            <option value="3">March</option>
+                                            <option value="4">April</option>
+                                            <option value="5">May</option>
+                                            <option value="6">June</option>
+                                            <option value="7">July</option>
+                                            <option value="8">August</option>
+                                            <option value="9">September</option>
+                                            <option value="10">October</option>
+                                            <option value="11">November</option>
+                                            <option value="12">December</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div style="display: flex; justify-content: center" class="form-group">
+                                    <button type="button" id="backbutton" class="btn btn-primary"  style="margin-right:2px !important;">Back</button>
+                                    <button type="submit" id="savebtn" class="btn btn-primary disabled">Save</button>
+                                </div>
+                                <div style="display: flex; justify-content: center" class="form-group">
                                 </div>
                             </div>
                         </div>
@@ -409,6 +453,36 @@
     </script>
 
     {{-- Scroll manager --}}
+    <script>
+        function limitedCompany() {
+            var limitedCompany = document.getElementById('user_finance_type').value;
+            if (limitedCompany === 'limitedcompany') {
+                var element = document.getElementById("model-2");
+                element.classList.remove("d-none");
+                element.classList.add("d-block");
+
+                var element2 = document.getElementById("model-1");
+                element2.classList.remove("d-block");
+                element2.classList.add("d-none");
+            }
+        }
+
+        $('#backbutton').click(function goBack() {
+            var element2 = document.getElementById("model-1");
+            element2.classList.remove("d-none");
+            element2.classList.add("d-block");
+
+            var element = document.getElementById("model-2");
+            element.classList.remove("d-block");
+            element.classList.add("d-none");
+        })
+        $('#month_start').click(function remove_disabled() {
+        })
+        function remove_disabled() {
+            var savebtn = document.getElementById("savebtn");
+            savebtn.classList.remove("disabled");
+        }
+    </script>
     <script type="text/javascript">
         $(function() {
             var headerTop = $('#header').offset().top + 5;

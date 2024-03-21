@@ -17,7 +17,7 @@ class paymentController extends Controller
     public function index()
     {
         //
-        $paymentHistory = UserPaymentInfo::with('user')->paginate(1);
+        $paymentHistory = UserPaymentInfo::with('user')->paginate(10);
         return view('admin.payment.index', compact('paymentHistory'));
     }
 

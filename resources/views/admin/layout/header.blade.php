@@ -19,9 +19,16 @@
                         <a href="{{route('admin.dashboard.index')}}" class title="Dashboard">
                             <span class="glyphicon glyphicon-dashboard"></span> Dashboard </a>
                     </li>
+                    </li>
+                    
+                    <li>
+                        <a href="{{route('admin.page.index')}}" class="" title="Pages">
+                            <span class="glyphicon glyphicon-edit"></span> Pages                        
+                        </a>
+                    </li>
                     @cando('user/list')
                     <li>
-                        <a href="{{route('admin.users.index')}}" class title="Configuration">
+                        <a href="{{route('admin.users.index')}}" class title="Users">
                             <span class="glyphicon glyphicon-user"></span> User </a>
                     </li>
                     @endcando
@@ -48,7 +55,7 @@
 
                     @cando('finance/list')
                     <li>
-                        <a href="{{route('admin.finance.index')}}" class title="Configuration">
+                        <a href="{{route('finance.record')}}" class title="Configuration">
                             <span class="glyphicon glyphicon-gbp"></span> Finance </a>
                     </li>
                     @endcando
@@ -70,9 +77,12 @@
                 </ul>
                 <ul class="nav navbar-nav navbar-right">
                     <li>
-                        <a href="" class title="Logout">
+                        <a href="javascript:void(0);" onclick="$('#logout-form').submit();" title="Logout" alt="Logout">
                             <span class="glyphicon glyphicon-off"></span> Logout </a>
                     </li>
+                    <form style="display: none;" aria-hidden="true" action="/logout" id="logout-form" style="display: inline-block;" method="post" hidden>
+                        @csrf
+                    </form>
                 </ul>
             </div>
         </div>

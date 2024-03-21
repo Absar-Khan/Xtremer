@@ -22,9 +22,9 @@ class LocumlogbookFollowupProcedureController extends Controller
     public function __construct()
     {
         $this->fields = [
-            ["title" => "Practice Name", "name" => "practice_name", "type" => "text", "validation_rules" => "required|string|max:255"],
+            ["title" => "Practice Name", "name" => "practice_name", "type" => "text", "validation_rules" => "required|string|max:255|regex:/^[a-zA-Z]+$/"],
             ["title" => "Date", "name" => "date", "type" => "date", "validation_rules" => "required|date"],
-            ["title" => "Patient ID", "name" => "patient_id", "type" => "text", "validation_rules" => "nullable|string|max:255"],
+            ["title" => "Patient ID", "name" => "patient_id", "type" => "number", "validation_rules" => "nullable|string|max:255"],
             ["title" => "Scenario", "name" => "issue_hand", "type" => "text", "validation_rules" => "nullable|string|max:255"],
             ["title" => "Action Required", "name" => "action_required", "type" => "text", "validation_rules" => "nullable|string|max:255"],
             ["title" => "Reminder Needed Date", "name" => "reminder_datetime", "type" => "datetime-local", "validation_rules" => "nullable|date"],
@@ -65,6 +65,12 @@ class LocumlogbookFollowupProcedureController extends Controller
      */
     public function store(Request $request)
     {
+        $request->validate([
+            "practice_name" => ["required", "max:255", "regex:/^[a-zA-Z]+$/"],
+            "issue_hand" => ["required", "max:255"],
+            "action_required" => ["required", "max:255"],
+            "notes" => ["required", "max:255"],
+        ]);
         $rules = array_map(function ($field) {
             return [$field['name'] => isset($field['validation_rules']) ? $field['validation_rules'] : ''];
         }, $this->fields);
@@ -145,7 +151,7 @@ class LocumlogbookFollowupProcedureController extends Controller
         }
         $record->delete();
 
-        return redirect(route("{$this->route}.index"));
+        return redirect(route("{$this->route}.index"))->with("success", "Data is Deleted Successfully.");
     }
 
     private function save_record(Request $request, Model &$record)

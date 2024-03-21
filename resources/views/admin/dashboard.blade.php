@@ -34,7 +34,7 @@
                         </div>
                         <div class="col-md-3 col-sm-6 col-xs-12">
                             <div class="dashbord-btn">
-                                <a href="{{route('admin.finance.index')}}" class="dashbord-btn-link"><i
+                                <a href="{{route('finance.record')}}" class="dashbord-btn-link"><i
                                         class="glyphicon glyphicon-gbp"></i>  Finance</a>
                             </div>
                         </div>
@@ -94,7 +94,7 @@
                 }
 
                 .dashbord-btn a.dashbord-btn-link:hover {
-                    background: #00a9e0;
+                    background: #00A9E0;
                     color: #fff;
                 }
 
@@ -211,7 +211,7 @@
 
                     var data = [{
                             value: @json($allusersCount),
-                            color: "#00a9e0",
+                            color: "#00A9E0",
                             highlight: "#0498c7",
                             label: "Total Users"
                         },

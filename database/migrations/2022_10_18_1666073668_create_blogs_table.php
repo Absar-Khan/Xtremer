@@ -12,7 +12,7 @@ class CreateBlogsTable extends Migration
 			$table->id();
 			$table->string('title');
 			$table->string('slug');
-			$table->text('description');
+			$table->longText('description');
 			$table->string('image_path');
 			$table->foreignId("user_acl_role_id")->nullable()->constrained();
 			$table->foreignId("blog_category_id")->constrained("blog_categories", "id");

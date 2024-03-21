@@ -80,15 +80,16 @@
                                         <div class="col-md-7">
                                             <div class="input-group">
                                                 <span class="input-group-addon">£</span>
-                                                <input name="in_rate" id="in_rate" type="text" class="form-control" required placeholder="Please enter amount">
+                                                <input name="in_rate" id="in_rate" type="number" class="form-control" oninput="checkValue(this)" required placeholder="Please enter amount">
                                             </div>
+                                            <span id="rateValidationError" style="color: red;"></span>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-md-12">
                                     <div class="form-group">
                                         <div class="col-md-4"><label for="exampleInputPassword1">Store</label></div>
-                                        <div class="col-md-7"> <input type="text" class="form-control" name="in_store" id="in_store" placeholder="Please enter store name"></div>
+                                        <div class="col-md-7"> <input type="text" class="form-control" name="in_store" id="in_store" placeholder="Please enter store name" maxlength="255"></div>
                                     </div>
                                 </div>
                                 <div class="col-md-12">
@@ -165,13 +166,20 @@
             }
         });
 
-        $("#in_rate").keyup(function() {
+        $("#in_rate").on("input", function() {
             var in_rate = $("#in_rate").val();
-            if (isNaN(in_rate)) {
-                $("#in_rate").val('');
-            }
 
+            in_rate = in_rate.replace(/[^0-9.]/g, '');
+
+            if (isNaN(in_rate) || parseFloat(in_rate) >= 100000) {
+                $("#rateValidationError").text("Exceeded the limit (less than 1 ten million)");
+                $("#in_rate").val(in_rate);
+            } else {
+                $("#rateValidationError").text('');
+            }
         });
+
+
 
 
         $("#in_bank").click(function() {
@@ -277,5 +285,12 @@
                 (key >= 48 && key <= 57) ||
                 (key >= 96 && key <= 105));
         })
+    </script>
+    <script>
+        function checkValue(input) {
+            if (input.value > 100000) {
+                input.value = 99999;
+            }
+        }
     </script>
 @endpush

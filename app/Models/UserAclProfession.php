@@ -13,4 +13,8 @@ class UserAclProfession extends Model
         'name',
         'description',
     ];
+
+    public function getPrfessionUsers(){
+        return $this->hasMany(User::class, "user_acl_profession_id", "id");
+    }
 }

@@ -412,6 +412,7 @@ if (!function_exists("get_job_cancellation_rate_by_user")) {
 if (!function_exists('get_cleaned_html_content')) {
     function get_cleaned_html_content(string $content, int $word_limit = 20): string
     {
+        // return Str::words(html_entity_decode($content), $word_limit);// setting this according to the limit of 20 words
         return Str::words(html_entity_decode(strip_tags($content)), $word_limit);
     }
 }
@@ -871,7 +872,7 @@ if (!function_exists('compare_job_town_with_user_selected_towns')) {
     {
         $freelancer_towns = $freelancer->user_extra_info->site_town_ids ? json_decode($freelancer->user_extra_info->site_town_ids, true) : null;
         $freelancer_towns = $freelancer_towns && is_array($freelancer_towns) ? $freelancer_towns : [];
-        $job_town = SiteTown::query()->where("town", "like", "%{$job->job_region}%")->first();
+        $job_town = SiteTown::query()->where("town", "slike", "%{$job->job_region}%")->first();
 
         if ($job_town && in_array($job_town->id, $freelancer_towns)) {
             return true;

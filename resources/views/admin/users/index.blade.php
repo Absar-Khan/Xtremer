@@ -15,7 +15,7 @@
                 <ul class="breadcrumb">
                     <li>
                         <i class="glyphicon glyphicon-home home-icon"></i>
-                        <a href="/admin">Dashboard</a>
+                        <a href="/admin/dashboard">Dashboard</a>
                     </li>
                     <li>
                         <a href="/admin/config">Config</a>
@@ -44,9 +44,8 @@
                     <div id="fre-tab">
                         <div class="cat-tabs">
                             <ul>
-
-                                @foreach ($controller->professionslist as $profession)
-                                    <li {{ $controller->profession == $profession->id ? ' class=active' : '' }}>
+                                @foreach ($professions as $profession)
+                                    <li style="margin-top: 25px;" {{ $controller->profession == $profession->id ? ' class=active' : '' }}>
                                         <a
                                             href="{{ route('admin.users.index', ['q' => $controller->role, 'c' => $profession->id]) }}">{{ $profession->name }}</a>
 
@@ -114,9 +113,14 @@
                                         @endcando
                                         @cando('user/delete')
                                         <td class="text-center">
-                                            <a href="{{ route('admin.users.destroy', $user->id) }}" class="delete-line">
-                                                <img src="/backend/images/icones/delete.png" alt="Delete">
-                                            </a>
+                                            <form action="{{route('admin.users.destroy', $user->id)}}" method="POST">
+                                                @method('DELETE')
+                                                @csrf
+                                                <button type="submit" class="btn ">
+                                                    <img src="/backend/images/icones/delete.png" alt="Delete">
+                                                </button>
+                                            </form>
+                                          
                                         </td>
                                         @endcando
                                     </tr>

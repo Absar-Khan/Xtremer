@@ -149,6 +149,7 @@ class JobsController extends Controller
             return $date->format("Y-m-d");
         })->toArray(); */
         $employer_store_list = EmployerStoreList::where("employer_id", Auth::user()->id)->select("id", "store_name")->get();
+        
         return view('employer.manage-job', compact('employer_store_list', 'job', 'job_edit_action'));
     }
 
@@ -450,7 +451,8 @@ class JobsController extends Controller
                 $freelancers = $freelancers->sortByDesc("job_cancellation_rate");
             }
         }
-
+        $freelancers = User::where('user_acl_role_id', 2)->get();
+        // dd('here in request', $freelancers->job_cancellation_rate = get_job_cancellation_rate_by_user($freelancers->id));
         return view("employer.job-search", compact("freelancers", "job", "private_freelancers", "sort_id", "sort_id_icon", "sort_feed", "sort_feed_icon", "sort_canrate", "sort_canrate_icon"));
     }
 

@@ -29,7 +29,7 @@
                             <div class="cat-tabs">
                                 <ul>
                                     @foreach ($controller->professionslist as $profession)
-                                         <li class="active"><a
+                                         <li class="active" style="margin-top: 25px;"><a
                                             href="{{route('admin.question.index',['q'=>$controller->role,'c'=>$profession->id])}}"">{{$profession->name}}</a>
                                     </li>
                                     @endforeach
@@ -93,12 +93,17 @@
                                         </td>
                                         @endcando
                                         @cando('question/delete')
-                                        <td class="text-center">
-                                            <a href="/admin/config/user/question/delete/1" class="delete-line">
-                                                <img src="/backend/images/icones/delete.png"
-                                                    alt="Delete">
-                                            </a>
-                                        </td>
+                                        @method('destroy')
+                                            <form action="{{ route('admin.question.destroy',$q) }}" method="post">
+                                                @csrf
+                                                @method('delete')                                            
+                                                <td class="text-center">
+                                                    <button class="delete-line" type="submit">
+                                                        <img src="/backend/images/icones/delete.png"
+                                                            alt="Delete">
+                                                    </button>
+                                                </td>
+                                            </form>
                                         @endcando
                                     </tr>
                                     @endforeach

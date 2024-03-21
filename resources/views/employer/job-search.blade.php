@@ -117,7 +117,7 @@
                                                         <td>
                                                             <a target="_blank" href="/employer/feedback-report/{{ encrypt($freelancer->id) }}"> {{ $freelancer->overall_feedback_rating }}% </a>
                                                         </td>
-                                                        <td> {{ $freelancer->user_extra_info->cet ? $freelancer->user_extra_info->cet : 'N/A' }} </td>
+                                                        <td> {{ $freelancer->user_extra_info->cet ?? '' ? $freelancer->user_extra_info->cet ?? '' : 'N/A' }} </td>
                                                         <td style="text-align: center">
                                                             <a href="javascript:void(0);" class="color-red" onClick="view_user('{{ $freelancer->id }}')" title="View Locum" alt="View Locum">
                                                                 <i class="fa fa-eye" aria-hidden="true"></i>

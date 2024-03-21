@@ -464,15 +464,17 @@
                                 <div class="set-icon">
                                     <figure>
 
-                                        <img src="{{ $news->image_path }}" alt="{{ $news->title }}" class="img-responsive" width="100%">
+                                        <img src="{{ '/storage/' . $news->image_path }}" alt="{{ $news->title }}" class="img-responsive" width="100%">
                                     </figure>
                                 </div>
                                 <div class="set-content">
                                     <h3>{{ $news->title }}</h3>
+                                    <!-- <p>{{!! $news->description !!}}</p> -->
                                     <p>{!! get_cleaned_html_content($news->description) !!}</p>
                                 </div><br>
                                 <div class="set-button">
-                                    <a class="read-common-btn2" href="/news/{{ $news->slug }}">Read More</a>
+                                    <!-- <a class="read-common-btn2" href="/c/{{ $news->slug }}">Read More</a> -->
+                                    <a class="read-common-btn2" href="/news/{{$news->slug}}">Reads More</a>
                                 </div>
                             </div>
                         @endforeach

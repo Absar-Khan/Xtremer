@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Beta\Microsoft\Graph\Model\LastSignIn;
+use Beta\Microsoft\Graph\Networkaccess\Model\TransactionSummary;
 use Carbon\Carbon;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -230,6 +232,118 @@ public function financeIncomes()
 {
     return $this->hasMany(FinanceIncome::class, 'freelancer_id', 'id');
 }
+    public function income_sum_price($year, $id)
+    {
+        $current_year = $year;
+        $previous_year = $year - 1 ;
+        $current_income_finance = FinanceIncome::where('freelancer_id', $id->id)->whereYear('job_date', $current_year)->get()->toArray();
+        $previous_income_finance = FinanceIncome::where('freelancer_id', $id->id)->whereYear('job_date', $previous_year)->get()->toArray();
+        $financial_year = FinancialYear::where('user_id', $id->id)->first();
+        $totalincome = 0 ;
+        if($previous_income_finance != null){
+            foreach($previous_income_finance as $key => $finance){
+                $carbonMonth = Carbon::parse($finance['job_date']);
+                $month = $carbonMonth->format('m');
+                if($month >= $financial_year->month_start){
+                    $totalincome = $totalincome + $finance['job_rate'];
+                }
+            }
+        }
+        if($current_income_finance){
+            foreach($current_income_finance as $key => $finance){
+                $carbonMonth = Carbon::parse($finance['job_date']);
+                $month = $carbonMonth->format('m');
+                if($month <= $financial_year->month_end){
+                    $totalincome = $totalincome + $finance['job_rate'];
+                }
+            }
+        }
 
+        return $totalincome;
+    }
+    public function expense_sum_price($year, $id)
+    {
+        $current_year = $year;
+        $previous_year = $year - 1 ;
+        $current_expense_finance = FinanceExpense::where('freelancer_id', $id)->whereYear('job_date', $current_year)->get()->toArray();
+        $previous_expense_finance = FinanceExpense::where('freelancer_id', $id)->whereYear('job_date', $previous_year)->get()->toArray();
+        $fin_years = FinancialYear::where('user_id', $id)->first();
+        $totalincome = 0 ;
 
+        
+        $datas = FinanceExpense::where('freelancer_id', $id)->whereyear('job_date',$year)->get();
+
+        $cos = 0;
+        $adm_exp = 0;
+        if($current_expense_finance != null){
+            foreach($current_expense_finance as $key => $data){
+                $carbonMonth = Carbon::parse($data['job_date']);
+
+                $month = $carbonMonth->format('m');
+                if($month <= $fin_years['month_end']){
+                    
+                    if($data['expense_type_id'] == 1 || $data['expense_type_id'] == 2 || $data['expense_type_id'] == 3){
+                        $cos = $cos + $data['job_rate'];
+                    }
+                    else{
+                        $adm_exp = $adm_exp + $data['job_rate'];
+                    }
+                }
+            }
+        }
+        if($previous_expense_finance != null){
+            foreach($previous_expense_finance as $key => $data){
+                $carbonMonth = Carbon::parse($data['job_date']);
+
+                $month = $carbonMonth->format('m');
+                if($month >= $fin_years['month_end']){
+
+                    if($data['expense_type_id'] == 1 || $data['expense_type_id'] == 2 || $data['expense_type_id'] == 3){
+                        $cos = $cos + $data['job_rate'];
+                    }
+                    else{
+                        $adm_exp = $adm_exp + $data['job_rate'];
+                    }
+                }
+            }
+        }
+        $data = ['adm_exp' => $adm_exp, 'cos' => $cos];
+        return $data;
+    }
+
+    public function financeExpanses()
+    {
+        return $this->hasMany(FinanceExpense::class, 'freelancer_id', 'id');
+    }
+    public function supplier_list()
+    {
+        return $this->hasMany(Supplier::class, 'created_by_user_id', 'id');
+    }
+    public function transactions_list(User $id){
+        $transactioins = $this->hasMany(TransactionSummary::class,);
+    }
+    public function is_freelancer(){
+        return $this->hasone(BlockUser::class, 'freelancer_id', 'id');
+    }
+    public function is_employer(){
+        return $this->hasOne(BlockUser::class, 'employer_id', 'id');
+    }
+    public function GetLeaveReport(){
+        return $this->hasone(Leavers::class,'uid','id');
+    }
+    public function GetLastloginUsers(){
+        return $this->hasone(LastLoginUser::class, 'user_id', 'id');
+    }
+    public function getJobPosts(){
+        return $this->hasMany(JobPost::class,'employer_id', 'id');
+    }
+    public function getJobCancelRate(){
+       return $this->hasMany(JobCancelation::class, 'user_id', 'id');
+    }
+    public function getlocumjobs(){
+        return $this->hasMany(JobAction::class, 'freelancer_id', 'id');
+    }
+    public function PrivateUser(){
+        return $this->hasMany(PrivateUser::class, 'employer_id', 'id');
+    }
 }

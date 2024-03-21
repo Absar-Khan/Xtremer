@@ -14,7 +14,7 @@
                     <ul class="breadcrumb">
                         <li>
                             <i class="glyphicon glyphicon-home home-icon"></i>
-                            <a href="/admin">Dashboard</a>
+                            <a href="/admin/dashboard">Dashboard</a>
                         </li>
                         <li>
                             <a href="/admin/config">Config</a>
@@ -27,48 +27,44 @@
                     </ul>
                 </div>
                 <div class="page-content">
-                    <form class="relative form-horizontal" action="{{route('admin.users.store')}}" method="post"
-                        enctype="application/x-www-form-urlencoded">
-                        @csrf
+                <form class="relative form-horizontal" id="userForm" action="{{ route('admin.users.store') }}" method="post" enctype="application/x-www-form-urlencoded">
+                    @csrf
                         <div class="form-group">
-                            <label class="required&#x20;control-label&#x20;col-lg-2" for="email">Email</label>
+                            <label class="required control-label col-lg-2" for="email">Email</label>
                             <div class="col-lg-10">
                                 <input type="text" name="email" class="form-control" id="email" value>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="required&#x20;control-label&#x20;col-lg-2" for="login">Login</label>
+                            <label class="required control-label col-lg-2" for="login">Login</label>
                             <div class="col-lg-10">
                                 <input type="text" name="login" class="form-control" id="login" value>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="required&#x20;control-label&#x20;col-lg-2" for="password">Password</label>
+                            <label class="required control-label col-lg-2" for="password">Password</label>
                             <div class="col-lg-10">
-                                <input type="text" name="password" class="form-control" autocomplete="off"
-                                    id="password" value>
+                                <input type="password" name="password" class="form-control" autocomplete="off" id="password" value>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="required&#x20;control-label&#x20;col-lg-2" for="password_confirm">Password
-                                Confirm</label>
+                            <label class="required control-label col-lg-2" for="password_confirmation">Password Confirm</label>
                             <div class="col-lg-10">
-                                <input type="text" name="password_confirm" class="form-control" autocomplete="off"
-                                    id="password_confirm" value>
+                                <input type="password" name="password_confirmation" class="form-control" autocomplete="off" id="password_confirmation" value>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="required&#x20;control-label&#x20;col-lg-2" for="lastname">Lastname</label>
+                            <label class="required control-label col-lg-2" for="lastname">Lastname</label>
                             <div class="col-lg-10">
                                 <input type="text" name="lastname" class="form-control" id="lastname" value>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="required&#x20;control-label&#x20;col-lg-2" for="firstname">Firstname</label>
+                            <label class="required control-label col-lg-2" for="firstname">Firstname</label>
                             <div class="col-lg-10">
                                 <input type="text" name="firstname" class="form-control" id="firstname" value>
                             </div>
-                        </div>
+                        </div> 
                         <div class="form-group">
                             <label class="required&#x20;control-label&#x20;col-lg-2" for="active">User Status</label>
                             <div class="col-lg-10">
@@ -83,10 +79,11 @@
                             <label class="required&#x20;control-label&#x20;col-lg-2" for="user_acl_role_id">Role</label>
                             <div class="col-lg-10">
                                 <select name="user_acl_role_id" class="form-control">
-                                 @foreach (\App\Models\UserAclRole::all() as $role)
-                                 <option value="{{$role->id}}">{{$role->name}}</option>
+                                    <option value="0">-- Select the Role --</option>
 
-                                 @endforeach
+                                    @foreach (\App\Models\UserAclRole::where('is_public', 1)->get() as $role)
+                                            <option value="{{$role->id}}">{{$role->name}}</option>
+                                    @endforeach
                                 </select>
                             </div>
                         </div>
@@ -98,7 +95,7 @@
                                     <select name="user_acl_profession_id" class="form-control">
                                         <option value="0">-- Select the category --</option>
 
-                                        @foreach (\App\Models\UserAclProfession::all() as $profession)
+                                        @foreach (\App\Models\UserAclProfession::where('is_active', 1)->get() as $profession)
                                          <option value="{{$profession->id}}">{{$profession->name}}</option>
 
                                         @endforeach
@@ -122,10 +119,8 @@
                             </div>
                         </div>
                         <input id="input-save" type="submit" class="btn btn-warning" value="Save" name="submit">
-                        <input id="input-save" type="submit" class="btn btn-warning" value="Save &amp; add new"
-                            name="addNew">
-                        <input id="input-save" type="submit" class="btn btn-warning" value="Save &amp; return to list"
-                            name="returnToList">
+                        <input id="input-save-new" type="submit" class="btn btn-warning" value="Save &amp; add new" name="addNew">
+                        <input id="input-save-list" type="submit" class="btn btn-warning" value="Save &amp; return to list" name="returnToList">
                     </form>
                     <script type="text/javascript">
                         $(function() {
@@ -163,6 +158,53 @@
             </div>
         </div>
       
+        <script>
+        document.getElementById('userForm').addEventListener('submit', function (event) {
+            if (!validateForm()) {
+                event.preventDefault();
+            }
+        });
+
+        function validateForm() {
+            var email = document.getElementById('email').value;
+            var login = document.getElementById('login').value;
+            var password = document.getElementById('password').value;
+            var confirmPassword = document.getElementById('password_confirmation').value;
+            var lastname = document.getElementById('lastname').value;
+            var firstname = document.getElementById('firstname').value;
+
+            if (email.trim() === '') {
+                alert('Email is required');
+                return false;
+            }
+
+            if (login.trim() === '') {
+                alert('Login is required');
+                return false;
+            }
+
+            if (password.trim() === '') {
+                alert('Password is required');
+                return false;
+            }
+
+            if (confirmPassword.trim() === '' || confirmPassword !== password) {
+                alert('Password confirmation does not match');
+                return false;
+            }
+
+            if (lastname.trim() === '') {
+                alert('Lastname is required');
+                return false;
+            }
+
+            if (firstname.trim() === '') {
+                alert('Firstname is required');
+                return false;
+            }
+            return true;
+        }
+    </script>
     </body>
 
     </html>

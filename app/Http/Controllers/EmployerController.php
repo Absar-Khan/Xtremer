@@ -74,7 +74,7 @@ class EmployerController extends Controller
         $user_role = Auth::user()->user_acl_role_id;
         $user_profession = Auth::user()->user_acl_profession_id;
 
-        $industry_news = IndustryNews::whereRaw("FIND_IN_SET('{$user_role}', user_type)")->whereRaw("FIND_IN_SET('{$user_profession}', category_id)")->get();
+        $industry_news = IndustryNews::whereRaw("FIND_IN_SET('{$user_role}', user_type)")->whereRaw("FIND_IN_SET('{$user_profession}', category_id)")->where('status',1)->get();
 
         //Employer Data
         $employer_finance_cost = $finance_helper->get_employer_finance_cost_chart_data($year_start, $year_end);
@@ -95,8 +95,8 @@ class EmployerController extends Controller
     public function updateProfile(Request $request)
     {
         $request->validate([
-            "firstname" => ["required", "max:255"],
-            "lastname" => ["required", "max:255"],
+            "firstname" => ["required", "max:255", "regex:/^[a-zA-Z]+$/"],
+            "lastname" => ["required", "max:255", "regex:/^[a-zA-Z]+$/"],
             "company" => ["required", "max:255"],
             "address" => ["required", "max:255"],
             "city" => ["required", "max:255"],
@@ -197,6 +197,13 @@ class EmployerController extends Controller
 
     public function updateStoreList(Request $request)
     {
+        dd($request -> all());
+        $request->validate([
+            "store_name_2" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
+            "store_address_2" => ["required", "max:255"],
+            "store_region_2" => ["required", "max:255"],
+            "store_zip_2" => ["required", "max:255"],
+        ]);        
         $store_ids = $request->input("store_ids", []);
         if (is_array($store_ids) && sizeof($store_ids) > 0) {
             foreach ($store_ids as $store_id) {

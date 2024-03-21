@@ -26,8 +26,8 @@ class JobAction extends Model
         return $this->belongsTo(User::class, "freelancer_id");
     }
 
-    public function job()
+    public function jobposting()
     {
-        return $this->belongsTo(JobPost::class, "job_post_id", "id");
+        return $this->belongsTo(JobPost::class, "id", "job_post_id");
     }
 }

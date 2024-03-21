@@ -36,6 +36,7 @@
                                 <th>Description</th>
                                 @cando('category/edit')
                                 <th class="text-center">Edit</th>
+                                <th class="text-center">Delete</th>
                                 @endcando
                             </tr>
                         </thead>
@@ -51,6 +52,18 @@
                                         <img src="/backend/images/icones/edit.png"
                                             alt="Edit">
                                     </a>
+                                </td>
+                                @endcando
+                                @cando('package/delete')
+                                <td class="text-center">
+                                    <form action="{{ route('admin.category.destroy', $category->id) }}" method="POST">
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button type="submit" class="delete-line">
+                                            <img src="/backend/images/icones/delete.png" alt="Delete">
+                                        </button>
+                                    </form>
                                 </td>
                                 @endcando
 

@@ -27,7 +27,7 @@
                                 <h2 class="text-uppercase">Invoicing</h2>
                             </div>
                             <div class="col-md-2 padl0">
-                                <figure class="bd"><img src="https://www.locumkit.com/public/public/media/files/125/441/5978857bd7780.png" alt="Invoicing" width="100%"></figure>
+                                <figure class="bd"><img src="https://www.locumkit.com/public/media/files/125/441/5978857bd7780.png" alt="Invoicing" width="100%"></figure>
                             </div>
                             <div class="col-md-10 padr0">
                                 <p><span style="color: rgb(13, 13, 13); font-family: Raleway, sans-serif; font-size: 14px; text-align: justify;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam in auctor purus. Nam sed sollicitudin
@@ -43,7 +43,7 @@
                                     Reporting</h2>
                             </div>
                             <div class="col-md-2 padl0">
-                                <figure class="bd"><img src="https://www.locumkit.com/public/public/media/files/125/442/597885856e38e.png" alt="Reporting" width="100%"></figure>
+                                <figure class="bd"><img src="https://www.locumkit.com/public/media/files/125/442/597885856e38e.png" alt="Reporting" width="100%"></figure>
                             </div>
                             <div class="col-md-10 padr0">
                                 <p><span style="color: rgb(13, 13, 13); font-family: Raleway, sans-serif; font-size: 14px; text-align: justify;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam in auctor purus. Nam sed sollicitudin

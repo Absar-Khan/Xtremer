@@ -61,7 +61,7 @@ class JobManagementController extends Controller
         $employer_cancellation_rate = get_job_cancellation_rate_by_user(Auth::user()->id, "employer");
         $employer_feedback_average = get_overall_feedback_rating_by_user(Auth::user()->id, "employer");
 
-        $job_store_address = $job->job_address . ", " . $job->job_region . ", " . $job->job_zip;
+        $job_store_address = $job->job_address . ", " . $job->job_region . ", " . $job->job_zip;                    
 
         $job_timeline_data = "";
         foreach ($job->job_post_timelines as $timeline) {
@@ -228,7 +228,7 @@ class JobManagementController extends Controller
         if ($live_freelancer_ids && sizeof($live_freelancer_ids) > 0) {
             $job_invited_users_insert_data = [];
             $job_action_insert_data = [];
-
+            
             $freelancers = User::with("user_answers", "user_acl_package")->whereIn("id", $live_freelancer_ids)->where("user_acl_role_id", 2)->get();
             foreach ($freelancers as $freelancer) {
                 $email_freelancer_data = '';
@@ -282,9 +282,9 @@ class JobManagementController extends Controller
 							<td style=" border: 1px solid black;  text-align:left;  padding:5px;">' . $freelancer->user_extra_info->inshurance_renewal_date . '</td>
 					  	</tr>';
                 }
-
+                
                 $freelancer_email_section3 .= $email_freelancer_data;
-
+                
                 $job_action_insert_data[] = [
                     "job_post_id" => $job->id,
                     "freelancer_id" => $freelancer->id,
@@ -298,16 +298,16 @@ class JobManagementController extends Controller
                     "created_at" => now(),
                     "updated_at" => now(),
                 ];
-
+                
                 $encrypted_job_id = encrypt($job->id);
                 $encrypted_freelancer_id = encrypt($freelancer->id);
                 $encrypted_freelancer_type = encrypt("live");
                 $accept_href_link = url("/accept-job?job_id={$encrypted_job_id}&freelancer_id={$encrypted_freelancer_id}&freelancer_type={$encrypted_freelancer_type}");
                 $negotiate_href_link = url("/negotiate/freelancer-negotiate-on-job?job_id={$encrypted_job_id}&freelancer_id={$encrypted_freelancer_id}&freelancer_type={$encrypted_freelancer_type}");
-
+                
                 $link = '<a href="' . $accept_href_link . '" style="float: left;  margin-bottom: 15px;  margin-top: -10px;outline: none !important;border-radius: 25px;float: left;margin-bottom: 15px;font-size: 18px;color: #fff;background-color: #2dc9ff;padding: 10px 35px;text-decoration: none;text-transform: uppercase;font-weight: 500;">Accept</a>';
                 $negotiate_link = '<a href="' . $negotiate_href_link . '" style="float: left;  margin-bottom: 15px;  margin-top: -10px;outline: none !important;border-radius: 25px;float: left;margin-bottom: 15px;font-size: 18px;color: #fff;background-color: #2dc9ff;padding: 10px 35px;text-decoration: none;text-transform: uppercase;font-weight: 500;">Negotiate on Rate</a>';
-
+                
                 $can_user_freeze_job = can_user_package_has_privilege($freelancer, 'job_freeze');
                 if (today()->addDays(2)->lessThan($job->job_date) && $can_user_freeze_job) {
                     $freeze_href_link = url("/freeze-job?job_id={$encrypted_job_id}&freelancer_id={$encrypted_freelancer_id}&freelancer_type={$encrypted_freelancer_type}");
@@ -1104,6 +1104,6 @@ class JobManagementController extends Controller
 
         $employer_answers = $employer->user_answers;
 
-        return view('shared.freeze-job', compact('success', 'error', 'job', 'store_contact_details', 'employer_answers', 'freelancer_type', 'freelancer'));
+    return view('shared.freeze-job', compact('success', 'error', 'job', 'store_contact_details', 'employer_answers', 'freelancer_type', 'freelancer'));
     }
 }

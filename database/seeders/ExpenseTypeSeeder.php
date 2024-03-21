@@ -33,7 +33,7 @@ class ExpenseTypeSeeder extends Seeder
             ["expense" => "Telephone", "expense_colour" => "#2f77e4",],
             ["expense" => "Computer costs", "expense_colour" => "#008000",],
             ["expense" => "Books / Magazine", "expense_colour" => "#ffcc80",],
-            ["expense" => "Depreciation", "expense_colour" => "#00a9e0",],
+            ["expense" => "Depreciation", "expense_colour" => "#00A9E0",],
             ["expense" => "Interest", "expense_colour" => "#077598",],
             ["expense" => "Other", "expense_colour" => "#ccc",],
         ];

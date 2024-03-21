@@ -21,13 +21,16 @@
                     style="text-align: center;border: 1px solid #ccc;display: -webkit-box;margin-bottom: 10px;">
                     <div class="col-md-12">
                         <div class="col-md-4">
-                            <h5>Year: 2023</h5>
+                            <!-- <h5>Year: 2023</h5> -->
+                            <h5>Year: {{ $data['year'] }} </h5>
                         </div>
                         <div class="col-md-4">
-                            <h5>User No. 75</h5>
+                            <!-- <h5>User No. 75</h5> -->
+                            <h5> User No. {{ $data['user_id'] }} </h5>
                         </div>
                         <div class="col-md-4">
-                            <h5>testing</h5>
+                            <!-- <h5>testing</h5> -->
+                            <h5> {{ $data['login'] }} </h5>
                         </div>
                     </div>
                 </div>
@@ -65,10 +68,22 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr class="odd">
-                                        <td valign="top" colspan="5" class="dataTables_empty">No data available in
-                                            table</td>
-                                    </tr>
+                                    @foreach($suppliers as $key => $supplier)
+                                        @if($supplier != null)
+                                            <tr>
+                                                <td> {{ $supplier->name }} </td>
+                                                <td> {{ $supplier->store_name }} </td>
+                                                <td> {{ $supplier->address }} </td>
+                                                <td> {{ $supplier->contact_no }} </td>
+                                                <td> {{ $supplier->email }} </td>
+                                            </tr>
+                                        @else
+                                            <tr class="odd">
+                                                <td valign="top" colspan="5" class="dataTables_empty">No data available in
+                                                    table</td>
+                                            </tr>                                            
+                                        @endif
+                                    @endforeach
                                 </tbody>
                             </table>
                         </div>

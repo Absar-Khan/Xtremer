@@ -1366,7 +1366,7 @@ div#qus_step div#free_min_rate_open input.form-control.input-text.width-100 {
     padding: 5px 8px;
     cursor: pointer;
     border: 1px solid #00A9E0;
-    background: #00a9e0;
+    background: #00A9E0;
     color: #fff;
 }
 .store_list .countylable{
@@ -1612,7 +1612,7 @@ div#getlist-section a#simpledata_previous ,div#getlist-section a.paginate_button
 div#getlist-section a.paginate_button.current {
     cursor: pointer;
     border: 1px solid #00A9E0;
-    background: #00a9e0;
+    background: #00A9E0;
     color: #fff;
     padding: 4px 8px;
     border-radius: 3px;

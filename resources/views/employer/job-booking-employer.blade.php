@@ -28,7 +28,7 @@
                                 <h2 class="text-uppercase">Calendar</h2>
                             </div>
                             <div class="col-md-2 padl0">
-                                <figure class="bd"><img src="https://www.locumkit.com/public/public/media/files/124/441/5983552fbba82.PNG" alt="Calendar" width="100%"></figure>
+                                <figure class="bd"><img src="https://www.locumkit.com/public/media/files/124/441/5983552fbba82.PNG" alt="Calendar" width="100%"></figure>
                             </div>
                             <div class="col-md-10 padr0">
                                 <p><span style="font-size:14px;"><span style="font-family: trebuchet ms,helvetica,sans-serif;">The Locumkit calendar is bespokely designed for employers who recruit locums. <br />
@@ -56,7 +56,7 @@
                                     Job Management</h2>
                             </div>
                             <div class="col-md-2 padl0">
-                                <figure class="bd"><img src="https://www.locumkit.com/public/public/media/files/124/442/59835552d8d90.png" alt="Job Management" width="100%"></figure>
+                                <figure class="bd"><img src="https://www.locumkit.com/public/media/files/124/442/59835552d8d90.png" alt="Job Management" width="100%"></figure>
                             </div>
                             <div class="col-md-10 padr0">
                                 <p><span style="font-family:trebuchet ms,helvetica,sans-serif;"><span style="font-size: 14px;">Within this module you can see all your job bookings, whether historical, current or future. This information is
@@ -89,7 +89,7 @@
                                 <h2 class="text-uppercase">Feedback</h2>
                             </div>
                             <div class="col-md-2 padl0">
-                                <figure class="bd"><img src="https://www.locumkit.com/public/public/media/files/124/443/598356ded654f.PNG" alt="Feedback" width="100%"></figure>
+                                <figure class="bd"><img src="https://www.locumkit.com/public/media/files/124/443/598356ded654f.PNG" alt="Feedback" width="100%"></figure>
                             </div>
                             <div class="col-md-10 padr0">
                                 <div class="col-md-10 padr0">
@@ -134,7 +134,7 @@
                                 <h2 class="text-uppercase">Cancellation rate</h2>
                             </div>
                             <div class="col-md-2 padl0">
-                                <figure class="bd"><img src="https://www.locumkit.com/public/public/media/files/124/444/598357adae051.png" alt="Cancellation rate" width="100%"></figure>
+                                <figure class="bd"><img src="https://www.locumkit.com/public/media/files/124/444/598357adae051.png" alt="Cancellation rate" width="100%"></figure>
                             </div>
                             <div class="col-md-10 padr0">
                                 <p><span style="font-size:14px;"><span style="font-family: trebuchet ms,helvetica,sans-serif;">We know how annoying it can be once you and your locum agree to a job only to cancel the job at some point in the
@@ -153,7 +153,7 @@
                                 <h2 class="text-uppercase">Reminders</h2>
                             </div>
                             <div class="col-md-2 padl0">
-                                <figure class="bd"><img src="https://www.locumkit.com/public/public/media/files/124/452/598358ea187de.png" alt="Reminders" width="100%"></figure>
+                                <figure class="bd"><img src="https://www.locumkit.com/public/media/files/124/452/598358ea187de.png" alt="Reminders" width="100%"></figure>
                             </div>
                             <div class="col-md-10 padr0">
                                 <p><span style="font-size:14px;"><span style="font-family: trebuchet ms,helvetica,sans-serif;">All jobs booked through Locumkit are detected by the Locumkit system.</span></span></p>
@@ -170,7 +170,7 @@
                                 <h2 class="text-uppercase">Job Posting</h2>
                             </div>
                             <div class="col-md-2 padl0">
-                                <figure class="bd"><img src="https://www.locumkit.com/public/public/media/files/124/453/598359cfaf265.PNG" alt="Job Posting" width="100%"></figure>
+                                <figure class="bd"><img src="https://www.locumkit.com/public/media/files/124/453/598359cfaf265.PNG" alt="Job Posting" width="100%"></figure>
                             </div>
                             <div class="col-md-10 padr0">
                                 <p><span style="font-family:trebuchet ms,helvetica,sans-serif;"><span style="font-size: 14px;">You can post a new job within a few clicks by using either the calendar or the &#39;job management&#39;
