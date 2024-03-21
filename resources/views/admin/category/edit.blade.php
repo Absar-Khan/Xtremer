@@ -51,7 +51,7 @@
                         </div>
                         <input id="input-save" type="submit" class="btn btn-warning" value="Save" name="submit">
                         <input id="input-save" type="submit" class="btn btn-warning" value="Save & add new"
-                            name="addNew">
+                            name="submit">
                     </form>
                     <script type="text/javascript">
                         $(function() {

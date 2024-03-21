@@ -33,6 +33,7 @@ class DatabaseSeeder extends Seeder
             IndustryNewsSeeder::class,
             BlogSeeder::class,
             DemoDataSeeder::class,
+            NotificationSeeder::class,
         ]);
     }
 }

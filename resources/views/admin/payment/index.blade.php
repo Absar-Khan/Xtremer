@@ -49,7 +49,7 @@
                 <tbody>
                     @foreach($paymentHistory as $history)
                     <tr>
-                        <td>{{$history->user->firstname}}</td>
+                        <td>{{$history->user->firstname ?? ''}}</td>
                         <td><a href="/cdn-cgi/l/email-protection" class="_cf_email_"
                                 data-cfemail="790b161b100a1617094e483911160d14181015571a1614">{{$history->email}}<a>
                         </td>

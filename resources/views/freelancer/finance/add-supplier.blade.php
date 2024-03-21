@@ -63,7 +63,7 @@
                                 <div class="form-group">
                                     <div class="col-md-3"><label for="exampleInputPassword1">Contact Name </label><i class="fa fa-asterisk required-stars" aria-hidden="true"></i></div>
                                     <div class="col-md-7"> <input id="cname" name="cname" type="text" @if (isset($supplier) && $supplier) value="{{ $supplier->name }}" @endif placeholder="Contact Name"
-                                               class="form-control @error('cname') is-invalid @enderror" required>
+                                               class="form-control @error('cname') is-invalid @enderror" required maxlength="40">
                                         @error('cname')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
@@ -77,7 +77,7 @@
                                     <div class="col-md-3"><label for="exampleInputPassword1">Store Name </label><i class="fa fa-asterisk required-stars" aria-hidden="true"></i></div>
                                     <div class="col-md-7">
                                         <input id="sname" name="sname" type="text" @if (isset($supplier) && $supplier) value="{{ $supplier->store_name }}" @endif placeholder="Store Name"
-                                               class="form-control @error('sname') is-invalid @enderror" required>
+                                               class="form-control @error('sname') is-invalid @enderror" required maxlength="255">
                                         @error('sname')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
@@ -151,13 +151,14 @@
                                 <div class="form-group">
                                     <div class="col-md-3"><label for="exampleInputPassword1">Postcode </div>
                                     <div class="col-md-7">
-                                        <input type="text" class="form-control @error('postcode') is-invalid @enderror" id="postcode" name="postcode" placeholder="Postcode"
-                                               @if (isset($supplier) && $supplier) value="{{ $supplier->postcode }}" @endif>
+                                        <input type="number" class="form-control @error('postcode') is-invalid @enderror" id="postcode" name="postcode" placeholder="Postcode"
+                                               @if (isset($supplier) && $supplier) value="{{ $supplier->postcode }}" @endif maxlength="20">
                                         @error('postcode')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
                                             </span>
                                         @enderror
+                                        <div id="cpost_error"></div>
                                     </div>
                                 </div>
                             </div>

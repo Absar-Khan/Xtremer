@@ -15,7 +15,7 @@
                 <ul class="breadcrumb">
                     <li>
                         <i class="glyphicon glyphicon-home home-icon"></i>
-                        <a href="/admin">Dashboard</a>
+                        <a href="/admin/dashboard">Dashboard</a>
                     </li>
                     <li>
                         <a href="/admin/config">Feedback Question</a>
@@ -79,7 +79,7 @@
                         </div>
                     </div>
                     <input id="input-save" type="submit" class="btn btn-warning" value="Save" name="submit">
-                    <input id="input-save" type="submit" class="btn btn-warning" value="Save &amp; add new" name="addNew">
+                    <input id="input-save" type="submit" class="btn btn-warning" value="Save &amp; add new" name="submit">
                 </form>
                 <script type="text/javascript">
                     $(function() {

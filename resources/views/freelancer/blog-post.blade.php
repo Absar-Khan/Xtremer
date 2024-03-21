@@ -32,7 +32,7 @@
                 <div class="9u skel-cell-mainContent">
                     <article class="first post-content">
                         <div class="col-md-12 margin-top">
-                            <div class="post-feature-img margin-top"><img src="{{ $image_path }}" alt="{{ $title }}" width="200px">
+                            <div class="post-feature-img margin-top"><img src="{{ asset('storage/' . $image_path) }}" alt="{{ $title }}" width="200px">
                             </div>
                             <h2 class="title">{{ $title }}</h2>
                             <p class="sub">

@@ -13,7 +13,7 @@
                 <ul class="breadcrumb">
                     <li>
                         <i class="glyphicon glyphicon-home home-icon"></i>
-                        <a href="/admin">Dashboard</a>
+                        <a href="/admin/dashboard">Dashboard</a>
                     </li>
                     <li>
                         <a href="/admin/config">Config</a>

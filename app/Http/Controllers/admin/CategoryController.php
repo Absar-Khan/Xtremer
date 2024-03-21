@@ -36,9 +36,12 @@ class CategoryController extends Controller
             'description' => $validatedData['description'],
 
         ]);
-
-
-        return redirect()->back()->with('Success', 'Data has been updated');
+        if($request->submit == 'Save'){
+            return redirect()->route('admin.category.index')->with('success', 'Data has been updated');
+        }
+        elseif($request->submit == 'Save & add new'){
+            return redirect()->route('admin.category.create')->with('Success', 'Data has been updated');
+        }
     }
 
     public function categoryCreate(Request $request)
@@ -51,10 +54,18 @@ class CategoryController extends Controller
             'name' => $validatedData['name'],
             'description' => $validatedData['description'],
         ]);
+        if($request->submit == 'Save'){
+            return redirect()->route('admin.category.index')->with('success', 'Data has been Added Successfully.');
+        }
+        elseif($request->submit == 'Save & add new'){
+            return redirect()->route('admin.category.create')->with('Success', 'Data has been Added Successfully.');
+        }
         return redirect()->back()->with('success','category created successfully');
-
-
-
     }
-
+    
+    public function destroy($id){
+        $category = UserAclProfession::Find($id);
+        $category->delete();
+        return redirect()->route('admin.category.index')->with('success','Category Deleted Successfully');
+    }
 }

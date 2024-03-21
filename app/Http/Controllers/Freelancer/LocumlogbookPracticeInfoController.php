@@ -78,6 +78,29 @@ class LocumlogbookPracticeInfoController extends Controller
      */
     public function store(Request $request)
     {
+        $request->validate([
+            "practice_name" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
+            "appointment_time_slots" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
+            "record_keeping" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
+            "trial_set" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
+            "phoropter" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
+            "test_chat_type" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
+            "visualfield_machinetype" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
+            "funds_camera" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
+            "oct" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
+            "slit_lamp_type" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
+            "reading_chart" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
+            "stereo_test_type" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
+            "colour_vision_type" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
+            "pre_screening_procdure" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
+            "is_there_do" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
+            "contact_lenses" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
+            "handover_procdure" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
+            "any_patient_leaflets" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
+            "primary_care_services" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
+            "shop_floor_staff_members" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
+            "no_of_clinics_running" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
+        ]);
         $rules = array_map(function ($field) {
             return [$field['name'] => isset($field['validation_rules']) ? $field['validation_rules'] : ''];
         }, $this->fields);
@@ -158,7 +181,7 @@ class LocumlogbookPracticeInfoController extends Controller
         }
         $record->delete();
 
-        return redirect(route("{$this->route}.index"));
+        return redirect(route("{$this->route}.index"))->with("success", "Deleted Successfully");
     }
 
     private function save_record(Request $request, Model &$record)

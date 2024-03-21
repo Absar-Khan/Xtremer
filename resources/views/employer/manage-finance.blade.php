@@ -91,7 +91,7 @@
                                         <div class="col-md-7">
                                             <div class="input-group">
                                                 <span class="input-group-addon">£</span>
-                                                <input name="rate" id="rate" type="text" @if ($transaction) value="{{ $transaction->job_rate }}" @endif class="form-control" placeholder="Rate" required>
+                                                <input name="rate" id="rate" type="number" oninput="checkValue(this)" @if ($transaction) value="{{ $transaction->job_rate }}" @endif class="form-control" placeholder="Rate" required>
                                             </div>
                                         </div>
                                     </div>
@@ -102,7 +102,7 @@
                                         <div class="col-md-7">
                                             <div class="input-group">
                                                 <span class="input-group-addon">£</span>
-                                                <input name="bonus" id="bonus" @if ($transaction) value="{{ $transaction->bonus ?? '' }}" @endif type="text" class="form-control" placeholder="Bonus">
+                                                <input name="bonus" id="bonus" oninput="checkValue(this)" @if ($transaction) value="{{ $transaction->bonus ?? '' }}" @endif type="text" class="form-control" placeholder="Bonus">
                                             </div>
                                         </div>
                                     </div>
@@ -215,4 +215,12 @@
 
             });
         </script>
+        <script>
+            function checkValue(input) {
+                if (input.value > 100000) {
+                    input.value = 100000;
+                }
+            }
+        </script>
+
     @endpush

@@ -110,20 +110,20 @@
                                             <p>Post Code</p>
                                         </div>
                                         <div class="col-md-6 col-sm-8">
-                                            <input name="zip" type="text" class="form-control margin-bottom" value="{{ Auth::user()->user_extra_info->zip }}" id="zip" />
+                                            <input name="zip" type="text"class="form-control margin-bottom" value="{{ Auth::user()->user_extra_info->zip }}" id="zip" />
                                         </div>
                                         <div class="col-md-4 col-sm-4">
                                             <p>Home Telephone</p>
                                         </div>
                                         <div class="col-md-6 col-sm-8">
-                                            <input name="telephone" type="text" class="form-control margin-bottom" value="{{ Auth::user()->user_extra_info->telephone }}" maxlength="11" id="telephone" />
+                                            <input name="telephone" type="number" class="form-control margin-bottom" value="{{ Auth::user()->user_extra_info->telephone }}" maxlength="11" id="telephone" />
                                             <div class="css_error" id="telephone_error"></div>
                                         </div>
                                         <div class="col-md-4 col-sm-4">
                                             <p>Mobile</p>
                                         </div>
                                         <div class="col-md-6 col-sm-8">
-                                            <input name="mobile" type="text" class="form-control margin-bottom" value="{{ Auth::user()->user_extra_info->mobile }}" maxlength="11" id="mobile" />
+                                            <input name="mobile" type="number" class="form-control margin-bottom" value="{{ Auth::user()->user_extra_info->mobile }}" maxlength="11" id="mobile" />
                                             <div class="css_error" id="mobile_error"></div>
                                         </div>
 

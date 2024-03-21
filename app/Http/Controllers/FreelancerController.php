@@ -18,6 +18,7 @@ use App\Models\JobAction;
 use App\Models\JobCancelation;
 use App\Models\JobFeedback;
 use App\Models\JobPost;
+use App\Models\Leavers;
 use App\Models\Supplier;
 use App\Models\User;
 use App\Models\UserAnswer;
@@ -29,6 +30,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Barryvdh\DomPDF\Facade\Pdf;
+use CreateUserLeaversTableTable;
 use Exception;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Session;
@@ -114,7 +116,6 @@ class FreelancerController extends Controller
         $user_profession = Auth::user()->user_acl_profession_id;
 
         $industry_news = IndustryNews::whereRaw("FIND_IN_SET('{$user_role}', user_type)")->whereRaw("FIND_IN_SET('{$user_profession}', category_id)")->get();
-
         return view('freelancer.dashboard', compact('bookedDates', 'finance_year_start_month', 'currentMonthLiveJobs', 'feedbacks', 'industry_news', 'overall_rating', 'cancellation_rate', 'income_chart_data', 'expense_chart_data', 'currentMonthPrivateJobs', 'intersetedJobs', 'userBlockDates', 'total_income', 'total_expense', 'user_total_tax'));
     }
 
@@ -126,8 +127,8 @@ class FreelancerController extends Controller
     public function updateProfile(Request $request)
     {
         $request->validate([
-            "firstname" => ["required", "max:255"],
-            "lastname" => ["required", "max:255"],
+            "firstname" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
+            "lastname" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
             "company" => ["required", "max:255"],
             "address" => ["required", "max:255"],
             "city" => ["required", "max:255"],
@@ -162,8 +163,21 @@ class FreelancerController extends Controller
         return redirect(route('freelancer.dashboard'))->with("success", "Profile updated successfully");
     }
 
-    public function deleteProfile()
+    public function deleteProfile(Request $request)
     {
+        $reasons = $request->reason;
+
+        foreach ($reasons as $index => $reason) {
+            $formattedReasons[] = ($index + 1) . '. ' . $reason;
+        }
+        $result = implode(PHP_EOL, $formattedReasons);
+        
+        $leavers = new Leavers();
+        $leavers -> uid =  Auth::user()->id;
+        $leavers -> user_email = Auth::user()->email;
+        $leavers -> user_name = Auth::user()->firstname ?? ' '. '' . Auth::user()->lastname; 
+        $leavers -> user_reason_to_leave = $result;
+        $leavers -> save();
         User::where("id", Auth::user()->id)->update(["active" => '5']);
         Session::flush();
         Auth::logout();
@@ -554,6 +568,11 @@ class FreelancerController extends Controller
 
     public function saveIncome(Request $request)
     {
+        $request->validate([
+            "in_store" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
+            "in_location" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
+            "in_supplier" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
+        ]);
         $in_emp_id = $request->input("in_emp_id");
         $in_job_type = $request->input("in_job_type");
         $in_jobno = $request->input("in_jobno");
@@ -754,11 +773,15 @@ class FreelancerController extends Controller
     public function saveSupplier(Request $request)
     {
         $request->validate([
-            "cname" => ["required", "string", "max:255"],
+            "cname" => ["required", "string", "max:255", "regex:/^[a-zA-Z\s]+$/"],
             "sname" => ["required", "string", "max:255"],
             "address" => ["required", "string", "max:255"],
-            "cnumber" => ["required", "string", "max:255"],
-            "email" => ["required", "email", "max:255", "unique:suppliers"],
+            "addresssec" => ["required", "string", "max:255"],
+            "town" => ["required", "string", "max:255"],
+            "country" => ["required", "string", "max:255"],
+            "postcode" => ["required", "numeric", "digits_between:4,20"],
+            "cnumber" => ["required", "numeric", "digits_between:7,20"],
+            "email" => ["required", "email", "max:255"],
         ]);
 
         Supplier::create([
@@ -786,10 +809,14 @@ class FreelancerController extends Controller
     public function updateSupplier(Request $request, $id)
     {
         $request->validate([
-            "cname" => ["required", "string", "max:255"],
+            "cname" => ["required", "string", "max:255", "regex:/^[a-zA-Z\s]+$/"],
             "sname" => ["required", "string", "max:255"],
             "address" => ["required", "string", "max:255"],
-            "cnumber" => ["required", "string", "max:255"],
+            "addresssec" => ["required", "string", "max:255"],
+            "town" => ["required", "string", "max:255"],
+            "country" => ["required", "string", "max:255"],
+            "postcode" => ["required", "numeric", "digits_between:4,20"],
+            "cnumber" => ["required", "numeric", "digits_between:7,20"],
             "email" => ["required", "email", "max:255"],
         ]);
 
@@ -841,7 +868,7 @@ class FreelancerController extends Controller
     public function saveBankDetails(Request $request)
     {
         $request->validate([
-            "acc_name" => ["required", "string", "max:255"],
+            "acc_name" => ["required", "string", "max:255","regex:/^[a-zA-Z\s]+$/"],
             "acc_number" => ["required", "numeric"],
             "acc_sort_code" => ["required", "max:8"],
         ]);
@@ -1313,11 +1340,22 @@ class FreelancerController extends Controller
         if ($financial_year) {
             $financial_year->user_type = $type;
         } else {
-            $financial_year = new FinancialYear();
-            $financial_year->user_id = $request->user()->id;
-            $financial_year->user_type = $type;
-            $financial_year->month_start = 4;
-            $financial_year->month_end = 3;
+            if($request->user_finance_type == 'limitedcompany'){
+                $financial_year = new FinancialYear();
+                $financial_year->user_id = $request->user()->id;
+                $financial_year->user_type = $type;
+                $financial_year->month_start = $request->start_month + 1;
+                $financial_year->month_end = $request->start_month; 
+            }
+            else{
+                $financial_year = new FinancialYear();
+                $financial_year->user_id = $request->user()->id;
+                $financial_year->user_type = $type;
+                $financial_year->month_start = 4;
+                $financial_year->month_end = 3;           
+            }
+            
+
         }
         $financial_year->save();
         return back()->with("success", "Employment status updated successfully");

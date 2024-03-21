@@ -10,8 +10,8 @@ class CreateBlockUserTable extends Migration
     {
         Schema::create('block_users', function (Blueprint $table) {
             $table->id('id');
-            $table->foreignId('freelancer_id')->constrained("users");
-            $table->foreignId('employer_id')->constrained("users");
+            $table->foreignId('freelancer_id')->constrained("users")->nullable();
+            $table->foreignId('employer_id')->constrained("users")->nullable();
             $table->timestamps();
         });
     }

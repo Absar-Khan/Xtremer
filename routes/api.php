@@ -65,7 +65,7 @@ Route::group(["middleware" => ["auth:sanctum"]], function () {
         Route::post("delete", [TransactionsController::class, "deleteSupplier"]);
         Route::post("get", [TransactionsController::class, "getSupplierById"]);
     });
-    Route::post("post-job", [JobController::class, "postJob"]);
+    Route::post("post-job", [JobController::class, "postJob"]); 
 
     /* //CHECK: Document in postman but response are random and not include(may be include) success, error, message etc. */
     Route::post("manage-incomes", [TransactionsController::class, "manageTransactions"]);

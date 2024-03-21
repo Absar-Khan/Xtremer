@@ -28,7 +28,7 @@
                     <div class="form-group">
                         <label class="optional&#x20;control-label&#x20;col-lg-2" for="price">Price</label>
                         <div class="col-lg-10">
-                            <input type="text" name="price" class="form-control" id="price" value="{{$package->price}}">
+                            <input type="number" name="price" class="form-control" id="price" value="{{$package->price}}">
                         </div>
                     </div>
                     <div class="form-group">

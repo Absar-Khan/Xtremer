@@ -60,6 +60,12 @@ class FeedbackQuestionController extends Controller
         $UserAcl->question_status = $data['status'];
         $UserAcl->question_sort_order = $request->input('sort_order');
         $UserAcl->save();
+        if($request->submit == 'Save'){
+            return redirect()->route('admin.feedbackquestion.index')->with('success', 'Data has been Added Successfully');
+        }
+        elseif($request->submit == 'Save & add new'){
+            return redirect()->route('admin.feedbackquestion.create')->with('Success', 'Data has been Added Successfully');
+        }
 
         return redirect()->route('admin.feedbackquestion.index');
     }
@@ -104,6 +110,12 @@ class FeedbackQuestionController extends Controller
         ];
         $fQuestion = FeedbackQuestion::find($id);
         $fQuestion->update($data);
+        if($request->submit == 'Save'){
+            return redirect()->route('admin.feedbackquestion.index')->with('success', 'Data has been updated');
+        }
+        elseif($request->submit == 'Save & add new'){
+            return redirect()->route('admin.feedbackquestion.create')->with('Success', 'Data has been updated');
+        }
         return redirect()->route('admin.feedbackquestion.index')->with('success', 'Question updated successfully');
     }
 

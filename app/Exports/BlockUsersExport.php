@@ -1,0 +1,47 @@
+<?php
+
+namespace App\Exports;
+
+use Maatwebsite\Excel\Concerns\FromCollection;
+use Maatwebsite\Excel\Concerns\WithHeadings;
+
+class BlockUsersExport implements FromCollection, WithHeadings
+{
+    protected $data;
+    
+    /**
+     * Write code on Method
+     *
+     * @return response()
+     */
+    public function __construct($data)
+    {
+        $this->data = $data;
+    }
+    
+    /**
+     * Write code on Method
+     *
+     * @return response()
+     */
+    public function collection()
+    {
+        return collect($this->data);
+    }
+    
+    /**
+     * Write code on Method
+     *
+     * @return response()
+     */
+    public function headings() :array
+    {
+        return [
+            'User_id',
+            'First_Name',
+            'Last_Name',
+            'Email',
+            'Status',
+        ];
+    }
+}

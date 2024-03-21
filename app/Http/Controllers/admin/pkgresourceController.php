@@ -9,6 +9,8 @@ use App\Models\UserAclPackage;
 use App\Http\Controllers\Controller;
 use App\Models\UserAclPackageResource;
 
+use function PHPUnit\Framework\returnCallback;
+
 class pkgresourceController extends Controller
 {
 
@@ -52,7 +54,7 @@ class pkgresourceController extends Controller
         $rules = [
             'resource_key' => ['required', 'max:255', Rule::unique('user_acl_package_resources')],
             'resource_value' => 'required',
-            'allow_count' => 'required|numeric',
+            'resource_allow_count' => 'required|numeric',
         ];
 
 
@@ -60,8 +62,8 @@ class pkgresourceController extends Controller
             'resource_key.required' => 'The Privilege Key field is required.',
             'resource_key.max' => 'The Privilege Key field may not be greater than 255 characters.',
             'resource_value.required' => 'The Privilege field is required.',
-            'allow_count.required' => 'The Privilege value field is required.',
-            'allow_count.numeric' => 'The Privilege value must be a number.',
+            'resource_allow_count.required' => 'The Privilege value field is required.',
+            'resource_allow_count.numeric' => 'The Privilege value must be a number.',
         ];
 
         $validator = Validator::make($request->all(), $rules, $messages);
@@ -76,6 +78,11 @@ class pkgresourceController extends Controller
 
 
         UserAclPackageResource::create(array_merge($request->except(['user_acl_package_resources_ids_list', 'addNew']), ['user_acl_package_resources_ids_list' => json_encode($request->user_acl_package_resources_ids_list)]));
+        
+        if($request -> submit == 'Save & add new'){
+            return redirect()->route('admin.pkgresource.create')->with('success', 'Package added successfully');        }
+        else if($request -> submit == 'Save'){
+            return redirect()->route('admin.pkgresource.index')->with('success', 'Package added successfully');        }
 
         return redirect()->back()->with('success', 'Package added successfully');
     }

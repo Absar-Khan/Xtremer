@@ -14,8 +14,11 @@
             </ul>
         </div>
         <div class="page-content">
-            <form class="relative form-horizontal" action="/admin/config/user/question/edit/1" method="post"
+            <!-- <form class="relative form-horizontal" action="/admin/config/user/question/edit/1" method="post" -->
+            <form class="relative form-horizontal" action="{{ route('admin.question.update', $data->id) }}" method="post"
                 enctype="application/x-www-form-urlencoded">
+                @method('put')
+                @csrf
                 <div class="form-group">
                     <label class="required&#x20;control-label&#x20;col-lg-2"
                         for="user_acl_profession_id">Category</label>
@@ -36,7 +39,7 @@
                         Freelancer</label>
                     <div class="col-lg-10">
                         <input type="text" name="freelancer_question" class="form-control" id="freelancer_question"
-                            value={{ $data->freelancer_question }}>
+                            value="{{ $data->freelancer_question }}">
                     </div>
                 </div>
                 <div class="form-group">
@@ -44,7 +47,7 @@
                         Employer</label>
                     <div class="col-lg-10">
                         <input type="text" name="employer_question" class="form-control" id="employer_question"
-                        value={{ $data->employer_question }}>
+                        value="{{ $data->employer_question }}">
                     </div>
                 </div>
                 <div class="form-group">
@@ -68,12 +71,12 @@
                     <div class="col-lg-10">
                         <div id="qus_key">
                             <p><select name="type" class="form-control">
-                                    <option value="1">Text Field</option>
-                                    <option value="2" selected="selected">Select Option</option>
-                                    <option value="3">Multi Select Option</option>
-                                    <option value="4">Comparative Option</option>
-                                    <option value="5">Range Option</option>
-                                    <option value="6">Yes/No Option With Yes</option>
+                                    <option {{$data->type === 1 ? 'selected' : ''}} value="1">Text Field</option>
+                                    <option {{$data->type === 2 ? 'selected' : ''}} value="2" selected="selected">Select Option</option>
+                                    <option {{$data->type === 3 ? 'selected' : ''}} value="3">Multi Select Option</option>
+                                    <option {{$data->type === 4 ? 'selected' : ''}} value="4">Comparative Option</option>
+                                    <option {{$data->type === 5 ? 'selected' : ''}} value="5">Range Option</option>
+                                    <option {{$data->type === 6 ? 'selected' : ''}} value="6">Yes/No Option With Yes</option>
                                 </select></p>
                         </div>
 
@@ -84,8 +87,7 @@
                         <label class="required&#x20;control-label&#x20;col-lg-2" for="type_value_range_unit">Range
                             Unit </label>
                         <div class="col-lg-10">
-                            <p><input type="text" name="range_type_unit" class="form-control"
-                                    id="type_value_range_unit" placeholder="Enter&#x20;Range&#x20;Unit" value></p>
+                            <p><input type="text" name="range_type_unit" class="form-control" id="type_value_range_unit" placeholder="Enter&#x20;Range&#x20;Unit" value="{{$data -> range_type_unit ?? ''}}"></p>
                         </div>
                     </div>
                 </div>
@@ -94,12 +96,12 @@
                         <label class="control-label&#x20;col-lg-2" for="type_value_range_type">Range Type</label>
                         <div class="col-lg-10">
                             <p><select name="range_type_condition" class="form-control" id="type_value_range_type">
-                                    <option value="0">--Select--</option>
-                                    <option value="1">Greater than</option>
-                                    <option value="2">Greater than OR equal to</option>
-                                    <option value="3">Less than </option>
-                                    <option value="4">Less than OR equal to</option>
-                                    <option value="5">Equal to</option>
+                                    <option {{$data->range_type_condition === 0 ? 'selected' : ''}} value="0">--Select--</option>
+                                    <option {{$data->range_type_condition === 1 ? 'selected' : ''}} value="1">Greater than</option>
+                                    <option {{$data->range_type_condition === 2 ? 'selected' : ''}} value="2">Greater than OR equal to</option>
+                                    <option {{$data->range_type_condition === 3 ? 'selected' : ''}} value="3">Less than </option>
+                                    <option {{$data->range_type_condition === 4 ? 'selected' : ''}} value="4">Less than OR equal to</option>
+                                    <option {{$data->range_type_condition === 5 ? 'selected' : ''}} value="5">Equal to</option>
                                 </select></p>
                         </div>
                     </div>
@@ -142,7 +144,7 @@
                 </div>
                 <input id="input-save" type="submit" class="btn btn-warning" value="Save" name="submit">
                 <input id="input-save" type="submit" class="btn btn-warning" value="Save &amp; add new"
-                    name="addNew">
+                    name="Save &amp; add new">
             </form>
             <script type="text/javascript">
                 $(function () {

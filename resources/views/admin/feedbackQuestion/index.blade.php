@@ -15,7 +15,7 @@
                 <ul class="breadcrumb">
                     <li>
                         <i class="glyphicon glyphicon-home home-icon"></i>
-                        <a href="/admin">Dashboard</a>
+                        <a href="/admin/dashboard">Dashboard</a>
                     </li>
                     <li>
                         <a href="/admin/config">Config</a>
@@ -40,7 +40,7 @@
                         <div class="cat-tabs">
                             <ul>
                                 @foreach ($controller->professionslist as $profession)
-                                <li {{ $controller->profession == $profession->id ? ' class=active' : '' }}>
+                                <li style="margin-top: 25px;" {{ $controller->profession == $profession->id ? ' class=active' : '' }}>
                                     <a
                                         href="{{ route('admin.feedbackquestion.index', ['q' => $controller->role, 'c' => $profession->id]) }}">{{ $profession->name }}</a>
 

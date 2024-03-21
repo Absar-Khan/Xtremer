@@ -30,7 +30,7 @@
                             <label class="required&#x20;control-label&#x20;col-lg-2" for="name">Profession
                                 Name</label>
                             <div class="col-lg-10">
-                                <input type="text" name="name" class="form-control" id="name" value>
+                                <input type="text" name="name" class="form-control" id="name" value required>
                             </div>
                         </div>
                         <div class="form-group">
@@ -38,14 +38,14 @@
                             <div class="col-lg-10">
                                 <div id="qus_field">
                                     <p><input type="text" name="description" class="form-control" id="description"
-                                            value></p>
+                                            value required></p>
                                 </div>
 
                             </div>
                         </div>
                         <input id="input-save" type="submit" class="btn btn-warning" value="Save" name="submit">
                         <input id="input-save" type="submit" class="btn btn-warning" value="Save &amp; add new"
-                            name="addNew">
+                            name="submit">
                     </form>
                     <script type="text/javascript">
                         $(function() {

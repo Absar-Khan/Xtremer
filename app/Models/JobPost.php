@@ -165,4 +165,13 @@ class JobPost extends Model
         }
         return null;
     }
+    public function getPrivateInviteJobs(){
+        return $this->hasMany(JobInvitedUser::class, 'job_post_id', 'id');
+    }
+    public function getJobStatus(){
+        return $this->hasone(JobAction::class, 'job_post_id', 'id');
+    }
+    public function getPrivateInviteUser(){
+        return $this->hasOne(JobInvitedUser::class, 'job_post_id', 'id');
+    }
 }

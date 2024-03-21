@@ -12,7 +12,7 @@ class CreateIndustryNewsTable extends Migration
 			$table->id();
 			$table->string('title', 300);
 			$table->string('slug');
-			$table->text('description');
+			$table->longText('description');
 			$table->string('image_path')->default('public/media/files/industry_news/logo.png');
 			$table->string('user_type')->nullable();
 			$table->string('category_id')->nullable();

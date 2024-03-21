@@ -1,0 +1,91 @@
+<?php
+
+namespace App\Http\Controllers\admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\IndustryNews;
+use Illuminate\Database\Eloquent\JsonEncodingException;
+use Illuminate\Http\Request;
+
+class IndustryNewsController extends Controller
+{
+    public function index(){
+        $values = IndustryNews::all();
+        return view('admin.industryNews.index',compact('values'));
+    }
+    public function create(){
+        return view('admin.industryNews.create');
+    }
+    public function store(Request $request){
+
+        $request->validate([
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+        ]);
+
+        $imageFile = $request->file('image');
+        
+        $path = $imageFile->store('public/media/files/industry_news');
+        $newPath = str_replace("public/", "", $path);
+        
+        $data = [
+            'title' => $request -> title ?? '',
+            'slug' => $request -> slug ?? '',
+            'description' => $request -> description ?? '',
+            'image_path' => $newPath,
+            'status' => $request->status,
+            'user_type' => implode(',',  $request -> user_type ?? []),
+            'category_id' => implode( ',', $request -> profession_type ?? []),
+            'metatitle' => $request -> metatitle ?? '',
+            'metadescription' => $request -> metadescription ?? '',
+            'metakeywords' => $request -> metakeywords ?? '',
+        ];
+        
+        $news = IndustryNews::create($data);
+        if($news){
+            return redirect()->route('industry.index')->with('success','Industry News Added Successfully');
+        }
+        else{
+            abort(500);
+        }
+    }
+    public function edit($id){
+        $news = IndustryNews::where('id', $id)->first();
+        return view('admin.industryNews.edit', compact('news'));
+    }
+    public function update(Request $request,$id){
+        $news = IndustryNews::where('id', $id)->first();
+        
+        if($request -> image){
+            $request->validate([
+                'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            ]);
+    
+            $imageFile = $request->file('image');
+            
+            $path = $imageFile->store('public/media/files/industry_news');
+            $newPath = str_replace("public/", "", $path);
+        }
+        else{
+            $newPath = $news -> image_path;
+        }
+        $data = [
+            'title' => $request -> title ?? '',
+            'slug' => $request -> slug ?? '',
+            'description' => $request -> description ?? '',
+            'image_path' => $newPath,
+            'user_type' => implode(',',  $request -> user_type ?? []),
+            'status' => $request -> status ?? '',
+            'category_id' => implode( ',', $request -> profession_type ?? []),
+            'metatitle' => $request -> metatitle ?? '',
+            'metadescription' => $request -> metadescription ?? '',
+            'metakeywords' => $request -> metakeywords ?? '',
+        ];
+        $news -> update($data);
+        if($news){
+            return redirect()->route('industry.index')->with('success','Industry News Updated Successfully');
+        }
+        else{
+            abort(500);
+        }
+    }
+}

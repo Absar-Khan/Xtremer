@@ -50,8 +50,8 @@
 	background: url("../img/sort_both.png") no-repeat center right;
 }
 .show-transactions-table .dataTables_wrapper .dataTables_paginate .paginate_button{
-	background: #00a9e0;
-    border: 2px solid #00a9e0;
+	background: #00A9E0;
+    border: 2px solid #00A9E0;
     color: #fff !important;
 }
 .show-transactions-table .dataTables_wrapper .dataTables_paginate .paginate_button.current, 
@@ -59,7 +59,7 @@
 .show-transactions-table .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover{
 	background: #fff;
 	color: #333 !important;
-	border: 2px solid #00a9e0;
+	border: 2px solid #00A9E0;
 }
 .show-transactions-table table.dataTable.no-footer{
 	    border-bottom: 1px solid #ddd;
@@ -267,7 +267,7 @@ table#weekly-job-records tbody{
 	padding: 15px;
 }
 .contents.white-bg .report-btn-list-group li a:hover{
-	background: #00a9e0;
+	background: #00A9E0;
 	color: #fff;
 } 
 .guest-prof-notification h4 {

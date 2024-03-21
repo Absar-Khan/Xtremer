@@ -61,7 +61,7 @@ Route::get('/news/{slug}', [HomeController::class, 'showNewsPost'])->name('show-
 Auth::routes(['verify' => true]);
 
 Route::group(["middleware" => ["auth", "verified", "can:is_freelancer"], "prefix" => "freelancer", "as" => "freelancer."], function () {
-    Route::get("/dashboard", [FreelancerController::class, 'index'])->name('dashboard');
+Route::get("/dashboard", [FreelancerController::class, 'index'])->name('dashboard');
     Route::get("/edit-profile", [FreelancerController::class, 'editProfile'])->name('edit-profile');
     Route::post("/update-profile", [FreelancerController::class, 'updateProfile'])->name('update-profile');
     Route::delete("/profile/delete", [FreelancerController::class, 'deleteProfile'])->name('delete-profile');

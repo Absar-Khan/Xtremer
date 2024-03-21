@@ -2,7 +2,7 @@
 @section('content')
  
         <div class="main-container container">
-            @include('admin.layout.sidebar')
+            @include('admin.config.sidebar')
 
             <div class="col-lg-12 main-content">
                 <div id="breadcrumbs" class="breadcrumbs">
@@ -15,8 +15,8 @@
                     <ul class="breadcrumb">
                         <li>
                             <i class="glyphicon glyphicon-home home-icon"></i>
-                            <a href="/admin">Dashboard</a>
-                        </li>
+                            <a href="/admin/dashboard">Dashboard</a>
+                                                </li>
                         <li>
                             <a href="/admin/config">Config</a>
                         </li>
