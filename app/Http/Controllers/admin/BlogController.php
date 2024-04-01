@@ -6,13 +6,15 @@ use App\Http\Controllers\Controller;
 use App\Models\Blog;
 use GuzzleHttp\Promise\Create;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\File;
 class BlogController extends Controller
 {
     public function index()
     {
+        $viewsDirectory = resource_path('views');
+        $filesWithParents = $this->getFilesWithParents($viewsDirectory);
         $blogs = Blog::all();
-        return view('admin.blog.index', compact('blogs'));
+        return view('admin.blog.index', compact('blogs','filesWithParents'));
     }
     public function Create()
     {
@@ -84,5 +86,27 @@ class BlogController extends Controller
         } else {
             abort(500);
         }
+    }
+
+    public function getFilesWithParents($directory)
+    {
+        $filesByParents = [];
+
+        $allFiles = File::allFiles($directory);
+        // dd($allFiles);
+
+        foreach ($allFiles as $file) {
+            $relativePath = $file->getRelativePath();
+            $filename = $file->getFilename();
+
+            $parentKey = $relativePath ?: 'root';
+            if (!isset($filesByParents[$parentKey])) {
+                $filesByParents[$parentKey] = [];
+            }
+
+            $filesByParents[$parentKey][] = $filename;
+        }
+        //  dd($filesByParents);
+        return $filesByParents;
     }
 }

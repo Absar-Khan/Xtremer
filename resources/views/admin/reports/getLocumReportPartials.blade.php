@@ -11,7 +11,7 @@
             <td class="text-center"> {{$data_arr[$value->id]['job_freeze_accept'] ?? '' }} </td>
             <td class="text-center"> {{$data_arr[$value->id]['jobs_frozen_success_rate'] ?? '' }}% </td>
             <td class="text-center"> {{$data_arr[$value->id]['private_job_added'] ?? '' }} </td>
-            <td class="text-center"> <span class="glyphicon glyphicon-eye-open" style="margin: 0 auto;    display: block; color:#00A9E0;    font-size: 14px;"></span> </td>
+            <td class="text-center">  <a href="{{route('report.singleLocumJobReport',['id' => $value->id])}}"><span class="glyphicon glyphicon-eye-open" style="margin: 0 auto;    display: block; color:#00A9E0;    font-size: 14px;"></span></a> </td>
         </tr>
         <input type="hidden" name="user_id[]" value="{{$value -> id ?? ''}}">
         <input type="hidden" name="locum[]" value="{{$value -> firstname ?? ''}} {{$value -> lastname}}">

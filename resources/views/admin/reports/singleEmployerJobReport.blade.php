@@ -10,7 +10,7 @@
     }
     .active{
         background: #00A9E0 !important;
-        border-top: 1px solid #855D10 !important;        
+        border-top: 1px solid #855D10 !important;
     }
 </style>
 <div class="main-container container">
@@ -34,7 +34,7 @@
                 <div class="qus-tabs financead">
                         <!-- <div class="form-group pull-left">
                             <div class="input-group pull-left">
-                            <input type="date" id="startdate" style="padding: 5px; margin-right: 20px; width: 20%;">                            
+                            <input type="date" id="startdate" style="padding: 5px; margin-right: 20px; width: 20%;">
                             <input type="date" id="enddate" style="padding: 5px; margin-right: 20px; width: 20%;">
                                 <button class="btn btn-info" onclick="getPrint()">Export</button>
                             </div>

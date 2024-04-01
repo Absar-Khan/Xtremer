@@ -19,6 +19,7 @@ use App\Models\UserAclPackage;
 use App\Models\UserAclProfession;
 use App\Http\Controllers\Controller;
 use App\Models\BlockUser;
+use App\Models\FreelancerPrivateJob;
 use App\Models\JobAction;
 use App\Models\JobPost;
 use App\Models\LastLoginUser;
@@ -275,7 +276,7 @@ class UserController extends Controller
 
     public function getLastLogin(Request $request)
     {
-        $perPage = 20; 
+        $perPage = 20;
         $usersQuery = User::query();
 
         if ($request->startdate && $request->enddate) {
@@ -305,11 +306,12 @@ class UserController extends Controller
 
         return view('admin.reports.last-login', compact('users', 'arr_ids'));
     }
-    
+
 
     public function getEmployerJobReport(Request $request)
     {
         $users = User::where('user_acl_role_id', 3)->where('active', 1)->get();
+        // dd($users);
         $first_arr = [];
         $arr_ids = [];
 
@@ -348,7 +350,8 @@ class UserController extends Controller
                                     }
                                 }
                             }
-                            $job_success_rate = round($job_accept * 100 / $job_counting, 2);
+                            $job_success_rate = round(($job_accept / $job_counting) * 100, 2);
+                            // dd($job_success_rate);
                             $job_cancel_rate = round(count($value->getJobCancelRate) * 100 / $job_counting);
                             $first_arr[$value->id] = [
                                 'user_id' => $value->id,
@@ -406,6 +409,7 @@ class UserController extends Controller
                             }
                         }
                     }
+                    // dd($job_accept);
                     $job_success_rate = round($job_accept * 100 / $job_counting, 2);
                     $job_cancel_rate = round(count($value->getJobCancelRate) * 100 / $job_counting);
                     $first_arr[$value->id] = [
@@ -438,6 +442,7 @@ class UserController extends Controller
     {
         $users = User::where('user_acl_role_id', 2)->where('active', 1)->get();
         $data_arr = [];
+        $arr_ids = [];
 
         if ($request->startdate && $request->enddate) {
             if ($users != null) {
@@ -574,7 +579,7 @@ class UserController extends Controller
             ], 200);
         }
 
-        if ($users !=  null) {
+        if ($users != null) {
             foreach ($users as $key => $value) {
                 if (count($value->PrivateUser) > 0) {
                     foreach ($value->PrivateUser as $keys => $values) {
@@ -633,7 +638,8 @@ class UserController extends Controller
 
     public function getBlockUsersExport(Request $request)
     {
-        return Excel::download(new BlockUsersExport(json_decode($request->data, true)), 'BlockUsers.csv');;
+        return Excel::download(new BlockUsersExport(json_decode($request->data, true)), 'BlockUsers.csv');
+        ;
     }
     public function getNewUsersExport(Request $request)
     {
@@ -668,8 +674,16 @@ class UserController extends Controller
     {
         return view('admin.blog.test');
     }
-    public function singleEmployerJobReport($id){
-        $jobs = JobPost::where('employer_id', $id) -> get();
+    public function singleEmployerJobReport($id)
+    {
+        $jobs = JobPost::where('employer_id', $id)->get();
         return view('admin.reports.singleEmployerJobReport', compact('jobs'));
+    }
+
+    public function singleLocumJobReport($id)
+    {
+        $jobs = JobAction::where('freelancer_id', $id)->get();
+        $freelancerJobs = FreelancerPrivateJob::where('freelancer_id', $id)->get();
+        return view('admin.reports.singleLocumJobReport', compact('jobs','freelancerJobs'));
     }
 }

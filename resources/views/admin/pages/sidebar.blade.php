@@ -32,12 +32,26 @@
                     <i class="glyphicon glyphicon-edit"></i>
                     <span class="menu-text">Page List</span>
                 </a>
+
                 <ul class="submenu">
                     <li>
                         <div id="browser">
                             <ul>
-                                <li id="documents" class="folder"><ins class="jstree-icon">&nbsp;</ins><a href=""><ins style="background:url(/public/media/icons/folder.gif) no-repeat scroll 0 0;" class="jstree-icon">&nbsp;</ins>Website</a>
+                                <li id="documents" class="folder"><ins class="jstree-icon">&nbsp;</ins><a
+                                        href=""><ins
+                                            style="background:url(/public/media/icons/folder.gif) no-repeat scroll 0 0;"
+                                            class="jstree-icon">&nbsp;</ins>Website</a>
                                     <ul>
+
+                                        @foreach ($filesWithParents['root'] as $file)
+                                            <li id="document_137" class="default"><a id="137"
+                                                    href="{{route('pages.edit',['name' => $file])}}"><ins
+                                                        style="background:url(/public/media/icons/image.png) no-repeat scroll 0 0;"
+                                                        class="jstree-icon">&nbsp;</ins>{{ $file }}</a></li>
+                                        @endforeach
+                                    </ul>
+                                    {{-- <ul>
+
                                         <li id="document_137" class="default"><a id="137" href="/admin/content/document/edit/137"><ins style="background:url(/public/media/icons/image.png) no-repeat scroll 0 0;" class="jstree-icon">&nbsp;</ins>Private Job cancellation</a></li>
                                         <li id="document_135" class="default"><a id="135" href="/admin/content/document/edit/135"><ins style="background:url(/public/media/icons/image.png) no-repeat scroll 0 0;" class="jstree-icon">&nbsp;</ins>Thank You</a></li>
                                         <li id="document_1" class="folder"><ins class="jstree-icon">&nbsp;</ins><a id="1" href="/admin/content/document/edit/1"><ins style="background:url(/public/media/icons/home.png) no-repeat scroll 0 0;" class="jstree-icon">&nbsp;</ins>Home</a>
@@ -166,7 +180,7 @@
                                         <li id="document_80" class="default"><a id="80" href="/admin/content/document/edit/80"><ins style="background:url(/public/media/icons/box.png) no-repeat scroll 0 0;" class="jstree-icon">&nbsp;</ins>test</a></li>
                                         <li id="document_51" class="default"><a id="51" href="/admin/content/document/edit/51"><ins style="background:url(/public/media/icons/trash.png) no-repeat scroll 0 0;" class="jstree-icon">&nbsp;</ins>Cron Job</a></li>
                                         <li id="document_127" class="default"><a id="127" href="/admin/content/document/edit/127"><ins style="background:url(/public/media/icons/configuration.png) no-repeat scroll 0 0;" class="jstree-icon">&nbsp;</ins>Mobile App Web Service</a></li>
-                                    </ul>
+                                    </ul> --}}
                                 </li>
                             </ul>
                         </div>
@@ -174,14 +188,14 @@
                 </ul>
             </li>
             <li class="open">
-                <a href="{{route('admin.page.create')}}">
+                <a href="{{ route('admin.page.create') }}">
                     <i class="glyphicon glyphicon-log-in"></i>
                     <span class="menu-text">Create Page</span>
                 </a>
             </li>
 
 
-            <li class="{{ request()->routeIs('blog.index','industry.index') ? 'open active' : '' }}">
+            <li class="{{ request()->routeIs('blog.index', 'industry.index') ? 'open active' : '' }}">
                 <a class="menu-toggle" href="javascript:void(0)">
                     <i class="glyphicon glyphicon-cog"></i>
                     <span class="menu-text">Blog</span>
@@ -190,15 +204,19 @@
                 <ul class="submenu">
 
                     <li>
-                        <a href="{{ route('blog.index') }}" class="{{ request()->routeIs('blog.index') ? 'active' : '' }}">
-                            <i class="glyphicon glyphicon-arrow-right {{ request()->routeIs('blog.index') ? 'd-block color' : '' }}"></i>
+                        <a href="{{ route('blog.index') }}"
+                            class="{{ request()->routeIs('blog.index') ? 'active' : '' }}">
+                            <i
+                                class="glyphicon glyphicon-arrow-right {{ request()->routeIs('blog.index') ? 'd-block color' : '' }}"></i>
                             Blog post
                         </a>
                     </li>
 
                     <li>
-                        <a href="{{ route('industry.index') }}" class="{{ request()->routeIs('industry.index') ? 'active' : '' }}">
-                            <i class="glyphicon glyphicon-arrow-right {{ request()->routeIs('industry.index') ? 'd-block color' : '' }}"></i>
+                        <a href="{{ route('industry.index') }}"
+                            class="{{ request()->routeIs('industry.index') ? 'active' : '' }}">
+                            <i
+                                class="glyphicon glyphicon-arrow-right {{ request()->routeIs('industry.index') ? 'd-block color' : '' }}"></i>
                             Industry News </a>
                     </li>
                 </ul>

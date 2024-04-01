@@ -53,6 +53,7 @@ Route::group(['middleware' => ['auth'], 'prefix' => 'admin'], function () {
     Route::get('nitax/edit/{id}', [FinanceController::class, 'niTaxEdit'])->name('nitax.edit');
     Route::get('nitax/delete/{id}', [FinanceController::class, 'nitaxdelete'])->name('nitax.delete');
     Route::get('report/singleEmployerJobReport/{id}', [UserController::class, 'singleEmployerJobReport'])->name('report.singleEmployerJobReport');
+    Route::get('report/singleLocumJobReport/{id}', [UserController::class, 'singleLocumJobReport'])->name('report.singleLocumJobReport');
     Route::get('report/blockuser', [UserController::class, 'getBlockUsers'])->name('report.blockuserreport');
     Route::post('report/blockuser/export', [UserController::class, 'getBlockUsersExport'])->name('report.blockuserreport.export');
     Route::get('report/newUsers', [UserController::class, 'getNewUsers'])->name('report.new-user');
@@ -76,12 +77,12 @@ Route::group(['middleware' => ['auth'], 'prefix' => 'admin'], function () {
     Route::post('Blog/Store', [BlogController::class, 'Store'])->name('admin.blog.store');
     Route::get('Blog/edit/{id}', [BlogController::class, 'edit'])->name('blog.edit.{id}');
     Route::post('Blog/update/{id}', [BlogController::class, 'update'])->name('admin.blog.update');
-    
+
     Route::get('Page/index', [PageController::class, 'index'])->name('admin.page.index');
     Route::get('Page/create', [PageController::class, 'create'])->name('admin.page.create');
     Route::post('Page/store', [PageController::class, 'store'])->name('admin.page.store');
 
-    
+
     Route::get('Industry/Index', [IndustryNewsController::class, 'index'])->name('industry.index');
     Route::get('Industry/Create', [IndustryNewsController::class, 'create'])->name('IndustryNews.Create');
     Route::post('Industry/Store', [IndustryNewsController::class, 'store'])->name('Industry.store');

@@ -28,6 +28,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Mail\Message;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\File;
 
 class HomeController extends Controller
 {
@@ -63,6 +64,27 @@ class HomeController extends Controller
             }
         }
         return view('thanks', ["msg" => $msg]);
+    }
+
+    public function editpages($name)
+    {
+        $bladeFilePath = resource_path('views/' . str_replace('.', '/', $name) . '.blade.php');
+    // dd($bladeFilePath);
+        // Check if the file exists
+        if (File::exists($bladeFilePath)) {
+            $fileContent = file_get_contents($bladeFilePath);
+
+            $startPosition = strpos($fileContent, "@section('content')");
+            $endPosition = strpos($fileContent, "@endsection", $startPosition);
+
+            $content = substr($fileContent, $startPosition, $endPosition - $startPosition);
+            $content = preg_replace('/@.*?(\n|$)/', '', $content);
+
+            return view('admin.pages.edit', compact('name', 'content'));
+        } else {
+            abort(404);
+        }
+
     }
 
     public function locums()

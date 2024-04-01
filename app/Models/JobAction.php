@@ -28,6 +28,11 @@ class JobAction extends Model
 
     public function jobposting()
     {
-        return $this->belongsTo(JobPost::class, "id", "job_post_id");
+        return $this->belongsTo(JobPost::class,"job_post_id",'id');
+    }
+
+    public function freelanceprivatejob()
+    {
+        return $this->belongsTo(FreelancerPrivateJob::class,'freelancer_id');
     }
 }
