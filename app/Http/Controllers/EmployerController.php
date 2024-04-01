@@ -197,13 +197,13 @@ class EmployerController extends Controller
 
     public function updateStoreList(Request $request)
     {
-        dd($request -> all());
+        // dd($request -> all());
         $request->validate([
             "store_name_2" => ["required", "max:255", "regex:/^[a-zA-Z\s]+$/"],
             "store_address_2" => ["required", "max:255"],
             "store_region_2" => ["required", "max:255"],
             "store_zip_2" => ["required", "max:255"],
-        ]);        
+        ]);
         $store_ids = $request->input("store_ids", []);
         if (is_array($store_ids) && sizeof($store_ids) > 0) {
             foreach ($store_ids as $store_id) {
