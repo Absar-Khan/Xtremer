@@ -49,7 +49,7 @@ class JobPost extends Model
     }
     public function category()
     {
-        return $this->belongsTo( UserAclProfession::class, "user_acl_profession_id", "id");
+        return $this->belongsTo(UserAclProfession::class, "user_acl_profession_id", "id");
     }
 
     public function job_store()
@@ -87,10 +87,16 @@ class JobPost extends Model
         }
         return $lunch_time_value;
     }
+    public function job_notification()
+    {
+        return $this->hasMany(Notification::class, "recipient_id");
+    }
 
     public function job_actions()
     {
+
         return $this->hasMany(JobAction::class,'job_post_id');
+
     }
     public function private_user_job_actions()
     {
@@ -165,13 +171,16 @@ class JobPost extends Model
         }
         return null;
     }
-    public function getPrivateInviteJobs(){
+    public function getPrivateInviteJobs()
+    {
         return $this->hasMany(JobInvitedUser::class, 'job_post_id', 'id');
     }
-    public function getJobStatus(){
+    public function getJobStatus()
+    {
         return $this->hasone(JobAction::class, 'job_post_id', 'id');
     }
-    public function getPrivateInviteUser(){
+    public function getPrivateInviteUser()
+    {
         return $this->hasOne(JobInvitedUser::class, 'job_post_id', 'id');
     }
 }

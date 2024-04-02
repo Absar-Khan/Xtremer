@@ -22,6 +22,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\JobManagementController;
 use App\Http\Controllers\PackageMembershipController;
 use App\Models\FinanceIncome;
+use App\Models\SendNotification;
 use App\Models\SiteTown;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -63,7 +64,13 @@ Route::get('/news/{slug}', [HomeController::class, 'showNewsPost'])->name('show-
 Auth::routes(['verify' => true]);
 
 Route::group(["middleware" => ["auth", "verified", "can:is_freelancer"], "prefix" => "freelancer", "as" => "freelancer."], function () {
-Route::get("/dashboard", [FreelancerController::class, 'index'])->name('dashboard');
+    Route::get("/dashboard", [FreelancerController::class, 'index'])->name('dashboard');
+    Route::post('/update-status/{id}', function ($id) {
+        $notification = SendNotification::find($id);
+        $notification->status = 1;
+        $notification->save();
+        return redirect()->back();
+    })->name('update-status');
     Route::get("/edit-profile", [FreelancerController::class, 'editProfile'])->name('edit-profile');
     Route::post("/update-profile", [FreelancerController::class, 'updateProfile'])->name('update-profile');
     Route::delete("/profile/delete", [FreelancerController::class, 'deleteProfile'])->name('delete-profile');
@@ -256,7 +263,6 @@ Route::prefix('email-grouping')->name('email-grouping.')->group(function () {
         Route::get('/mailing', [EmailGroupingController::class, "mailing"])->name('mailing');
         Route::post('/mailing/send', [EmailGroupingController::class, "mailSend"])->name('mailing.send');
     });
-
 });
 // Route::post('/category/create',[CategoryController::class,'categoryCreate'])->name('category.create');
 // Route::post('/category/update/{id}',[CategoryController::class,'categoryUpdate'])->name('categories.update');
