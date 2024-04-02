@@ -12,6 +12,11 @@
             padding: 2px;
             background: #24a9e0;
         }
+
+        .model {
+            border: 5px dashed#0b7bab;
+            margin-bottom: 5%;
+        }
     </style>
 @endpush
 
@@ -39,8 +44,10 @@
                         </div>
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-12 pad0">
-                        <a class="btn btn-sm btn-block btn-info" href="{{ route('freelancer.help.job-booking-freelancer') }}">Job booking guide</a><a class="btn btn-sm btn-block btn-info"
-                           href="{{ route('freelancer.help.finance-model-freelancer') }}">Finance section explained</a>
+                        <a class="btn btn-sm btn-block btn-info"
+                            href="{{ route('freelancer.help.job-booking-freelancer') }}">Job booking guide</a><a
+                            class="btn btn-sm btn-block btn-info"
+                            href="{{ route('freelancer.help.finance-model-freelancer') }}">Finance section explained</a>
                     </div>
                 </div>
             </div>
@@ -54,7 +61,8 @@
                         <button type="button" class="close" data-dismiss="modal">&times;</button>
                         <div class="modal-body">
                             <p class="complete-icon"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i></p>
-                            <p>We noticed you have some questions unasnwered - Please complete your profile to ensure that we can match you to employers for job invitations.</p>
+                            <p>We noticed you have some questions unasnwered - Please complete your profile to ensure that
+                                we can match you to employers for job invitations.</p>
                             <p> <a href="/freelancer/edit-questions">Click here</a> to complete your profile.</p>
                         </div>
                     </div>
@@ -69,12 +77,63 @@
         @endif
 
     </section>
+
+
+
     <div id="primary-content" class="main-content profiles">
+        <?php
+        $job_notifications = []; ?>
+        @foreach ($send_notification as $notification)
+            <?php
+            
+            $job_notifications_pre_day = ['Hey tomorrow you have work'];
+            $job_notifications_on_day = ['Have you arrived at work...?'];
+            $job_notifications_on_day_second_notification = ['What was you expenses..?'];
+            ?>
+
+            <div class="container  model">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalCenterTitle">Alert Notification!</h5>
+                    <button type="button" class="close " data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                @if ($job_notifications_pre_day = $notification->message)
+                    {{-- // dd($send_final_notification); --}}
+                    <div class="modal-body">
+                        {{-- <h4>Hello.. {{ $notification->jobposting->job_title }}</h4> --}}
+                        {{-- <p>Your work , {{ $notification->jobposting->job_post_desc }}</p> --}}
+                        <h6>{{ $notification->message }}</h6>
+                    </div>
+                @elseif ($job_notifications_on_day = $notification->message)
+                    <div class="modal-body">
+                        {{-- <h4>Hello.. {{ $notification->jobposting->job_title }}</h4> --}}
+                        {{-- <p>Your work , {{ $notification->jobposting->job_post_desc }}</p> --}}
+                        <h6>{{ $notification->message }}</h6>
+                    </div>
+                @else
+                    <div class="modal-body">
+                        {{-- <h4>Hello.. {{ $notification->jobposting->job_title }}</h4> --}}
+                        {{-- <p>Your work , {{ $notification->jobposting->job_post_desc }}</p> --}}
+                        <h6>{{ $notification->message }}</h6>
+                    </div>
+                @endif
+                <div class="modal-footer">
+                    <form action="{{ route('freelancer.update-status', ['id' => $notification->id]) }}" method="POST">
+                        @csrf
+                        <button type="submit" class="btn btn-info">Yes</button>
+                    </form>
+                    <button type="button" class="btn btn-danger" data-dismiss="modal">No</button>
+                </div>
+            </div>
+        @endforeach
+
         <div class="container">
             <div class="row">
                 <div class="gray-gradient contents">
                     <div class="welcome-heading">
-                        <h1>Welcome <span> {{ Auth::user()->firstname . ' ' . Auth::user()->lastname }} </span> [ID {{ Auth::user()->id }}]</h1>
+                        <h1>Welcome <span> {{ Auth::user()->firstname . ' ' . Auth::user()->lastname }} </span> [ID
+                            {{ Auth::user()->id }}]</h1>
                         <hr class="shadow-line">
                     </div>
                     <div class="profile-details">
@@ -84,7 +143,8 @@
                         <div class="profile-edit" style="display:none;">
                             <div class="col-md-3 col-sm-3">
                                 <div class="margin-bottom prof-img">
-                                    <img src="/frontend/locumkit-template/img/no-photo-icon.png" width="200" class="img-responsive">
+                                    <img src="/frontend/locumkit-template/img/no-photo-icon.png" width="200"
+                                        class="img-responsive">
                                 </div>
                                 <div class="profile-name">
                                     <h2>{{ Auth::user()->firstname . ' ' . Auth::user()->lastname }}</h2>
@@ -112,8 +172,10 @@
                         <div class="profile-edit-btn">
                             <a class="gradient-threeline" href="/freelancer/edit-profile">View / Edit Profile</a>
                             <a class="gradient-threeline" href="/freelancer/edit-questions">Edit Registration</a>
-                            <a href="/freelancer/job-listing?sort_by=job_date&order=DESC" class="gradient-threeline">Job Management</a>
-                            <a href="{{ route('freelancer.locumlogbook.follow-up-procedures.index') }}" class="gradient-threeline">LOCUM DIARY</a>
+                            <a href="/freelancer/job-listing?sort_by=job_date&order=DESC" class="gradient-threeline">Job
+                                Management</a>
+                            <a href="{{ route('freelancer.locumlogbook.follow-up-procedures.index') }}"
+                                class="gradient-threeline">LOCUM DIARY</a>
                         </div>
                         <div style="clear:both;"></div>
 
@@ -123,20 +185,33 @@
 
                                     <div class="modal-content">
                                         <div class="modal-header no-border-bottom">
-                                            <button type="button" class="close" data-dismiss="modal" onclick="close_dive('delete_box');">&times;</button>
+                                            <button type="button" class="close" data-dismiss="modal"
+                                                onclick="close_dive('delete_box');">&times;</button>
                                             <h4 class="modal-title">Locumkit</h4>
                                         </div>
                                         <div class="modal-body">
-                                            <form name="delete_profile_frm" id="delete_profile" action="/freelancer/profile/delete" method="post" onsubmit="return validate()">
+                                            <form name="delete_profile_frm" id="delete_profile"
+                                                action="/freelancer/profile/delete" method="post"
+                                                onsubmit="return validate()">
                                                 @csrf
                                                 @method('delete')
                                                 <p>Reason For Deleting Profile:</p>
-                                                <p class="padding-left-30"><input type="checkbox" name="reason[]" value="Not satisfied with the customer service ">&nbsp; Not satisfied with the customer service.</p>
-                                                <p class="padding-left-30"><input type="checkbox" name="reason[]" value="Not value for money">&nbsp; Not value for money.</p>
-                                                <p class="padding-left-30"><input type="checkbox" name="reason[]" value="Not enough bookings through the website">&nbsp; Not enough bookings through the website.</p>
-                                                <p class="padding-left-30"><input type="checkbox" name="reason[]" value="Not happy with website/difficult to use">&nbsp; Not happy with website/difficult to use.</p>
+                                                <p class="padding-left-30"><input type="checkbox" name="reason[]"
+                                                        value="Not satisfied with the customer service ">&nbsp; Not
+                                                    satisfied with the customer service.</p>
+                                                <p class="padding-left-30"><input type="checkbox" name="reason[]"
+                                                        value="Not value for money">&nbsp; Not value for money.</p>
+                                                <p class="padding-left-30"><input type="checkbox" name="reason[]"
+                                                        value="Not enough bookings through the website">&nbsp; Not
+                                                    enough
+                                                    bookings through the website.</p>
+                                                <p class="padding-left-30"><input type="checkbox" name="reason[]"
+                                                        value="Not happy with website/difficult to use">&nbsp; Not
+                                                    happy
+                                                    with website/difficult to use.</p>
 
-                                                <p><input type="submit" name="delete_user" class="btn btn-small btn-warning" value="Submit"></p>
+                                                <p><input type="submit" name="delete_user"
+                                                        class="btn btn-small btn-warning" value="Submit"></p>
                                             </form>
                                         </div>
                                         <div class="modal-footer no-border-top">
@@ -186,8 +261,10 @@
                                         </thead>
                                         <tbody>
                                             @foreach ($currentMonthLiveJobs as $currentMonthLiveJob)
-                                                <tr class="{{ today()->greaterThan($currentMonthLiveJob->job_date) ? 'old-date' : '' }}">
-                                                    <td data-order="{{ $currentMonthLiveJob->job_date }}"> <span class="{{ today()->greaterThan($currentMonthLiveJob->job_date) ? 'old-date' : 'coming-date' }}">
+                                                <tr
+                                                    class="{{ today()->greaterThan($currentMonthLiveJob->job_date) ? 'old-date' : '' }}">
+                                                    <td data-order="{{ $currentMonthLiveJob->job_date }}"> <span
+                                                            class="{{ today()->greaterThan($currentMonthLiveJob->job_date) ? 'old-date' : 'coming-date' }}">
                                                             {{ get_date_with_default_format($currentMonthLiveJob->job_date) }}
                                                         </span>
                                                     </td>
@@ -209,28 +286,41 @@
 
                             </div>
                             <div class="row">
-                                <div class="col-md-8 pull-right" align="right"><a href="/freelancer/job-listing" titlt="Read More">More</a></div>
+                                <div class="col-md-8 pull-right" align="right"><a href="/freelancer/job-listing"
+                                        titlt="Read More">More</a></div>
                             </div>
                             <h4>Private Job(s)</h4>
                             @if (sizeof($currentMonthPrivateJobs) > 0)
                                 <div class="emp-current-booking-freelancer private-job-jobs-book">
                                     <div id="DataTables_Table_0_wrapper" class="dataTables_wrapper no-footer">
-                                        <table class="table-striped short-job-desc dataTable no-footer table" id="DataTables_Table_0" role="grid">
+                                        <table class="table-striped short-job-desc dataTable no-footer table"
+                                            id="DataTables_Table_0" role="grid">
                                             <thead>
                                                 <tr role="row">
-                                                    <th class="sorting_desc" tabindex="0" aria-controls="DataTables_Table_0" rowspan="1" colspan="1" aria-sort="descending" aria-label="Date: activate to sort column ascending"
+                                                    <th class="sorting_desc" tabindex="0"
+                                                        aria-controls="DataTables_Table_0" rowspan="1" colspan="1"
+                                                        aria-sort="descending"
+                                                        aria-label="Date: activate to sort column ascending"
                                                         style="width: 138px;">Date</th>
-                                                    <th class="sorting_disabled" rowspan="1" colspan="1" aria-label="Day" style="width: 51px;">Day</th>
-                                                    <th class="sorting_disabled" rowspan="1" colspan="1" aria-label="Rate" style="width: 95px;">Rate</th>
-                                                    <th class="sorting_disabled" rowspan="1" colspan="1" aria-label="Title" style="width: 88px;">Title</th>
-                                                    <th class="sorting_disabled" rowspan="1" colspan="1" aria-label="Location" style="width: 104px;">Location</th>
+                                                    <th class="sorting_disabled" rowspan="1" colspan="1"
+                                                        aria-label="Day" style="width: 51px;">Day</th>
+                                                    <th class="sorting_disabled" rowspan="1" colspan="1"
+                                                        aria-label="Rate" style="width: 95px;">Rate</th>
+                                                    <th class="sorting_disabled" rowspan="1" colspan="1"
+                                                        aria-label="Title" style="width: 88px;">Title</th>
+                                                    <th class="sorting_disabled" rowspan="1" colspan="1"
+                                                        aria-label="Location" style="width: 104px;">Location</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
                                                 @foreach ($currentMonthPrivateJobs as $job)
-                                                    <tr @if ($job->job_date >= today()) class="coming-date" @endif role="row">
+                                                    <tr @if ($job->job_date >= today()) class="coming-date" @endif
+                                                        role="row">
                                                         <td data-order="{{ $job->job_date }}">
-                                                            <span class="{{ $job->job_date >= today() ? 'coming-date' : 'old-date' }}"> {{ get_date_with_default_format($job->job_date) }} </span>
+                                                            <span
+                                                                class="{{ $job->job_date >= today() ? 'coming-date' : 'old-date' }}">
+                                                                {{ get_date_with_default_format($job->job_date) }}
+                                                            </span>
                                                         </td>
                                                         <td> {{ $job->job_date->format('D') }} </td>
                                                         <td> {{ set_amount_format($job->job_rate) }} </td>
@@ -245,12 +335,15 @@
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-md-8 pull-right" align="right"><a href="/freelancer/private-job" titlt="Read More">More</a></div>
+                                    <div class="col-md-8 pull-right" align="right"><a href="/freelancer/private-job"
+                                            titlt="Read More">More</a></div>
                                 </div>
                             @else
                                 <div class="row">
                                     <div class="col-md-12 booking-info">
-                                        <p>Currently there are no private job bookings. <a href="/freelancer/private-job">Click here</a> to add.</p>
+                                        <p>Currently there are no private job bookings. <a
+                                                href="/freelancer/private-job">Click
+                                                here</a> to add.</p>
                                     </div>
                                 </div>
                             @endif
@@ -294,12 +387,17 @@
                                                         {{ set_amount_format($job->job_rate) }}
                                                     </td>
                                                     <td> {{ $job->job_store->store_name }} </td>
-                                                    <td>{{ $job['job_address'] . ', ' . $job['job_region'] . ', ' . $job['job_zip'] }}</td>
+                                                    <td>{{ $job['job_address'] . ', ' . $job['job_region'] . ', ' . $job['job_zip'] }}
+                                                    </td>
                                                     <td class="text-center">
-                                                        <a class="job-accept-btn" href="{{ get_interested_job_links($job->id, Auth::user()->id)['accept_href_link'] }}">Accept</a>
-                                                        <a class="job-accept-btn" href="{{ get_interested_job_links($job->id, Auth::user()->id)['negotiate_href_link'] }}">Negotiate</a>
+                                                        <a class="job-accept-btn"
+                                                            href="{{ get_interested_job_links($job->id, Auth::user()->id)['accept_href_link'] }}">Accept</a>
+                                                        <a class="job-accept-btn"
+                                                            href="{{ get_interested_job_links($job->id, Auth::user()->id)['negotiate_href_link'] }}">Negotiate</a>
                                                         @if (today()->addDays(2)->lessThan($job->job_date) && can_user_package_has_privilege(Auth::user(), 'job_freeze'))
-                                                            <a class="job-freeze-btn" href="{{ get_interested_job_links($job->id, Auth::user()->id)['freeze_href_link'] }}"> Freeze</a>
+                                                            <a class="job-freeze-btn"
+                                                                href="{{ get_interested_job_links($job->id, Auth::user()->id)['freeze_href_link'] }}">
+                                                                Freeze</a>
                                                         @endif
                                                     </td>
                                                 </tr>
@@ -320,25 +418,30 @@
 
                     <div class="finance-blk-wppr">
                         <div class="col-md-3 col-xs-6" align="center">
-                            <p class="finance-price"> {{ set_amount_format($total_income) }} </p><span class="finance-txt-css">TOTAL INCOME<span>
+                            <p class="finance-price"> {{ set_amount_format($total_income) }} </p><span
+                                class="finance-txt-css">TOTAL INCOME<span>
                         </div>
                         <div class="col-md-3 col-xs-6" align="center">
-                            <p class="finance-price"> {{ set_amount_format($total_expense) }} </p><span class="finance-txt-css">TOTAL EXPENSE</span>
+                            <p class="finance-price"> {{ set_amount_format($total_expense) }} </p><span
+                                class="finance-txt-css">TOTAL EXPENSE</span>
                         </div>
                     </div>
 
                     <div class="col-md-3" align="center">
-                        <p class="finance-price"> {{ set_amount_format($total_income - $total_expense) }} </p><span class="finance-txt-css">NET INCOME</span>
+                        <p class="finance-price"> {{ set_amount_format($total_income - $total_expense) }} </p><span
+                            class="finance-txt-css">NET INCOME</span>
                     </div>
                     <div class="col-md-3" align="center">
-                        <p class="finance-price"> {{ set_amount_format($user_total_tax) }} </p><span class="finance-txt-css">ESTIMATED TAX</span>
+                        <p class="finance-price"> {{ set_amount_format($user_total_tax) }} </p><span
+                            class="finance-txt-css">ESTIMATED TAX</span>
                     </div>
 
                     <div class="row feedback-div margin-top" style="clear: both;">
 
                         <div class="col-md-6 finance-graph incm-desktp" align="center">
                             <h2 class="marb0"><span class="color-finance">INCOME<span></h2>
-                            <span class="finance-txt-css">Year {{ get_financial_year_range_string($finance_year_start_month) }} </span>
+                            <span class="finance-txt-css">Year
+                                {{ get_financial_year_range_string($finance_year_start_month) }} </span>
 
                             <div class="income-graph graph-chart">
                                 <canvas id="myChart" width="400" height="200" class="well"></canvas>
@@ -348,7 +451,8 @@
                         </div>
                         <div class="col-md-6 finance-graph expense-desktop" align="center">
                             <h2 class="marb0"><span class="color-finance">EXPENSES</span></h2>
-                            <span class="finance-txt-css">Year {{ get_financial_year_range_string($finance_year_start_month) }} </span>
+                            <span class="finance-txt-css">Year
+                                {{ get_financial_year_range_string($finance_year_start_month) }} </span>
 
                             <div class="income-graph graph-chart">
                                 <canvas id="myChart2" width="400" height="200" class="well"></canvas>
@@ -373,11 +477,14 @@
                                         <h3>Overall average score</h3>
 
                                         <div class="progress">
-                                            <div class="progress-bar" role="progressbar" aria-valuenow="{{ $overall_rating }}" aria-valuemin="{{ $overall_rating }}" aria-valuemax="100" style="width:{{ $overall_rating }}%;">
+                                            <div class="progress-bar" role="progressbar"
+                                                aria-valuenow="{{ $overall_rating }}" aria-valuemin="{{ $overall_rating }}"
+                                                aria-valuemax="100" style="width:{{ $overall_rating }}%;">
                                                 <div id="profle-progress-bar">{{ $overall_rating }}%</div>
                                             </div>
                                         </div>
-                                        <h4> Rated by <span> {{ sizeof($feedbacks) }} </span> {{ Auth::user()->user_acl_role_id == 2 ? 'employers' : 'locums' }} </h4>
+                                        <h4> Rated by <span> {{ sizeof($feedbacks) }} </span>
+                                            {{ Auth::user()->user_acl_role_id == 2 ? 'employers' : 'locums' }} </h4>
                                     </div>
                                 </div>
 
@@ -390,7 +497,9 @@
                                                     <div class="row">
                                                         <div class="col-md-6 feedback-img">
                                                             <div class="user-info">
-                                                                <h3> <i class="fa fa-user" aria-hidden="true"></i> {{ $feedback->employer->firstname . ' ' . $feedback->employer->lastname }} </h3>
+                                                                <h3> <i class="fa fa-user" aria-hidden="true"></i>
+                                                                    {{ $feedback->employer->firstname . ' ' . $feedback->employer->lastname }}
+                                                                </h3>
                                                             </div>
                                                         </div>
                                                         <div class="col-md-12 feebacl-comment-section">
@@ -401,9 +510,11 @@
                                                                         <div id="stars-rating" class="user-rating">
                                                                             @for ($i = 5; $i >= 1; $i--)
                                                                                 @if ($feedback->rating <= $i)
-                                                                                    <i class="fa fa-star" aria-hidden="true"></i>
+                                                                                    <i class="fa fa-star"
+                                                                                        aria-hidden="true"></i>
                                                                                 @else
-                                                                                    <i class="fa fa-star-o" aria-hidden="true"></i>
+                                                                                    <i class="fa fa-star-o"
+                                                                                        aria-hidden="true"></i>
                                                                                 @endif
                                                                             @endfor
 
@@ -411,7 +522,8 @@
                                                                     </li>
                                                                 </ul>
                                                                 <div class="feedback-date">
-                                                                    <i class="fa fa-calendar" aria-hidden="true"></i> {{ $feedback->created_at->format('d-m-Y') }}
+                                                                    <i class="fa fa-calendar" aria-hidden="true"></i>
+                                                                    {{ $feedback->created_at->format('d-m-Y') }}
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -421,11 +533,13 @@
                                             @endforeach
                                         </div>
                                         <div class="carousel-nav">
-                                            <a class="left carousel-control" href="#myCarousel" role="button" data-slide="prev">
+                                            <a class="left carousel-control" href="#myCarousel" role="button"
+                                                data-slide="prev">
                                                 <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
                                                 <span class="sr-only">Previous</span>
                                             </a>
-                                            <a class="right carousel-control" href="#myCarousel" role="button" data-slide="next">
+                                            <a class="right carousel-control" href="#myCarousel" role="button"
+                                                data-slide="next">
                                                 <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
                                                 <span class="sr-only">Next</span>
                                             </a>
@@ -449,7 +563,8 @@
                         <div class="welcome-heading">
                             <div class="col-md-12 col-sm-12 col-xs-12 cancellatn-perblk">
 
-                                <h3 class="text-center"><span>Cancellation percentage : {{ $cancellation_rate }}% </span><em>(for last six months)</em></h3>
+                                <h3 class="text-center"><span>Cancellation percentage : {{ $cancellation_rate }}%
+                                    </span><em>(for last six months)</em></h3>
                             </div>
 
                         </div>
@@ -464,17 +579,18 @@
                                 <div class="set-icon">
                                     <figure>
 
-                                        <img src="{{ '/storage/' . $news->image_path }}" alt="{{ $news->title }}" class="img-responsive" width="100%">
+                                        <img src="{{ '/storage/' . $news->image_path }}" alt="{{ $news->title }}"
+                                            class="img-responsive" width="100%">
                                     </figure>
                                 </div>
                                 <div class="set-content">
                                     <h3>{{ $news->title }}</h3>
-                                    <!-- <p>{{!! $news->description !!}}</p> -->
+                                    {{-- <!-- <p>{{!! $news->description !!}}</p> --> --}}
                                     <p>{!! get_cleaned_html_content($news->description) !!}</p>
                                 </div><br>
                                 <div class="set-button">
                                     <!-- <a class="read-common-btn2" href="/c/{{ $news->slug }}">Read More</a> -->
-                                    <a class="read-common-btn2" href="/news/{{$news->slug}}">Reads More</a>
+                                    <a class="read-common-btn2" href="/news/{{ $news->slug }}">Reads More</a>
                                 </div>
                             </div>
                         @endforeach
@@ -484,7 +600,9 @@
 
                     <div class="profile-details dlete-profile-section">
                         <div class="profile-edit-btn">
-                            <a href="javascript:void(o);" class="btn-small btn-warning" onClick="confirm_delete();">Delete Profile</a>
+                            <a href="javascript:void(o);" class="btn-small btn-warning"
+                                onClick="confirm_delete();">Delete
+                                Profile</a>
                         </div>
                     </div>
                 </div>
@@ -510,7 +628,9 @@
 @push('scripts')
     <script>
         function confirm_delete() {
-            $('div#alert-confirm-modal #alert-message').html('<span>Are you sure you want to delete your account? <br/> Please note - Once account is deleted all data will be erased.</span>');
+            $('div#alert-confirm-modal #alert-message').html(
+                '<span>Are you sure you want to delete your account? <br/> Please note - Once account is deleted all data will be erased.</span>'
+            );
             $('div#alert-confirm-modal').addClass('in');
             $('div#alert-confirm-modal').css('display', 'block');
             $('div#alert-confirm-modal #confirm').click(function() {
@@ -606,7 +726,8 @@
             $("#block-dates td.past-available-dates a").click(function() {
                 $('#fs-calender-action').modal('show');
                 event.preventDefault();
-                var MyDateString = (0 + $(this).text()).slice(-2) + "/" + ('0' + (parseInt($(this).parents().attr('data-month')) + 1)).slice(-2) + "/" + $(this).parents().attr('data-year');
+                var MyDateString = (0 + $(this).text()).slice(-2) + "/" + ('0' + (parseInt($(this).parents().attr(
+                    'data-month')) + 1)).slice(-2) + "/" + $(this).parents().attr('data-year');
                 $('#fs-selected-date').html(MyDateString);
                 const dateInfoForm = `
                     <p>You don't have any work for this date.</p>
@@ -618,8 +739,10 @@
             $("#block-dates td.available-date a").click(function() {
                 $('#fs-calender-action').modal('show');
                 event.preventDefault();
-                var MyDateString = (0 + $(this).text()).slice(-2) + "/" + ('0' + (parseInt($(this).parents().attr('data-month')) + 1)).slice(-2) + "/" + $(this).parents().attr('data-year');
-                var date = $(this).parents().attr('data-year') + '-' + ('0' + (parseInt($(this).parents().attr('data-month')) + 1)).slice(-2) + '-' + (0 + $(this).text()).slice(-2);
+                var MyDateString = (0 + $(this).text()).slice(-2) + "/" + ('0' + (parseInt($(this).parents().attr(
+                    'data-month')) + 1)).slice(-2) + "/" + $(this).parents().attr('data-year');
+                var date = $(this).parents().attr('data-year') + '-' + ('0' + (parseInt($(this).parents().attr(
+                    'data-month')) + 1)).slice(-2) + '-' + (0 + $(this).text()).slice(-2);
                 if ($.inArray(MyDateString, disableddates) > -1) {
                     var dateInfoForm =
                         '<form action="#" method="POST" id="calander_date_info" onsubmit="return false;"><input type="radio" name="availability" value="1" onClick="showMinRate()" id="available"> Available (edit rate)<input type="number" name="min_rate_date" value="" min="1" class="form-control margin-bottom" id="min_rate_date" style="display:none" placeholder="Please enter minimum rate"><br/><input type="radio" name="availability" value="2" onClick="hideMinRate()" id="not_available"> Not available<br/><input type="hidden" name="selected_date" id="selected_date" value="' +
@@ -628,7 +751,9 @@
                 } else {
                     var dateInfoForm =
                         '<form action="#" method="POST" id="calander_date_info" onsubmit="return false;"><input type="radio" name="availability" value="1" onClick="showMinRate()" id="available"> Available (edit rate) <input type="number" name="min_rate_date" value="" min="1" class="form-control margin-bottom" id="min_rate_date" style="display:none" placeholder="Please enter minimum rate"><br/><input type="radio" name="availability" value="2" onClick="hideMinRate()" id="not_available"> Not available<br/><br/><p><a href="/freelancer/private-job?p-date=' +
-                        date + '" title="Add Private job" style="color:blue;">Click here</a> to add private job</p><input type="hidden" name="selected_date" id="selected_date" value="' + date +
+                        date +
+                        '" title="Add Private job" style="color:blue;">Click here</a> to add private job</p><input type="hidden" name="selected_date" id="selected_date" value="' +
+                        date +
                         '" class="form-control margin-bottom"><input type="hidden" name="uid"  value="12671" class="form-control margin-bottom"><a href="javascript:void(0)" onClick="return action_save_date_record()" class="save_date_info">Save</a></form>';
                 }
                 $.ajax({
@@ -645,7 +770,9 @@
                         if (result.success) {
                             var available_html = '';
                             $('#fs-selected-date').html(MyDateString);
-                            available_html += "<p>This date is currently set as available to work </p> <p><b>Minimum Rate :</b> £" + result.rate + "</p>";
+                            available_html +=
+                                "<p>This date is currently set as available to work </p> <p><b>Minimum Rate :</b> £" +
+                                result.rate + "</p>";
                             $('#fs-calender-action .modal-body').html(available_html + dateInfoForm);
                         }
                     }
@@ -655,11 +782,14 @@
             $("#block-dates td.booked-date a").click(function() {
                 $('#fs-calender-action').modal('show');
                 event.preventDefault();
-                $('#fs-calender-action .modal-body').html('<div id="loader-div-dialog"><div class="loader-dialog"></div></div>');
-                var hoverDate = $(this).text() + " " + $(".ui-datepicker-month", $(this).parents()).text() + " " + $(".ui-datepicker-year", $(this).parents()).text();
+                $('#fs-calender-action .modal-body').html(
+                    '<div id="loader-div-dialog"><div class="loader-dialog"></div></div>');
+                var hoverDate = $(this).text() + " " + $(".ui-datepicker-month", $(this).parents()).text() + " " +
+                    $(".ui-datepicker-year", $(this).parents()).text();
                 var dataMonth = $(this).parent('td').attr('data-month');
                 var currentMonth = parseInt(dataMonth) + 1;
-                $('#fs-selected-date').html((0 + $(this).text()).slice(-2) + "/" + (0 + currentMonth) + "/" + $(this).parents().attr('data-year'));
+                $('#fs-selected-date').html((0 + $(this).text()).slice(-2) + "/" + (0 + currentMonth) + "/" + $(
+                    this).parents().attr('data-year'));
 
                 var uid = $("#uid").val();
                 $.ajax({
@@ -684,8 +814,10 @@
 
             $("#block-dates td.block-date a").click(function() {
                 event.preventDefault();
-                var MyDateString = (0 + $(this).text()).slice(-2) + "/" + ('0' + (parseInt($(this).parents().attr('data-month')) + 1)).slice(-2) + "/" + $(this).parents().attr('data-year');
-                var date = $(this).parents().attr('data-year') + '-' + ('0' + (parseInt($(this).parents().attr('data-month')) + 1)).slice(-2) + '-' + (0 + $(this).text()).slice(-2);
+                var MyDateString = (0 + $(this).text()).slice(-2) + "/" + ('0' + (parseInt($(this).parents().attr(
+                    'data-month')) + 1)).slice(-2) + "/" + $(this).parents().attr('data-year');
+                var date = $(this).parents().attr('data-year') + '-' + ('0' + (parseInt($(this).parents().attr(
+                    'data-month')) + 1)).slice(-2) + '-' + (0 + $(this).text()).slice(-2);
                 if ($.inArray(MyDateString, disableddates) > -1) {
                     var dateInfoForm =
                         '<form action="#" method="POST" id="calander_date_info" onsubmit="return false;"><input type="radio" name="availability" value="1" onClick="showMinRate()" id="available"> Available (edit rate)<input type="number" name="min_rate_date" value="" min="1" class="form-control margin-bottom" id="min_rate_date" style="display:none" placeholder="Please enter minimum rate"><br/><input type="radio" name="availability" value="2" onClick="hideMinRate()" id="not_available"> Not available<br/><input type="hidden" name="selected_date" id="selected_date" value="' +
@@ -694,7 +826,9 @@
                 } else {
                     var dateInfoForm =
                         '<form action="#" method="POST" id="calander_date_info" onsubmit="return false;"><input type="radio" name="availability" value="1" onClick="showMinRate()" id="available"> Available (edit rate) <input type="number" name="min_rate_date" value="" min="1" class="form-control margin-bottom" id="min_rate_date" style="display:none" placeholder="Please enter minimum rate"><br/><input type="radio" name="availability" value="2" onClick="hideMinRate()" id="not_available"> Not available<br/><br/><p><a href="/freelancer/private-job?p-date=' +
-                        date + '" title="Add Private job" style="color:blue;">Click here</a> to add private job</p><input type="hidden" name="selected_date" id="selected_date" value="' + date +
+                        date +
+                        '" title="Add Private job" style="color:blue;">Click here</a> to add private job</p><input type="hidden" name="selected_date" id="selected_date" value="' +
+                        date +
                         '" class="form-control margin-bottom"><input type="hidden" name="uid"  value="12671" class="form-control margin-bottom"><a href="javascript:void(0)" onClick="return action_save_date_record()" class="save_date_info">Save</a></form>';
                 }
                 $.ajax({
@@ -711,7 +845,9 @@
                         if (result.success) {
                             var available_html = '';
                             $('#fs-selected-date').html(MyDateString);
-                            available_html += "<p>This date is currently set as not available to work </p> <p><b>Minimum Rate :</b> £" + result.rate + "</p>";
+                            available_html +=
+                                "<p>This date is currently set as not available to work </p> <p><b>Minimum Rate :</b> £" +
+                                result.rate + "</p>";
                             $('#fs-calender-action .modal-body').html(available_html + dateInfoForm);
                             $('#fs-calender-action').modal('show');
                         }
@@ -771,7 +907,8 @@
                             messageBoxOpen('Your availability has been updated.');
                         }
 
-                        $('.alert-modal .modal-footer button.btn.btn-default').attr('onclick', "window.location.reload()");
+                        $('.alert-modal .modal-footer button.btn.btn-default').attr('onclick',
+                            "window.location.reload()");
                         //location.reload();
                     }
                 });

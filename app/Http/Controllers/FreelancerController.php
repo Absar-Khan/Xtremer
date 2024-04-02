@@ -19,6 +19,7 @@ use App\Models\JobCancelation;
 use App\Models\JobFeedback;
 use App\Models\JobPost;
 use App\Models\Leavers;
+use App\Models\SendNotification;
 use App\Models\Supplier;
 use App\Models\User;
 use App\Models\UserAnswer;
@@ -114,9 +115,11 @@ class FreelancerController extends Controller
 
         $user_role = Auth::user()->user_acl_role_id;
         $user_profession = Auth::user()->user_acl_profession_id;
+        $send_notification = SendNotification::where('recipient_id', Auth::user()->id)->get();
+
 
         $industry_news = IndustryNews::whereRaw("FIND_IN_SET('{$user_role}', user_type)")->whereRaw("FIND_IN_SET('{$user_profession}', category_id)")->get();
-        return view('freelancer.dashboard', compact('bookedDates', 'finance_year_start_month', 'currentMonthLiveJobs', 'feedbacks', 'industry_news', 'overall_rating', 'cancellation_rate', 'income_chart_data', 'expense_chart_data', 'currentMonthPrivateJobs', 'intersetedJobs', 'userBlockDates', 'total_income', 'total_expense', 'user_total_tax'));
+        return view('freelancer.dashboard', compact('bookedDates', 'send_notification', 'finance_year_start_month', 'currentMonthLiveJobs', 'feedbacks', 'industry_news', 'overall_rating', 'cancellation_rate', 'income_chart_data', 'expense_chart_data', 'currentMonthPrivateJobs', 'intersetedJobs', 'userBlockDates', 'total_income', 'total_expense', 'user_total_tax'))->with('message', 'Have You arrived at work..?');
     }
 
     public function editProfile()
@@ -171,13 +174,13 @@ class FreelancerController extends Controller
             $formattedReasons[] = ($index + 1) . '. ' . $reason;
         }
         $result = implode(PHP_EOL, $formattedReasons);
-        
+
         $leavers = new Leavers();
-        $leavers -> uid =  Auth::user()->id;
-        $leavers -> user_email = Auth::user()->email;
-        $leavers -> user_name = Auth::user()->firstname ?? ' '. '' . Auth::user()->lastname; 
-        $leavers -> user_reason_to_leave = $result;
-        $leavers -> save();
+        $leavers->uid =  Auth::user()->id;
+        $leavers->user_email = Auth::user()->email;
+        $leavers->user_name = Auth::user()->firstname ?? ' ' . '' . Auth::user()->lastname;
+        $leavers->user_reason_to_leave = $result;
+        $leavers->save();
         User::where("id", Auth::user()->id)->update(["active" => '5']);
         Session::flush();
         Auth::logout();
@@ -238,7 +241,7 @@ class FreelancerController extends Controller
             "inshurance_no" => $inshurance_no,
             "inshurance_renewal_date" => $inshurance_renewal_date,
         ];
-        if($request->input('store_list') && is_array($request->input('store_list')) && sizeof($request->input('store_list')) > 0) {
+        if ($request->input('store_list') && is_array($request->input('store_list')) && sizeof($request->input('store_list')) > 0) {
             $userUpdatedRecord["site_town_ids"] = $store_list;
         }
 
@@ -868,7 +871,7 @@ class FreelancerController extends Controller
     public function saveBankDetails(Request $request)
     {
         $request->validate([
-            "acc_name" => ["required", "string", "max:255","regex:/^[a-zA-Z\s]+$/"],
+            "acc_name" => ["required", "string", "max:255", "regex:/^[a-zA-Z\s]+$/"],
             "acc_number" => ["required", "numeric"],
             "acc_sort_code" => ["required", "max:8"],
         ]);
@@ -1340,22 +1343,19 @@ class FreelancerController extends Controller
         if ($financial_year) {
             $financial_year->user_type = $type;
         } else {
-            if($request->user_finance_type == 'limitedcompany'){
+            if ($request->user_finance_type == 'limitedcompany') {
                 $financial_year = new FinancialYear();
                 $financial_year->user_id = $request->user()->id;
                 $financial_year->user_type = $type;
                 $financial_year->month_start = $request->start_month + 1;
-                $financial_year->month_end = $request->start_month; 
-            }
-            else{
+                $financial_year->month_end = $request->start_month;
+            } else {
                 $financial_year = new FinancialYear();
                 $financial_year->user_id = $request->user()->id;
                 $financial_year->user_type = $type;
                 $financial_year->month_start = 4;
-                $financial_year->month_end = 3;           
+                $financial_year->month_end = 3;
             }
-            
-
         }
         $financial_year->save();
         return back()->with("success", "Employment status updated successfully");
