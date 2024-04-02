@@ -6,12 +6,15 @@ use App\Http\Controllers\Controller;
 use App\Models\IndustryNews;
 use Illuminate\Database\Eloquent\JsonEncodingException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 
 class IndustryNewsController extends Controller
 {
     public function index(){
+        $viewsDirectory = resource_path('views');
+        $filesWithParents = $this->getFilesWithParents($viewsDirectory);
         $values = IndustryNews::all();
-        return view('admin.industryNews.index',compact('values'));
+        return view('admin.industryNews.index',compact('values','filesWithParents'));
     }
     public function create(){
         return view('admin.industryNews.create');
@@ -23,10 +26,8 @@ class IndustryNewsController extends Controller
         ]);
 
         $imageFile = $request->file('image');
-        
         $path = $imageFile->store('public/media/files/industry_news');
         $newPath = str_replace("public/", "", $path);
-        
         $data = [
             'title' => $request -> title ?? '',
             'slug' => $request -> slug ?? '',
@@ -39,7 +40,6 @@ class IndustryNewsController extends Controller
             'metadescription' => $request -> metadescription ?? '',
             'metakeywords' => $request -> metakeywords ?? '',
         ];
-        
         $news = IndustryNews::create($data);
         if($news){
             return redirect()->route('industry.index')->with('success','Industry News Added Successfully');
@@ -54,14 +54,14 @@ class IndustryNewsController extends Controller
     }
     public function update(Request $request,$id){
         $news = IndustryNews::where('id', $id)->first();
-        
+
         if($request -> image){
             $request->validate([
                 'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
             ]);
-    
+
             $imageFile = $request->file('image');
-            
+
             $path = $imageFile->store('public/media/files/industry_news');
             $newPath = str_replace("public/", "", $path);
         }
@@ -88,4 +88,26 @@ class IndustryNewsController extends Controller
             abort(500);
         }
     }
+    public function getFilesWithParents($directory)
+    {
+        $filesByParents = [];
+
+        $allFiles = File::allFiles($directory);
+        // dd($allFiles);
+
+        foreach ($allFiles as $file) {
+            $relativePath = $file->getRelativePath();
+            $filename = $file->getFilename();
+
+            $parentKey = $relativePath ?: 'root';
+            if (!isset($filesByParents[$parentKey])) {
+                $filesByParents[$parentKey] = [];
+            }
+
+            $filesByParents[$parentKey][] = $filename;
+        }
+        //  dd($filesByParents);
+        return $filesByParents;
+    }
+
 }

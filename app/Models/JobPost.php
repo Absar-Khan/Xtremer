@@ -94,7 +94,9 @@ class JobPost extends Model
 
     public function job_actions()
     {
-        return $this->hasMany(JobAction::class, "job_post_id");
+
+        return $this->hasMany(JobAction::class,'job_post_id');
+
     }
     public function private_user_job_actions()
     {

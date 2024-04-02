@@ -20,10 +20,10 @@
                             <span class="glyphicon glyphicon-dashboard"></span> Dashboard </a>
                     </li>
                     </li>
-                    
+
                     <li>
                         <a href="{{route('admin.page.index')}}" class="" title="Pages">
-                            <span class="glyphicon glyphicon-edit"></span> Pages                        
+                            <span class="glyphicon glyphicon-edit"></span> Pages
                         </a>
                     </li>
                     @cando('user/list')

@@ -40,7 +40,9 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+
 Route::get('/', [HomeController::class, 'index'])->name('index');
+Route::get('/edit/{name}', [HomeController::class, 'editpages'])->name('pages.edit');
 Route::get('/thank-you', [HomeController::class, 'thankYou'])->name('thank-you');
 Route::get('/locums', [HomeController::class, 'locums'])->name('locums');
 Route::get('/employer', [HomeController::class, 'employer'])->name('employer');
