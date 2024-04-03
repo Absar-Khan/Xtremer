@@ -52,6 +52,11 @@ class JobPost extends Model
         return $this->belongsTo(UserAclProfession::class, "user_acl_profession_id", "id");
     }
 
+    public function send_notification()
+    {
+        return $this->hasMany(SendNotification::class,'job_post_id');
+    }
+
     public function job_store()
     {
         return $this->belongsTo(EmployerStoreList::class, "employer_store_list_id", "id");
