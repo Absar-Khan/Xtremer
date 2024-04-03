@@ -4,6 +4,7 @@
 
 namespace App\Services;
 
+use App\Models\JobFeedback;
 use App\Models\SendNotification;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
@@ -13,19 +14,19 @@ class NotificationService
 {
     public static function sendNotification($job_post_id, $recipientId, $message, $sendDate)
     {
-        Log::info([
-            'job_post_id' => $job_post_id,
-            'id' => $recipientId,
-            'message' => $message,
-            'send_date' => $sendDate
-        ]);
 
         SendNotification::create([
             'job_post_id' => $job_post_id,
             'recipient_id' => $recipientId,
             'message' => $message,
             'send_date' => $sendDate,
-            'status' => 0
         ]);
     }
+    public static function send_feedback_Notification()
+    {
+
+
+
+    }
+
 }

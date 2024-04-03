@@ -81,15 +81,9 @@
 
 
     <div id="primary-content" class="main-content profiles">
-        <?php
-        $job_notifications = []; ?>
-        @foreach ($send_notification as $notification)
-            <?php
-            
-            $job_notifications_pre_day = ['Hey tomorrow you have work'];
-            $job_notifications_on_day = ['Have you arrived at work...?'];
-            $job_notifications_on_day_second_notification = ['What was you expenses..?'];
-            ?>
+
+        @foreach ($notify as $notification)
+
 
             <div class="container  model">
                 <div class="modal-header">
@@ -98,32 +92,18 @@
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
-                @if ($job_notifications_pre_day = $notification->message)
-                    {{-- // dd($send_final_notification); --}}
                     <div class="modal-body">
-                        {{-- <h4>Hello.. {{ $notification->jobposting->job_title }}</h4> --}}
-                        {{-- <p>Your work , {{ $notification->jobposting->job_post_desc }}</p> --}}
+                        <h4>Hello.. {{ $notification->jobposting->job_title }}</h4>
+                        <p>Your work , {{ $notification->jobposting->job_post_desc }}</p>
                         <h6>{{ $notification->message }}</h6>
                     </div>
-                @elseif ($job_notifications_on_day = $notification->message)
-                    <div class="modal-body">
-                        {{-- <h4>Hello.. {{ $notification->jobposting->job_title }}</h4> --}}
-                        {{-- <p>Your work , {{ $notification->jobposting->job_post_desc }}</p> --}}
-                        <h6>{{ $notification->message }}</h6>
-                    </div>
-                @else
-                    <div class="modal-body">
-                        {{-- <h4>Hello.. {{ $notification->jobposting->job_title }}</h4> --}}
-                        {{-- <p>Your work , {{ $notification->jobposting->job_post_desc }}</p> --}}
-                        <h6>{{ $notification->message }}</h6>
-                    </div>
-                @endif
                 <div class="modal-footer">
-                    <form action="{{ route('freelancer.update-status', ['id' => $notification->id]) }}" method="POST">
-                        @csrf
-                        <button type="submit" class="btn btn-info">Yes</button>
-                    </form>
-                    <button type="button" class="btn btn-danger" data-dismiss="modal">No</button>
+                    @if($notification->status==2)
+                    <a class="btn btn-info sm-btn" href="{{route('freelancer.final-update-status',$notification->id)}}">Yes</a>
+                    @else
+                    <a type="button" href="{{route('freelancer.update-status-yes',$notification->id)}}" class="btn btn-info" data-dismiss="modal">Yes</a>
+                    @endif
+                    <a class="btn btn-danger sm-btn" href="{{route('freelancer.update-status-no',$notification->id)}}">No</a>
                 </div>
             </div>
         @endforeach

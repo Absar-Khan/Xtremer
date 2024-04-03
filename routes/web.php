@@ -65,12 +65,9 @@ Auth::routes(['verify' => true]);
 
 Route::group(["middleware" => ["auth", "verified", "can:is_freelancer"], "prefix" => "freelancer", "as" => "freelancer."], function () {
     Route::get("/dashboard", [FreelancerController::class, 'index'])->name('dashboard');
-    Route::post('/update-status/{id}', function ($id) {
-        $notification = SendNotification::find($id);
-        $notification->status = 1;
-        $notification->save();
-        return redirect()->back();
-    })->name('update-status');
+    Route::get('/update-status-yes/{id}',[FreelancerController::class,'update_notification_yes'])->name('update-status-yes');
+    Route::get('/update-status-no/{id}',[FreelancerController::class,'update_notification_no'])->name('update-status-no');
+    Route::get('/final-update-status/{id}',[FreelancerController::class,'Final_update_notification'])->name('final-update-status');
     Route::get("/edit-profile", [FreelancerController::class, 'editProfile'])->name('edit-profile');
     Route::post("/update-profile", [FreelancerController::class, 'updateProfile'])->name('update-profile');
     Route::delete("/profile/delete", [FreelancerController::class, 'deleteProfile'])->name('delete-profile');

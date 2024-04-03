@@ -11,6 +11,6 @@ class SendNotification extends Model
     protected $fillable = ['job_post_id', 'recipient_id', 'message', 'send_date'];
     public function jobposting()
     {
-        return $this->belongsTo(SendNotification::class, "job_post_id", "id");
+        return $this->belongsTo(JobPost::class, "job_post_id", "id");
     }
 }

@@ -82,7 +82,8 @@ class FreelancerController extends Controller
         //Private jobs
         $privateJobs = $request->user()->private_jobs()->orderBy("job_date")->get();
         $privateBookDates = $privateJobs->map(function ($job) {
-            return $job->job_date->format("Y-m-d");;
+            return $job->job_date->format("Y-m-d");
+            ;
         })->toArray();
         $bookedDates = array_merge($liveBookDates, $privateBookDates);
 
@@ -115,17 +116,47 @@ class FreelancerController extends Controller
 
         $user_role = Auth::user()->user_acl_role_id;
         $user_profession = Auth::user()->user_acl_profession_id;
-        $send_notification = SendNotification::where('recipient_id', Auth::user()->id)->get();
-
-
+        $notify = SendNotification::where('recipient_id', auth()->user()->id)
+            ->where(function ($query) {
+                $query->where('status', '0')
+                    ->orWhere('status', '2');
+            })->get();
         $industry_news = IndustryNews::whereRaw("FIND_IN_SET('{$user_role}', user_type)")->whereRaw("FIND_IN_SET('{$user_profession}', category_id)")->get();
-        return view('freelancer.dashboard', compact('bookedDates', 'send_notification', 'finance_year_start_month', 'currentMonthLiveJobs', 'feedbacks', 'industry_news', 'overall_rating', 'cancellation_rate', 'income_chart_data', 'expense_chart_data', 'currentMonthPrivateJobs', 'intersetedJobs', 'userBlockDates', 'total_income', 'total_expense', 'user_total_tax'))->with('message', 'Have You arrived at work..?');
+        return view('freelancer.dashboard', compact('bookedDates', 'notify', 'finance_year_start_month', 'currentMonthLiveJobs', 'feedbacks', 'industry_news', 'overall_rating', 'cancellation_rate', 'income_chart_data', 'expense_chart_data', 'currentMonthPrivateJobs', 'intersetedJobs', 'userBlockDates', 'total_income', 'total_expense', 'user_total_tax'))->with('message', 'Have You arrived at work..?');
     }
 
     public function editProfile()
     {
         return view('freelancer.edit-profile');
     }
+
+
+    public function update_notification_yes($id)
+    {
+        $notification = SendNotification::find($id);
+        $notification->status = 2;
+        $notification->message = 'What was you expenses..?';
+        $notification->save();
+        return back();
+    }
+    public function update_notification_no($id)
+    {
+        $notification = SendNotification::find($id);
+        $notification->status = 1;
+        $notification->save();
+        return back();
+    }
+
+    public function Final_update_notification($id)
+    {
+        $notification = SendNotification::find($id);
+        $notification->status = 3;
+        $notification->save();
+        $notification->jobposting()->update(['job_status'=>5]);
+        $notification->jobposting->job_actions()->update(['action' => 4]);
+        return back();
+    }
+
 
     public function updateProfile(Request $request)
     {
@@ -176,7 +207,7 @@ class FreelancerController extends Controller
         $result = implode(PHP_EOL, $formattedReasons);
 
         $leavers = new Leavers();
-        $leavers->uid =  Auth::user()->id;
+        $leavers->uid = Auth::user()->id;
         $leavers->user_email = Auth::user()->email;
         $leavers->user_name = Auth::user()->firstname ?? ' ' . '' . Auth::user()->lastname;
         $leavers->user_reason_to_leave = $result;
@@ -199,35 +230,35 @@ class FreelancerController extends Controller
     public function updateQuestions(Request $request)
     {
 
-        $cet  = $request->get('cet');
+        $cet = $request->get('cet');
 
         $min_rate = $request->get('min_rate');
         $minimum_rate = json_encode([]);
         if ($min_rate && is_array($min_rate) && sizeof($min_rate) === 7) {
             $day_with_rate = array(
-                'Monday'     => $min_rate[0] ?? 0,
-                'Tuesday'     => $min_rate[1] ?? 0,
+                'Monday' => $min_rate[0] ?? 0,
+                'Tuesday' => $min_rate[1] ?? 0,
                 'Wednesday' => $min_rate[2] ?? 0,
-                'Thursday'     => $min_rate[3] ?? 0,
-                'Friday'     => $min_rate[4] ?? 0,
-                'Saturday'     => $min_rate[5] ?? 0,
-                'Sunday'     => $min_rate[6] ?? 0,
+                'Thursday' => $min_rate[3] ?? 0,
+                'Friday' => $min_rate[4] ?? 0,
+                'Saturday' => $min_rate[5] ?? 0,
+                'Sunday' => $min_rate[6] ?? 0,
             );
             $minimum_rate = json_encode($day_with_rate);
         }
 
-        $aoc_id            = $request->input('aoc_id') ?? "";
-        $max_distance     = $request->input('max_distance') ?? "";
-        $store_list     = $request->input('store_list') ?? [];
+        $aoc_id = $request->input('aoc_id') ?? "";
+        $max_distance = $request->input('max_distance') ?? "";
+        $store_list = $request->input('store_list') ?? [];
         if ($store_list && is_array($store_list) && sizeof($store_list) > 0) {
             $store_list = json_encode($store_list);
         } else {
             $store_list = json_encode([]);
         }
-        $goc             = $request->input('goc') ?? "";
-        $aop             = $request->input('aop') ?? "";
+        $goc = $request->input('goc') ?? "";
+        $aop = $request->input('aop') ?? "";
         $inshurance_company = $request->input('inshurance_company') ?? "";
-        $inshurance_no     = $request->input('inshurance_no') ?? "";
+        $inshurance_no = $request->input('inshurance_no') ?? "";
         $inshurance_renewal_date = $request->input('inshurance_renewal_date') ?? "";
 
         $userUpdatedRecord = [
@@ -364,7 +395,8 @@ class FreelancerController extends Controller
         //Private jobs
         $privateJobs = $request->user()->private_jobs()->whereDate("job_date", ">=", today()->startOfMonth())->orderBy("job_date")->get();
         $privateBookDates = $privateJobs->map(function ($job) {
-            return $job->job_date->format("Y-m-d");;
+            return $job->job_date->format("Y-m-d");
+            ;
         })->toArray();
         $bookedDates = array_merge($liveBookDates, $privateBookDates);
 
@@ -673,12 +705,12 @@ class FreelancerController extends Controller
 
     public function showAddExpense()
     {
-        $expense_categories  = ExpenseType::all();
+        $expense_categories = ExpenseType::all();
         return view('freelancer.finance.add-expense', compact('expense_categories'));
     }
     public function showEditExpense($id)
     {
-        $expense_categories  = ExpenseType::all();
+        $expense_categories = ExpenseType::all();
         $expense = FinanceExpense::query()->where("id", $id)->where("freelancer_id", Auth::user()->id)->first();
         if ($expense == null) {
             return abort(404);
@@ -851,7 +883,7 @@ class FreelancerController extends Controller
 
         $suppliers = FinanceIncome::query()->where("freelancer_id", Auth::user()->id)->select("supplier")->distinct()->pluck("supplier")->toArray();
 
-        $income_chart_data = $finance_helper->get_chart_finance_data(FinanceIncome::query(), $year_start, $year_end, $finance_year_start_month, $income_filter, true, false,  $supplier_filter ? 'supplier' : null, $supplier_filter);
+        $income_chart_data = $finance_helper->get_chart_finance_data(FinanceIncome::query(), $year_start, $year_end, $finance_year_start_month, $income_filter, true, false, $supplier_filter ? 'supplier' : null, $supplier_filter);
         $pie_supplier_chart_data = $finance_helper->get_chart_by_supplier($year_start, $year_end, $supplier_filter);
 
         $income_records = FinanceIncome::query()->where("freelancer_id", Auth::user()->id)->whereBetween("job_date", [$year_start, $year_end]);
@@ -1072,8 +1104,8 @@ class FreelancerController extends Controller
         $income_records = FinanceIncome::query()->select(DB::raw("SUM(job_rate) as total_amount"), DB::raw("DATE_FORMAT(job_date, '%a') as day"), DB::raw("COUNT(id) as job_count"))->where("freelancer_id", Auth::user()->id)->whereBetween("job_date", [$year_start, $year_end]);
         $income_records = $income_records->groupBy("day")->get();
         foreach ($income_records as $record) {
-            $income_by_day_data[$record->day]  = $record->total_amount;
-            $job_count_by_day_data[$record->day]  = $record->job_count;
+            $income_by_day_data[$record->day] = $record->total_amount;
+            $job_count_by_day_data[$record->day] = $record->job_count;
         }
 
         return view('freelancer.finance.weekly-report', compact('finance_year_start_month', 'job_count_by_day_data', 'income_by_day_data', 'filter_year'));
@@ -1127,8 +1159,8 @@ class FreelancerController extends Controller
 
     public function exportAllTransactions(Request $request)
     {
-        $type  = $request->input("type");
-        $export_type  = $request->input("export_type");
+        $type = $request->input("type");
+        $export_type = $request->input("export_type");
         if (in_array($export_type, ["pdf", "csv", "xlsx"]) == false) {
             return back()->with("error", "Choose a export type");
         }
