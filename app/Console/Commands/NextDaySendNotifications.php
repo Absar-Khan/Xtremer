@@ -30,8 +30,6 @@ class NextDaySendNotifications extends Command
      */
     public function handle()
     {
-
-
         $jobs = jobAction::where('action', 4)->get();
         foreach ($jobs as $job) {
             $completionDate = Carbon::parse($job->jobposting->job_date);
@@ -43,5 +41,6 @@ class NextDaySendNotifications extends Command
           }
 
         }
+
     }
 }

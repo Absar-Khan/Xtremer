@@ -121,8 +121,10 @@ class FreelancerController extends Controller
                 $query->where('status', '0')
                     ->orWhere('status', '2');
             })->get();
+            $job_action=JobAction::where('freelancer_id',auth()->user()->id)
+                             ->where('action','4')->get();
         $industry_news = IndustryNews::whereRaw("FIND_IN_SET('{$user_role}', user_type)")->whereRaw("FIND_IN_SET('{$user_profession}', category_id)")->get();
-        return view('freelancer.dashboard', compact('bookedDates', 'notify', 'finance_year_start_month', 'currentMonthLiveJobs', 'feedbacks', 'industry_news', 'overall_rating', 'cancellation_rate', 'income_chart_data', 'expense_chart_data', 'currentMonthPrivateJobs', 'intersetedJobs', 'userBlockDates', 'total_income', 'total_expense', 'user_total_tax'))->with('message', 'Have You arrived at work..?');
+        return view('freelancer.dashboard', compact('bookedDates', 'job_action','notify', 'finance_year_start_month', 'currentMonthLiveJobs', 'feedbacks', 'industry_news', 'overall_rating', 'cancellation_rate', 'income_chart_data', 'expense_chart_data', 'currentMonthPrivateJobs', 'intersetedJobs', 'userBlockDates', 'total_income', 'total_expense', 'user_total_tax'))->with('message', 'Have You arrived at work..?');
     }
 
     public function editProfile()
@@ -157,6 +159,24 @@ class FreelancerController extends Controller
         return back();
     }
 
+    public function AddFeedBack(Request $request)
+    {
+        // dd($request->all());
+        $userType = $request->user_type == 2 ? 'freelancer' : 'employer';
+        JobFeedback::create([
+          "employer_id"=> $request->employer_id,
+        "freelancer_id"=> $request->freelancer_id,
+        "job_id"=> $request->job_id,
+        "rating"=> $request->rating,
+        "feedback"=> $request->feedback,
+        "comments"=> $request->comments,
+        "user_type"=> $userType,
+        "cat_id"=> $request->cat_id,
+        ]);
+        return back();
+
+
+    }
 
     public function updateProfile(Request $request)
     {
