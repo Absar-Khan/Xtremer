@@ -81,7 +81,54 @@
 
 
     <div id="primary-content" class="main-content profiles">
+        @foreach ($job_action as $notification)
+        <div class="container  model">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalCenterTitle">Alert Notification!</h5>
+                <button type="button" class="close " data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+                <div class="modal-body">
+                    <form action="{{route('freelancer.add.feedback')}}" method="POST">
+                        @csrf
+                        <input type="hidden" name="job_id" value="{{$notification->jobposting->id}}">
+                        <input type="hidden" name="employer_id" value="{{$notification->jobposting->employer_id}}">
+                        <input type="hidden" name="freelancer_id" value="{{$notification->freelancer_id}}">
+                        <input type="hidden" name="cat_id" value="{{$notification->freelancer->user_acl_profession_id}}">
+                        <input type="hidden" name="user_type" value="{{$notification->freelancer->user_acl_role_id}}">
 
+                        <div class="form-group">
+                            <label for="rating">Rating*</label>
+                            <select name="rating" id="" class="form-control ">
+                                <option value="" selected disabled>Select</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="feedback">Feedback*</label>
+                            <input type="text" class="form-control" id="feedback" name="feedback" value="">
+                        </div>
+                        <div class="form-group">
+                            <label for="comments">Comments*</label>
+                            <input type="text" class="form-control" id="comments" name="comments" value="">
+                        </div>
+                        <input type="submit" value="Save" class="btn btn-primary">
+                    </form>
+                    {{-- <h3>JobID..{{$notification->jobposting->id}}</h3>
+                    <h2>EmployerID..{{$notification->jobposting->employer_id}}</h2>
+                    <h4>Hello.. {{ $notification->jobposting->job_title }}</h4>
+                    <p>Your work , {{ $notification->jobposting->job_post_desc }}</p> --}}
+
+                </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    @endforeach
         @foreach ($notify as $notification)
 
 

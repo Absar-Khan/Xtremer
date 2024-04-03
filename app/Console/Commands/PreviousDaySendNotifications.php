@@ -35,7 +35,7 @@ class PreviousDaySendNotifications extends Command
             $completionDate = Carbon::parse($job->jobposting->job_date);
             // Log::info('database date');
             // Log::info($completionDate);
-            $reminderDate = $completionDate->subDay(1);
+            $reminderDate = $completionDate->subDay();
             // Log::info('subtract date');
             // Log::info($reminderDate);
             $today = Carbon::now()->toDateString();

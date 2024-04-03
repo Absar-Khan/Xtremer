@@ -18,6 +18,7 @@ class JobAction extends Model
     const ACTION_CANCEL_JOB_BY_FREELANCER = 6;
     const ACTION_CANCEL_ACCEPTED_JOB_BY_EMPLOYER = 7;
     const ACTION_CANCEL_OPEN_JOB_BY_EMPLOYER = 8;
+    const FeedBack_Completed=9;
 
     protected $with = ['freelancer'];
 

@@ -68,6 +68,7 @@ Route::group(["middleware" => ["auth", "verified", "can:is_freelancer"], "prefix
     Route::get('/update-status-yes/{id}',[FreelancerController::class,'update_notification_yes'])->name('update-status-yes');
     Route::get('/update-status-no/{id}',[FreelancerController::class,'update_notification_no'])->name('update-status-no');
     Route::get('/final-update-status/{id}',[FreelancerController::class,'Final_update_notification'])->name('final-update-status');
+    Route::post('/add/feedback', [FreelancerController::class, 'AddFeedBack'])->name('add.feedback');
     Route::get("/edit-profile", [FreelancerController::class, 'editProfile'])->name('edit-profile');
     Route::post("/update-profile", [FreelancerController::class, 'updateProfile'])->name('update-profile');
     Route::delete("/profile/delete", [FreelancerController::class, 'deleteProfile'])->name('delete-profile');

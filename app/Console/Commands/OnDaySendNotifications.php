@@ -40,7 +40,7 @@ class OnDaySendNotifications extends Command
             NotificationService::sendNotification($job->jobposting->id, $job->freelancer_id, "Have you arrived at work...?", $completionDate);
             $today = Carbon::now()->toDateString();
             if ($today == $completionDate) {
-                Log::info('here save this data');
+                // Log::info('here save this data');
                 SendNotification::create([
                     'job_post_id' => $$job->jobposting->id,
                     'recipient_id' => $job->freelancer_id,
